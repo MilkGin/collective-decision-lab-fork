@@ -75,3 +75,19 @@ python -B "$src/geo_edge_control.py"
 [geo_hybrid.py](geo_hybrid.py) computes all four-corner polygons, replaces 1,520 in rings 1 through 19 and uses ten vertices for each of 160 transition cells in ring 20. Check the counts, maxima and signed means in [geometry_hybrid.csv](geometry_hybrid.csv). The increment counts additional coordinates per polygon record, excluding closure.
 
 [geo_edge_control.py](geo_edge_control.py) starts afresh, samples the original edges of the sixteen failures and matches each of the 56 distinct edges to both incident cells by its two rounded unit vectors. The data in [geometry_edge_control.csv](geometry_edge_control.csv) should show 0 initial failures remaining and 32 new ones in every run. All scripts operate on synthetic coordinates.
+
+## Manuscript build
+
+Run these commands from the experiment directory with TeX Live, pdfLaTeX and the supplied vector figure. The bibliography is inline.
+
+~~~sh
+cd paper
+build=$(mktemp -d)
+cp main.tex geometry.pdf "$build/"
+cd "$build"
+for pass in 1 2 3; do
+    pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex || exit 1
+done
+~~~
+
+The preprint source archive needs only main.tex and geometry.pdf at its root. The compiled manuscript is for review. Supply approved names and affiliations in the AuthorLine macro before posting. Check the contribution credits, references, AI statement and data terms with all authors.
