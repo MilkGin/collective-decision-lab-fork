@@ -161,7 +161,9 @@ def check_size(n):
     require(positive == ((n+1, 0) if n <= 3 else (3, 0)), ("positive", n, positive))
     require(err[pole].hi < 0 < err[positive].lo, "sign")
     gaps = [g1, g2]
-    if n >= 2:
+    if n == 1:
+        require(set(err) - {pole} == {(2, 0)}, "sole remaining ring")
+    else:
         second, g3 = winner({k: abs(v) for k, v in err.items() if k != pole})
         expected = (3, 0) if n == 2 else ((n, (n-1)//2) if n <= 21 else (3, 1))
         require(second == expected, ("off-pole winner", n, second))
