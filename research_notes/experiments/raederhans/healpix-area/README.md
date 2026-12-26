@@ -2,7 +2,30 @@
 
 **对全部整数分辨率 $N\ge2$，最坏的八个像元都紧贴极点。** 把四个角依次用短大圆弧连接，它们的面积低估会随 $N$ 增加，极限约为 9.96837%。全网平均绝对相对偏差同时趋于零。真实的 HEALPix 曲边像元始终等面积。
 
-[英文论文 PDF](paper/healpix-area.pdf) · [LaTeX 源码](paper/healpix-area.tex) · [英文复算附录](paper/SUPPLEMENT.md) · [中文研究报告](REPORT.md) · [证明](PROOF.md) · [前作与代码对照](SOURCES.md) · [第二轮复核和新定理](review/REPORT.md)
+[中文图解与证明](paper/guide-zh.pdf) · [英文论文 PDF](paper/healpix-area.pdf) · [LaTeX 源码](paper/healpix-area.tex) · [英文复算附录](paper/SUPPLEMENT.md) · [中文研究报告](REPORT.md) · [证明](PROOF.md) · [前作与代码对照](SOURCES.md) · [第二轮复核和新定理](review/REPORT.md)
+
+## 问题从哪里来
+
+在天球地图中，HEALPix 的每个像元本来都有同样的面积。有些重映射流程会把像元交给通用球面网格程序，传递的几何信息只剩四个角。例如 [cf-python 的重映射说明](https://ncas-cms.github.io/cf-python/method/cf.Field.regrids.html#cf.Field.regrids) 介绍了这种转换。把顶点用短大圆弧连接后，边界会偏离真实曲线。这就产生了一个可以单独检验的问题。**即使顶点和球面面积计算都完全精确，加密网格能否使每个像元的相对面积误差都趋于零？**
+
+[UXarray 的面积比较](https://uxarray.readthedocs.io/en/v2026.09.0/user-guide/healpix.html#healpix-equal-area-property) 展示了最大差异在细网格上仍接近一成。数值求积还会引入额外误差。更接近本题的 [Astro-CS-Database 的 D2 推导](https://github.com/fujiaze/Astro-CS-Database/blob/217e56d99dab32041d1ecbab0564042d1883dfd3/%E5%AE%9E%E9%AA%8C/healpix-polar/docs/DERIVATIONS-P3.md#L48-L72) 已算出一个触极格的面积比趋于 $2\sqrt2/\pi$，并记录了 16 格超过 1% 的现象。[相应的绝对偏差脚本](https://github.com/fujiaze/Astro-CS-Database/blob/217e56d99dab32041d1ecbab0564042d1883dfd3/%E5%AE%9E%E9%AA%8C/healpix-polar/code/audit/route3/exp02_polar_limit.py#L21-L65) 在 $N=32,64,128,256$ 检查了这一计数。单格极限和这项数值观察都已有先例。
+
+知道一个像元的偏差只能给全网最大值提供下界。即使每一条固定的环都已单独研究过，仍可能有一串随 $N$ 向外移动的环产生更大误差。这正是从数值观察走向一般结论要排除的情形。
+
+## 从最初猜想到复核
+
+1. [最初计划](PLAN.md) 把目标定为二幂分辨率下所有像元的最大绝对相对偏差，分母始终取真实像元面积。推导只用到整数环号和顶点坐标，因而可推广至每个正整数 $N$ 的 RING 几何。这个推广不要求软件提供非二幂的层次索引。
+2. [第一轮证明](PROOF.md) 先算触极格，再按极区内部、分界行和赤道带给出对所有位置同时成立的界。对 $N\ge4$，其余像元的绝对相对偏差均小于 7%，触极格则超过 8%。$N=2,3$ 只剩 11 个对称类可以手算。$N=1$ 的最大者是四个赤道格，面积偏大。
+3. [第二轮计划](review/PLAN.md) 专门检查可能推翻结论的环号、角点、符号与余项。[复核记录](review/REPORT.md) 给出独立转角算法、补入的最低分辨率特例、两项会改变答案的对照以及平均误差的加强结果。只取二幂会把两个不同的门槛都看成 32，逐个考察整数才看得出区别。
+
+| $N$ | 去掉触极格后，绝对偏差最大的位置 | 绝对相对偏差严格超过 1% 的格数 |
+|---:|---|---:|
+| 21 | 分界行中间格 | 104 |
+| 22 | 第三环中间格 | 96 |
+| 23 | 第三环中间格 | 72 |
+| 24 | 第三环中间格 | 16 |
+
+在 $N=24$ 时把判据降到 0.99%，超限数会增到 32。精确门槛、双侧计数和分母都影响答案。[文献与代码对照](SOURCES.md) 说明了各项前作采用的口径和查重范围。本研究经过内部复核，尚未经过外部同行评议，也未核定发表优先权。
 
 ## 结果怎样使用
 
@@ -15,7 +38,7 @@
 | 平均绝对偏差为什么含对数项 | 定理 4，第 5 节 | 推出前两项和 $O(N^{-3})$ 余项 |
 | 均方根与其他绝对矩 | 定理 7，第 6 节 | 给出全部正阶的渐近常数，以及[数值界](review/constants.py) |
 
-由 [Astro-CS-Database 的 D2 推导](https://github.com/fujiaze/Astro-CS-Database/blob/217e56d99dab32041d1ecbab0564042d1883dfd3/%E5%AE%9E%E9%AA%8C/healpix-polar/docs/DERIVATIONS-P3.md#L48-L72) 可知，触极格的极限和一部分超限计数早有记录。本题从单格极限出发，目标是排除其他任意像元，尤其是环号随分辨率增长的竞争者，并刻画误差在整个球面上的分布。未经过外部同行评议。
+如果需要原始像元的面积，可以直接用 $A$。若要估计掩膜交叠或重映射通量，还需分析两条边界之间错开的区域，以及场在这些区域的取值。单格面积差不能直接给出通量误差界。
 
 ## 本地复算
 
