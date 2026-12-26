@@ -51,3 +51,19 @@ python -I -B ideas/06/experiments/lania02/audit-budget/check_minimax.py
 ~~~
 
 脚本依次枚举 L 从 0 到 4、所有可用核验预算和可行的十分位差距与分歧率，逐条求两种假设下可见记录的概率。共 540 组有理数比较。对 f=0.6 的两标签特例，网格最大为 33/400，连续极值用导数零点的有理区间单独包围。有限核对不能代替稿件的一般下界证明。
+
+## Manuscript build
+
+Run these commands from the experiment directory with TeX Live, pdfLaTeX and the supplied vector figure. The bibliography is inline.
+
+~~~sh
+cd paper
+build=$(mktemp -d)
+cp main.tex audit.pdf "$build/"
+cd "$build"
+for pass in 1 2 3; do
+    pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex || exit 1
+done
+~~~
+
+The preprint source archive needs only main.tex and audit.pdf at its root. The compiled manuscript is for review. Supply approved names and affiliations in the AuthorLine macro before posting. Check the contribution credits, references, AI statement and data terms with all authors.

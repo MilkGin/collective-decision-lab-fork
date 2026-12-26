@@ -1,0 +1,544 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.33in,textheight=8.92in,centering,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\definecolor{ink}{RGB}{21,47,69}
+\definecolor{teal}{RGB}{0,94,98}
+\usepackage[unicode,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+% Before submission, supply approved names and affiliations here.
+\newcommand{\AuthorLine}{}
+\newcommand{\paperhead}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={\AuthorLine}}
+\pagestyle{myheadings}\markright{\small\itshape #2}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}#3\par}
+\ifx\AuthorLine\empty\else\medskip{\large\AuthorLine\par}\fi
+\end{center}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\begin{document}
+\paperhead{When is a label worth buying? Auditing classifiers before a model switch}{Auditing classifiers before a model switch}{When is a label worth buying?\\[4pt] Auditing classifiers before a model switch}
+\begin{abstract}
+A team can run two classifiers on the same requests but can afford to
+verify only a few answers. We study the decision to select one classifier
+for the next batch. For a fixed pool of independent requests and a separate
+label budget, we give the exact minimax accuracy regret under a common
+accuracy floor. With a 60\% floor and two randomly labeled requests the value
+is 8.25 percentage points. With a sufficiently large screening pool even
+one targeted label can attain a smaller worst-case regret. The value of
+auditing changes when the team already has a preferred model.
+In an exploratory replay of 190 pairs of language models, one disagreement
+label improves on one uniform label by 1.11 points without a prior ranking.
+The same one-label selection rule trails a cross-task incumbent by 2.23 points.
+At 100 labels the sign of the comparison depends on which tasks supplied
+the ranking. We give a cost calculation and a protocol for separating
+model selection from monitoring of shared errors.
+\end{abstract}
+
+\section{A release decision with a review budget}
+A support platform wants to decide which of two models should flag
+tickets for specialist review in a new language. A shadow endpoint can
+run the candidate on the same requests without exposing its decisions
+to customers \cite{shadow}. The team can afford many such predictions
+but only a short shift of expert review. A review of a ticket on which
+both models agree cannot change their difference in observed error
+counts. It can uncover a serious error shared by both.
+
+Two decisions are easy to conflate. One is to choose the better
+classifier when neither has a track record. The other is to decide
+whether the evidence warrants replacing a service that already works.
+The second decision admits a cheap action, keeping the previous
+selection. The opportunity to improve on that choice depends on how
+often it is wrong \emph{and} how much those mistakes cost.
+
+We first solve a cold-start problem with two budgets. A pool of $L$
+paired predictions can be inspected and at most $m$ labels can be
+requested. We exhibit a minimax rule and two worlds with identical
+vote distributions and opposite model rankings. The same
+calculation gives a benchmark for random auditing by taking $L=m$.
+We then introduce historical information in a separate comparison of
+policies and evaluate those policies on fixed, archived predictions.
+The replay measures how the choice of comparator changes the observed
+benefit of review. It does not estimate enterprise savings.
+
+\paragraph{Relation to earlier work.}
+Active model selection has long studied how to allocate labels to
+distinguish fixed predictors. Karimi et al.\ \cite{karimi} address
+online identification and prediction with multiple classifiers.
+Active testing \cite{kossen} targets accurate estimates of model
+performance under selective acquisition. These objectives put
+different values on a label. Here the loss is the accuracy gap paid
+by a single selection on future requests. The usefulness of disagreement
+for comparing classifiers is also evident in paired tests of marginal
+homogeneity \cite{mcnemar}. Our result characterizes worst-case
+selection regret with two finite budgets.
+
+Wang et al.\ \cite{wang} show that joint predictions can conceal the
+best global action for panels of judges. The two-model, one-random-label
+case and its zero-label baseline appear in the Collective Decision Lab
+analysis \cite{prior}. We recover these cases and close the interval reported there for two
+random labels. The extension
+allows an arbitrary finite screening pool, multiple labels and adaptive
+queries. Our sensitivity analysis uses historical benchmark scores,
+which supply information outside that minimax experiment.
+
+\section{Screening and labeling are separate resources}
+Let $(Y,V_1,V_2)$ be binary, with $\Prb(Y=1)=1/2$ and
+$a_i=\Prb(V_i=Y)\ge f$, $1/2\le f<1$. No conditional independence
+between classifiers is assumed. Observe the paired votes on $L$
+independent draws and request up to $m\le L$ distinct labels,
+possibly sequentially. We even allow the joint distribution
+of $(V_1,V_2)$ to be known. Labels are correct. No features, past
+ranking or additional classifier scores are supplied.
+
+The action is one global classifier for an independent deployment
+batch. A fair tie between the two predictions has the same expected
+accuracy as randomizing equally between the two classifiers, so
+including it does not change the value. We minimize the worst expected
+difference from $\max(a_1,a_2)$, integrating over the screened sample,
+queries and decision randomization. The action cannot depend on the
+votes for the new request.
+
+Write $\delta=|a_1-a_2|$, $d=\Prb(V_1\ne V_2)$ and $c=2(1-f)$.
+The feasible region is
+\begin{equation}\label{eq:feasible}
+ 0\le\delta\le d,\qquad d+\delta\le c .
+\end{equation}
+In fact the stronger classifier wins a mass $(d+\delta)/2$ of all
+requests on disagreements, and the weaker one wins $(d-\delta)/2$.
+The first mass cannot exceed the weaker model's error rate.
+The construction below attains every pair in \eqref{eq:feasible}.
+
+For $j\ge0$ define the chance of losing a majority comparison, counting
+a tie as half a loss,
+\[
+ e_j(p)=\Prb\{X<j/2\}+\tfrac12\Prb\{X=j/2\},
+ \qquad X\sim{\rm Binomial}(j,p).
+\]
+Thus $e_0=1/2$. All gaps and probabilities in the theory are fractions.
+
+\begin{theorem}[Finite screening pool]\label{thm:screen}
+Let $D\sim{\rm Binomial}(L,d)$. The minimax regret is
+\begin{equation}\label{eq:minimax}
+ V_{L,m}(f)=
+ \max_{\delta,d\ {\rm satisfying}\ \eqref{eq:feasible}}
+ \delta\,\E\!\left[e_{\min(m,D)}
+       \left(\frac{1+\delta/d}{2}\right)\right],
+\end{equation}
+with the product defined as zero at $d=0$. An attaining rule takes
+the first $m$ disagreements, or all of them if fewer are available,
+and chooses the classifier that wins more audited cases. It breaks
+ties by a fair coin.
+\end{theorem}
+
+\begin{proof}
+For the upper bound, keep the draws in their original order and ignore
+the direction of disagreement when selecting cases. Conditional on
+the vector of disagreement indicators, outcomes at the selected
+positions are independent. At each, the stronger classifier is correct
+with probability $p=(1+\delta/d)/2$ for $d>0$. Regret is $\delta$
+times the chance of choosing the weaker one. This gives the
+objective in \eqref{eq:minimax}, including the no-disagreement case.
+
+For the lower bound, fix any feasible $(\delta,d)$ with $\delta>0$.
+Choose a hidden index $H$ uniformly from $\{1,2\}$ once for the entire
+experiment. In either world, assign probabilities $(1-d)/2$ to each
+of $00,11$ and $d/2$ to each of $01,10$. On agreement the common vote
+is always correct. On disagreement, set the truth equal to $V_H$ with
+probability $p$, independently across cases and independently of
+disagreement direction. The truth is balanced by complement symmetry.
+The two accuracies are $1-(d-\delta)/2$ and $1-(d+\delta)/2$.
+Their difference is $\delta$, and both satisfy the floor.
+
+The entire vote pool, and even its exact population law, have the
+same distribution in both worlds. Agreement labels carry no
+information about $H$. Given the votes and $H$, every fresh
+disagreement audit reports the index $H$ with probability $p$ and
+the other index otherwise. A list of $\min(m,D)$ such independent
+reports can simulate any adaptive strategy by handing out the next
+report whenever it asks for a disagreement label. Thus no strategy
+can have lower Bayes error than using the full list. Under equal
+prior odds the likelihood ratio favors the index with more wins,
+with equal posterior odds at a tie. The error is $e_{\min(m,D)}(p)$,
+also at $p=1$ by continuity. Averaging over $D$ and maximizing the
+Bayes lower bound proves the claim. The product is bounded by
+$\delta$ near the origin, so the maximum exists.
+\end{proof}
+
+The rule does not need the population vote law. The lower bound
+would still hold if it were disclosed perfectly. This distinction
+matters when abundant model outputs are available before review.
+
+\begin{proposition}[One-dimensional reduction]\label{prop:reduce}
+For fixed $\delta$, the objective in \eqref{eq:minimax} is largest
+at $d=c-\delta$. For a fixed $L$ the budgets $2r-1$ and $2r\le L$
+have the same minimax value for every integer $r\ge1$.
+\end{proposition}
+\begin{proof}
+Compare the two equal-prior experiments in the lower bound with
+$d_1<d_2$ and the same positive $\delta$. In the first pool
+turn each agreement independently into a synthetic disagreement with
+probability $(d_2-d_1)/(1-d_1)$. Give it a fair direction and a fair
+winner independent of $H$. Hide which changes were made. Conditional
+on a disagreement in this enlarged set, the chance of a genuine one
+is $d_1/d_2$. Thus the conditional chance that $H$ wins is
+\[
+ \frac{d_1}{d_2}\,\frac{1+\delta/d_1}{2}
+ + \left(1-\frac{d_1}{d_2}\right)\frac12
+ =\frac{1+\delta/d_2}{2}.
+\]
+The construction is independent across rows conditional on $H$.
+It simulates the experiment at $d_2$ with at most the same number
+of real label requests. Its optimal Bayes error cannot be smaller.
+The case $\delta=0$ is immediate. For the budget claim, deleting
+a uniformly random vote out of $2r$ preserves every strict majority
+and breaks a tie fairly. Hence $e_{2r}=e_{2r-1}$, and truncation
+at $D$ preserves the conclusion.
+\end{proof}
+
+\subsection{What two labels buy}
+For one label and $L\ge1$, the objective reduces to
+\begin{equation}\label{eq:one}
+ \frac{\delta}{2}\left[1-\delta
+                   \frac{1-(1-d)^L}{d}\right].
+\end{equation}
+For fixed $\delta>0$, the quotient is $\sum_{i=0}^{L-1}(1-d)^i$,
+a nonincreasing function of $d$. We may therefore set $d=c-\delta$
+and maximize over $0\le\delta\le c/2$. When $L=m=2$ the same
+formula applies since $e_2(p)=e_1(p)=1-p$. With only two possible
+disagreements, the second label cannot improve this cold-start
+minimax value. Expanding the pool can.
+
+\begin{corollary}\label{cor:values}
+At $f=3/5$ the values with zero labels and one random label are
+$1/5$ and $3/25$. For two independent random labels the value is
+\[
+ V_{2,2}=V_{2,1}=\frac{u}{2}(1-1.2u-u^2)
+   \simeq 0.082506,\qquad u=\frac{\sqrt{111}-6}{15}.
+\]
+With one label and unlimited screening the value is
+$0.4(3-2\sqrt{2})\simeq0.068629$.
+\end{corollary}
+\begin{proof}
+With zero labels maximize $\delta/2$. With one random label maximize
+$\delta(1-\delta)/2$. Both maxima occur at $0.4$.
+For $L=2$ the derivative has the sign of
+$1-2.4\delta-3\delta^2$, with unique positive zero $u$.
+As $L$ grows the one-label objective on $d=0.8-\delta$ converges
+uniformly since $d\ge0.4$. Differentiating the limit gives
+$\delta=0.8(1-1/\sqrt{2})$, and substitution gives the value.
+\end{proof}
+
+Zero disagreement implies zero regret. When disagreement is rare,
+finding one case can still be expensive. At fixed $d>0$ the expected
+number of screened pairs up to the first disagreement or a cap $L$ is
+$[1-(1-d)^L]/d$. This is also the multiplier on $\delta^2/2$ in
+the accuracy gain over a fair coin in \eqref{eq:one}.
+
+\section{The cost of overruling a previous selection}\label{sec:prior}
+Suppose prior evidence selects the stronger model with probability
+$\pi$ over comparable deployments with fixed $d,\delta>0$.
+With one randomly chosen disagreement, replacing that selection
+by the winner has expected accuracy advantage
+\begin{equation}\label{eq:hist}
+  \delta\left(\frac{1+\delta/d}{2}-\pi\right).
+\end{equation}
+Indeed, the two policies choose the better model with probabilities
+$p$ and $\pi$. We compare two standalone policies, without asserting
+that either combines both sources of evidence optimally. For example,
+a five-point accuracy gap and 25\% disagreement yield $p=0.60$.
+An incumbent selected correctly more often than this already has
+the advantage before any review or switching costs.
+
+For deployment volume $B$ and value $v$ per corrected error, multiply
+\eqref{eq:hist} by $Bv$. With a fresh independent stream and no
+screening cap, subtract a review fee $a$, a cost $b/d$ for finding
+one disagreement at $b$ per paired prediction, and $K$ times the
+probability of switching when migration costs $K$. With cached
+predictions the marginal screening cost can be much lower. The
+parameters should come from earlier deployments or a separate pilot.
+One cannot observe $\delta$ by counting unlabeled disagreements.
+
+\paragraph{A bound on the value of new information.}
+Allow gaps to vary. With $I$ denoting the historical choice, the
+expected improvement available to a perfect selector over $I$ is
+\[
+ H=\E[\max(a_1,a_2)-a_I]
+  =\E[\delta\,\mathbf 1\{I\text{ is weaker}\}].
+\]
+For the same pair distribution, a policy restricted to one fixed
+model per deployment cannot recover more than $BvH$ in expected
+gross value at constant $B,v$. When this is less than the cost
+of a selection study, even perfect ranking cannot pay for that
+study on this metric. Incident detection, calibration and training
+are different uses of the labels.
+
+\paragraph{An illustrative purchasing decision.}
+Consider the separate cold-start choice between paying for a uniform
+label and paying for one disagreement label. Here both rules have
+the same label fee, and a uniform review screens one pair. At equal
+per-error value, the net gain from disagreement screening
+relative to a single uniform request is
+\[
+ (1/d-1)\left(Bv\delta^2/2-b\right).
+\]
+For $\delta=0.05$, $d=0.25$ and $B=10{,}000$, the accuracy difference
+corresponds to 37.5 expected additional correct decisions for three
+extra paired evaluations on average. If a random ticket and a disputed
+ticket require different amounts of expert time, the difference in
+fees must also be deducted. The calculation assumes a stable stream
+and equal consequences for both kinds of error. The archival analogue below
+uses realized accuracies and carries no forward guarantee.
+
+\section{A replay with an incumbent}\label{sec:data}
+\subsection{Frozen predictions and comparisons}
+We use the project's reconstruction \cite{archive} of the original
+Open LLM Leaderboard archive. The pool contains the first 20 models
+with the required complete logs in a manually assembled candidate
+order. The models share families and training sources. We use all
+$\binom{20}{2}=190$ unordered pairs without filtering on performance.
+The target is WinoGrande XL validation \cite{wg}, 1,267 binary
+completions evaluated with five demonstrations. The judgments are
+answers to benchmark items. They are a proxy for the paired binary
+outputs in the release problem.
+
+The main incumbent for each pair is the model with the larger
+equal-weight mean of its two historical accuracies on ARC-Challenge
+test \cite{arc} and HellaSwag validation \cite{hs}. The retained
+splits have 1,168 and 9,997 items after removing duplicate normalized
+stems. For these two tasks we use the archive's length-normalized
+option scores, with 25 and 10 demonstrations, respectively.
+These historical scores are external to the target task. They are a
+constructed comparator, not a chronological deployment record.
+There are no ties in any historical ordering. We also use each
+task alone. We made these comparisons after inspecting the initial
+results, so all replay findings are exploratory.
+
+Group target items by their unordered, case-normalized option pair,
+yielding 821 groups. This keeps many closely related variants together
+but can group unrelated items and miss semantic overlap. For each
+model pair, hold out each group in turn. The other groups form a
+cached audit pool with at least 173 disagreements in every fold.
+Draw $b\in\{1,3,5,10,20,40,80,100\}$ distinct items uniformly from
+the pool or uniformly from its disagreements. The model with more
+correct audited answers serves the entire held-out group. Break
+ties at random in the cold-start comparison and in favor of the
+incumbent in the historical comparison. Keeping the incumbent
+uses zero target labels. These comparisons equalize the number
+of new labels for the two sampling schemes, without equalizing
+the cost of historical information.
+
+\subsection{Averaging over label choices}
+For a particular fold, let $n$ be the audit pool size, $D$ its
+disagreement count and $W$ the candidate's wins within those
+disagreements. Write $\mathrm{Hyp}(n,D,b)$ for the number of marked
+items in $b$ draws without replacement. Uniform sampling yields
+$J\sim\mathrm{Hyp}(n,D,b)$ disagreements, while targeted sampling
+yields $J=b$. Conditional on $J$, the candidate wins
+$X\sim\mathrm{Hyp}(D,W,J)$ cases. Its selection probability is
+\[
+ q=\Prb(2X>J)+t\,\Prb(2X=J),\quad
+ t=\begin{cases}1/2&\text{cold start},\\0&\text{historical tie-break}.\end{cases}
+\]
+For a group of size $s$ on which the two models have $C_I$ and
+$C_A$ correct answers, its expected number correct is
+$C_I+q(C_A-C_I)$. We sum over groups, divide by 1,267 and average
+equally across pairs. We evaluate finite probabilities numerically
+without Monte Carlo sampling. The code also enumerates small
+synthetic pools to check the calculation. A separate rational
+calculation compares the two-world testing error with
+Theorem~\ref{thm:screen} on 540 finite parameter combinations. The replay conditions
+on fixed records and uses sampling without replacement. The
+independent population model of Theorem~\ref{thm:screen} supplies
+no statistical guarantee for these records.
+
+\section{Results}
+\begin{figure}[htbp]
+ \centering\includegraphics[width=\linewidth]{audit.pdf}
+ \caption{Mean held-out accuracy by number of verified items. Lines join
+ discrete budgets on a log scale. The right panel supplies a historical
+ ranking to break ties. The horizontal lines spend no new labels.
+ All methods use the same paired predictions.}\label{fig:audit}
+\end{figure}
+Figure~\ref{fig:audit} and Table~\ref{tab:budgets} show the two
+decisions side by side. Without a historical ranking, one
+disagreement label raises expected
+accuracy from 71.43\% under uniform sampling to 72.54\%. Both improve
+on a fair choice at 70.97\%. With a historical selection, the
+comparison changes. Keeping the two-task choice yields 74.78\%.
+A uniform label with retention on a tie gives 74.17\%.
+The disagreement winner achieves the same 72.54\% as before, now
+2.23 percentage points below retention. At this budget it improves
+on retention for just 14 of the 190 pairs.
+
+\begin{table}[ht]
+\centering
+\caption{Expected held-out accuracy (\%). Prior information changes
+how ties are resolved. The two-task incumbent scores 74.78\% at
+zero additional labels.}\label{tab:budgets}
+\begin{tabular}{r@{\qquad}rr@{\qquad}rr}
+\toprule
+&\multicolumn{2}{c}{Cold start}&\multicolumn{2}{c}{With incumbent}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Labels & Uniform & Disagreements & Uniform & Disagreements\\
+\midrule
+1 &71.43&72.54&74.17&72.54\\
+3 &71.98&73.15&73.69&73.15\\
+5 &72.33&73.52&73.57&73.52\\
+10&72.87&73.93&73.62&74.32\\
+20&73.44&74.36&73.85&74.51\\
+40&73.97&74.61&74.17&74.65\\
+80&74.36&74.72&74.44&74.73\\
+100&74.45&74.73&74.51&74.74\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why so little room to improve?}
+The historical choice wins 174 pairwise comparisons on the full
+target set, ties two and loses fourteen. Retrospectively picking
+the stronger fixed model in each pair yields 74.8652\%, against
+74.7776\% for the historical selection. Their difference is only
+0.08765 percentage points before rounding. This is an in-sample
+comparison of two fixed choices per pair. It is not an upper bound
+for a system that routes individual requests to different models.
+
+\paragraph{Changing the prior changes the answer.}
+At 100 labels, disagreement review with ties favoring the historical
+choice trails the two-task incumbent by 0.037 points. Against an
+ARC-only incumbent it gains 0.132 points. We recomputed the averages
+after removing each model and its 19 pairs in turn
+(Table~\ref{tab:prior}). The signs for these two rankings persist
+under each deletion. For HellaSwag alone the range crosses zero.
+These are sensitivities to model composition. The 20 deletions,
+190 pairs and reused folds are dependent and supply no independent
+replications or confidence intervals.
+\begin{table}[ht]
+\centering\small
+\caption{Disagreement audit minus retention, in percentage points,
+under alternative historical rankings. The last column gives the
+range after deleting one model at a time at 100 labels.}
+\label{tab:prior}
+\begin{tabular}{lrrrr}
+\toprule
+Prior & Retain (\%)& 1 label &100 labels& Deletion range\\
+\midrule
+Both tasks &74.778&$-2.235$&$-0.037$&$[-0.058,-0.022]$\\
+ARC only &74.607&$-2.064$&$+0.132$&$[+0.069,+0.159]$\\
+HellaSwag only &74.724&$-2.181$&$+0.013$&$[-0.016,+0.028]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A more cautious comparator switches only if wins exceed the 95th
+percentile of a fair binomial count at the given disagreement budget.
+It requires 59 of 100 wins and achieves 74.774\% with the two-task
+prior. It rarely switches. This descriptive threshold has no
+calibrated false-switch guarantee in a changing production system.
+
+\section{A field protocol for release teams}
+A team can implement a paired evaluation before changing which model
+serves requests. We propose the following test for ticket escalation.
+No customer tickets were used in our study.
+\begin{enumerate}
+\item Freeze the current service, candidate, decision threshold and
+definition of a justified escalation. Collect paired outputs over a
+fixed interval. Separate customers and time windows between selection
+and final evaluation. Record whether running both services has material
+latency or inference cost.
+\item Before seeing evaluation labels, specify the costs of a missed
+escalation and an unnecessary escalation. Use blinded specialist
+adjudication. Compare retention, the existing quality process,
+uniform audits and disagreement audits at equal total cost. A
+cost-sensitive policy should use the audited loss difference,
+since unweighted wins assume equal error costs.
+\item Maintain a representative evaluation sample including agreements.
+In the replay, 25.14\% of pair--item combinations disagree and
+16.45\% have two wrong answers. Disagreement sampling misses
+every shared mistake. Estimate absolute error and any subgroup
+harm on the representative sample.
+\item Evaluate net loss over the next window, including inference,
+review and migration. Report uncertainty at the level of independent
+customer groups or rollout periods. Retain the incumbent if the
+estimated improvement cannot justify the cost and risk of release.
+\end{enumerate}
+
+\paragraph{Limits.}
+Selection from two fixed binary predictors excludes abstention,
+variable-quality adjudicators and request-dependent routing.
+Nineteen of the twenty models meet the illustrative 60\% floor
+empirically on WinoGrande. This does not establish a population
+floor. Public benchmark contamination and task similarity may
+strengthen a cross-task ranking. The results cannot quantify
+how well such rankings transfer across languages or product changes.
+The theoretical worst case and the finite replay answer different
+questions.
+
+\section{Conclusion}
+The number of pairs that can be screened and the number that can be
+labeled play distinct roles in selecting a model. In the cold-start
+problem a capped audit of disagreements attains the minimax value.
+In a release decision the relevant comparator is often already
+available. Measuring the remaining opportunity to improve and
+retaining an independent monitor for shared errors can change how a
+team spends its next review budget.
+
+\paragraph{Reproducibility and provenance.}
+The companion \href{https://github.com/lania02/collective-decision-lab/tree/55d1b1f0ace6f45209f0749b18a1e64681cbe336/ideas/06/experiments/lania02/audit-budget}{experiment directory}
+contains the aggregate tables, sampling calculations, input checks
+and synthetic tests. The project provides a reconstruction protocol
+for authorized access to the archived predictions \cite{archive}.
+The experiments use no new model calls. Item-level answers are
+excluded from the release.
+
+\paragraph{AI assistance.}
+The earlier study \cite{prior} documents its use of Doubao for
+derivations and computational certificates. OpenAI Codex assisted
+with the new proof arguments, computational analysis, checks,
+figures and manuscript drafting. These checks are internal.
+The cited historical models supplied the archived predictions.
+
+\clearpage
+\begin{thebibliography}{10}\small
+\setlength{\itemsep}{2pt}
+\bibitem{shadow} Amazon Web Services. \href{https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html}{Shadow tests}. Amazon SageMaker AI Developer Guide.
+\bibitem{karimi} M.~R. Karimi, N.~M. G\"urel, B.~Karla\v{s}, J.~Rausch, C.~Zhang and A.~Krause.
+\href{https://proceedings.mlr.press/v130/reza-karimi21a.html}{Online active model selection for pre-trained classifiers}. AISTATS, PMLR 130, 307--315, 2021.
+\bibitem{kossen} J.~Kossen, S.~Farquhar, Y.~Gal and T.~Rainforth.
+\href{https://proceedings.mlr.press/v139/kossen21a.html}{Active testing: Sample-efficient model evaluation}. ICML, PMLR 139, 5753--5763, 2021.
+\bibitem{mcnemar} Q.~McNemar. Note on the sampling error of the difference between correlated proportions or percentages.
+\emph{Psychometrika} 12, 153--157, 1947.
+\href{https://doi.org/10.1007/BF02295996}{doi:10.1007/BF02295996}.
+\bibitem{wang} Z.~Wang, L.~He, W.~Hui, H.~Liu and Y.~Luo.
+When majority vote hurts: LLM-judge panels can trail a single judge under frozen evaluation protocols. \arx{2612.11523}, 2026.
+\bibitem{prior} MilkGin and Collective Decision Lab contributors.
+\href{https://github.com/lania02/collective-decision-lab/tree/d85f6fa914545693bbd8f466f274854cf4f79c13/ideas/06/experiments/MilkGin/unlabeled-judge-minimax}{Unlabeled judge aggregation and minimax audit labels}. Research notes, Theorems B--C, project contribution \#4, 2026.
+\bibitem{archive} Collective Decision Lab contributors.
+\href{https://github.com/lania02/collective-decision-lab/tree/d85f6fa914545693bbd8f466f274854cf4f79c13/study/extra06}{Reconstruction, fixed versions and quality checks} for the
+\href{https://huggingface.co/spaces/open-llm-leaderboard-old/open_llm_leaderboard}{Open LLM Leaderboard v1 archive}, 2026.
+\bibitem{wg} K.~Sakaguchi, R.~Le Bras, C.~Bhagavatula and Y.~Choi.
+WinoGrande: An adversarial Winograd schema challenge at scale.
+\arx{1907.10641}, 2019.
+\bibitem{arc} P.~Clark et al.
+Think you have solved question answering? Try ARC, the AI2 reasoning challenge.
+\arx{1803.05457}, 2018.
+\bibitem{hs} R.~Zellers, A.~Holtzman, Y.~Bisk, A.~Farhadi and Y.~Choi.
+\href{https://aclanthology.org/P19-1472/}{HellaSwag: Can a machine really finish your sentence?} ACL, 4791--4800, 2019.
+\end{thebibliography}
+\end{document}
