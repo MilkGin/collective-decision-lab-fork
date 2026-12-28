@@ -68,7 +68,7 @@ R7 已闭合的符号结论本轮复跑确认不失效（json `reuse_R7`）：
 - D(h,1/3,1/3)=G(h)；g' 在 [1/2,1] 递减，g'(1)=2/3>0。
 
 chamber A（M≤1/2）：ψ−R_w≥m0−αε0D_U\*>0；
-chamber B（M>1/2，M≤h）：ψ−R_w≥[g'(h)−wL\*](h−M)+Σ[(1/9)x²−wL\*|x|]−wG(h)
+chamber B（M>1/2，M≤h）：ψ−R_w≥[g'(h)−wL\*]·(h−M)+Σ[(1/9)x²−wL\*|x|]−wG(h)
 ≥ c_proof·Δ²+(4/9)αΔ³≥c_proof·Δ²。余项 (4/9)αΔ³≥0。
 
 **单位与结论链**：c=1/5，gap_acc=c·gap_F≥c·c_proof·Δ²；静态先验下界
