@@ -1,0 +1,7 @@
+# Tested with CPython 3.12.14
+numpy==2.3.5
+astropy==8.0.3
+astropy-healpix==2.0.1
+pyproj==3.8.0
+matplotlib==3.10.8
+sqlglot==30.41.0
