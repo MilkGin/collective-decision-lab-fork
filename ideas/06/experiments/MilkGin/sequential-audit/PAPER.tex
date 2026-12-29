@@ -11,12 +11,12 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \title{Finite-Truth Auditing and Optimal Sequential Decisions:\\Exact Minimax Values, Minimal Polynomials, and Switching Boundaries}
-\author{Direction 06 working paper (v8, R5--R16)\thanks{Companion material: \texttt{PAPER.md}, \texttt{REPORT.md}, \texttt{REPRODUCE.md}, \texttt{REVIEW.md}, and the certificate directories \texttt{static/}, \texttt{seq/}, \texttt{close/}. The Markdown-printed PDF is a reporting copy; this \LaTeX\ source is the typeset manuscript compiled to \texttt{PAPER-en.pdf}.}}
+\author{Direction 06 working paper (v9, R5--R17)\thanks{Companion material: \texttt{PAPER.md}, \texttt{REPORT.md}, \texttt{REPRODUCE.md}, \texttt{REVIEW.md}, and the certificate directories \texttt{static/}, \texttt{seq/}, \texttt{close/}. The Markdown-printed PDF is a reporting copy; this \LaTeX\ source is the typeset manuscript compiled to \texttt{PAPER-en.pdf}.}}
 \date{December 29, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a two-step finite-truth auditing game with three binary judges and a class-disagreement model. Before observing either audit, a static rule chooses a pair of judges; a sequential rule chooses a first judge, observes a binary answer, and then chooses a second judge. We compare the minimax regret of the two information structures against the full-information benchmark. The static value is enclosed by an exact rational lower certificate and a Bernstein branch-and-bound upper certificate and is shown to be an algebraic number of degree $9$ with an explicit irreducible minimal polynomial. The sequential value is enclosed by rational upper and lower certificates with gap $7.83\times 10^{-7}$, and its stationary point is certified by a Krawczyk box and Hessian definiteness. At the baseline capacity $\kappa=2$, the six KKT coordinates of the sequential game lie in the same degree-$43$ field $K=\mathbb{Q}(t^*)$, with explicit rational-function representatives, an irreducible $1+5$ factorization, and explicit primitive integer minimal polynomials of degree $43$ that are irreducible modulo $163$. We also locate the exact phase boundaries: a zero-gap platform $[3/2,1+h^*]$, a $\psi$-window $[1+h^*,1+h_q]$, the first positive-gap point $\kappa^*=1+h_q$, and the exact right endpoint $\kappa=5/3$ of the static $\psi$-window. On the transition band $\kappa\in[5/3,1.70]$, a single rational orbit prior gives the exact uniform dual lower bound $F_s(h)\ge 5543/18000$, completing continuous positive dual coverage to $[5/3,2.00]$. All numerical claims are accompanied by exact rational or interval certificates; open boundaries are stated explicitly.
+We study a two-step finite-truth auditing game with three binary judges and a class-disagreement model. Before observing either audit, a static rule chooses a pair of judges; a sequential rule chooses a first judge, observes a binary answer, and then chooses a second judge. We compare the minimax regret of the two information structures against the full-information benchmark. The static value is enclosed by an exact rational lower certificate and a Bernstein branch-and-bound upper certificate and is shown to be an algebraic number of degree $9$ with an explicit irreducible minimal polynomial. The sequential value is enclosed by rational upper and lower certificates with gap $7.83\times 10^{-7}$, and its stationary point is certified by a Krawczyk box and Hessian definiteness. At the baseline capacity $\kappa=2$, the six KKT coordinates of the sequential game lie in the same degree-$43$ field $K=\mathbb{Q}(t^*)$, with explicit rational-function representatives, an irreducible $1+5$ factorization, and explicit primitive integer minimal polynomials of degree $43$ that are irreducible modulo $163$. We also locate the exact phase boundaries: a zero-gap platform $[3/2,1+h^*]$, a $\psi$-window $[1+h^*,1+h_q]$, the first positive-gap point $\kappa^*=1+h_q$, and the exact right endpoint $\kappa=5/3$ of the static $\psi$-window. On the transition band $\kappa\in[5/3,1.70]$, a single rational orbit prior gives the exact uniform dual lower bound $F_s(h)\ge 5543/18000$; on the full range $\kappa\in[5/3,2]$, a single rational orbit prior with $t=1/3$ gives $F_s(h)\ge 49/162$ without any Krawczyk argument. All numerical claims are accompanied by exact rational or interval certificates; open boundaries are stated explicitly.
 \end{abstract}
 
 \tableofcontents
@@ -127,19 +127,23 @@ with right endpoint $h=2/3$ ($\kappa=5/3$). At the endpoint, an exact diagonal-p
 \[
 F_s(5/3)=\frac{25}{81}.
 \]
-For every $h\in(2/3,1]$, a six-support symmetric mixture with sufficiently small $w_p>0$ has supremum strictly below $\psi$; the symbolic factor check proves $F_s<\psi$ for $\kappa\in(5/3,2]$. For general $\kappa$, $48$ rational centers (21 in region I and 27 in region II) with interval Krawczyk and 960 strategy intervals close the dual segment
+For every $h\in(2/3,1]$, a six-support symmetric mixture with sufficiently small $w_p>0$ has supremum strictly below $\psi$; the symbolic factor check proves $F_s<\psi$ for $\kappa\in(5/3,2]$. For general $\kappa$, $48$ rational centers (21 in region I and 27 in region II) close the dual segment
 \[
 \kappa\in[1.70,2.00],\qquad L_{0,\min}\approx0.34521,\quad L_{1,\max}\approx0.47678<\psi,
 \]
-with thinnest margin $\psi-L_0=0.01415$. On the transition band $h\in[2/3,7/10]$ ($\kappa\in[5/3,1.70]$), the single rational orbit prior
+with thinnest margin $\psi-L_0=0.01415$. The Krawczyk inclusion certifies the KKT root pointwise at each exact rational center $h_0$; the interval lower bound on each box comes from the fixed feasible prior $x_0$ (its whole box is checked feasible in $D(h)$) together with exact interval enumeration of all $960$ strategies, not from a parameterized Krawczyk root over the whole $h$-interval. R17 audits all $48$ records, their exact box overlap covering $[7/10,1]$, and the corrected scope. On the transition band $h\in[2/3,7/10]$ ($\kappa\in[5/3,1.70]$), the single rational orbit prior
 \[
 \lambda_h=\tfrac13\delta_{(h,3/10,3/10)}+\tfrac13\delta_{(3/10,h,3/10)}+\tfrac13\delta_{(3/10,3/10,h)}
 \]
-is feasible in $D(h)$ and exact interval enumeration over all $960$ pure strategies gives the uniform bound
+is feasible in $D(h)$ and exact interval enumeration over all $960$ pure strategies gives
 \[
 F_s(h)\ge \frac{5543}{18000}\approx0.307944444444>0.
 \]
-Combining this with the $48$-center segment yields continuous positive dual coverage on $\kappa\in[5/3,2.00]$, and $5543/18000\le F_s(h)\le\psi(h)$ on the transition band (the right inequality is strict for $h>2/3$). The switching values are numerically bracketed as $\kappa_{\mathrm{entry}}\in(1.6955,1.6958)$ and $\kappa_{\mathrm{switch}}$ in $(1.7588,1.7594)$ and $(1.7956,1.7963)$; these are structural descriptions of the prior family, while strict interval enclosures remain open and are not needed for the uniform bound.
+Moreover, R17 uses the single rational prior with $t=1/3$ (three orbit worlds $(h,1/3,1/3)$ and permutations, each weight $1/3$, diagonal weight $q=0$) and the same exact $960$-strategy interval enumeration to obtain one-shot coverage of the full range $h\in[2/3,1]$:
+\[
+F_s(h)\ge \frac{49}{162}\approx0.302469135802>0\qquad(\kappa\in[5/3,2]).
+\]
+This coarser bound uses no Krawczyk argument and does not depend on the switching points; one has $49/162\le F_s(h)\le\psi(h)$ on the whole range (the right inequality is strict for $h>2/3$), and the stronger transition-band bound $5543/18000\le F_s(h)\le\psi(h)$ on $h\in[2/3,7/10]$. The switching values are numerically bracketed as $\kappa_{\mathrm{entry}}\in(1.6955,1.6958)$ and $\kappa_{\mathrm{switch}}$ in $(1.7588,1.7594)$ and $(1.7956,1.7963)$; these are structural descriptions of the prior family, while strict interval enclosures remain open and are not needed for the uniform bound.
 
 \section{Algebraic structure at \texorpdfstring{$\kappa=2$}{kappa=2}}
 At the baseline $\kappa=2$, the six value/KKT coordinates $V^*,s^*,x_A^*,m^*,n^*,\lambda^*$ (with parameter $t^*$ and $V^*=V_{\mathrm{seq}}$) are degree-$43$ algebraic numbers. The key field is $K=\mathbb{Q}(t^*)$. One has
@@ -167,7 +171,7 @@ Every strict claim in this paper falls into one of two forms:
 \item a finite set of rational worlds with rational weights and exact Fraction enumeration (lower bounds); or
 \item a rational policy together with a Bernstein/Taylor branch-and-bound or Krawczyk/Hessian interval certificate (upper bounds and uniqueness).
 \end{enumerate}
-Floating-point computations are used only for candidate search and diagnostics, never as proof. A single command \texttt{python reproduce.py} runs seven independent checks covering static, sequential, minimal-polynomial, R12 dual coverage, R12 tightness, R13/R14/R15 field membership and expanded minimal polynomials, and the R16 orbit-prior dual bound; it currently reports $7/7$ checks passed in about $130$ seconds (the R13/R14/R15 check is $9/9$ in about $64$ seconds). Individual commands and file locations are listed in \texttt{REPRODUCE.md}; an internal audit memo is in \texttt{REVIEW.md}. The review is internal and non-formalized: no external peer review, independent third-party recomputation, or Lean/Coq formalization is claimed.
+Floating-point computations are used only for candidate search and diagnostics, never as proof. A single command \texttt{python reproduce.py} runs eight independent checks covering static, sequential, minimal-polynomial, R12 dual coverage, R12 tightness, R13/R14/R15 field membership and expanded minimal polynomials, the R16 orbit-prior dual bound, and the R17 full-prior cover plus R12 audit; it currently reports $8/8$ checks passed (the R13/R14/R15 check is $9/9$ in about $64$ seconds). Individual commands and file locations are listed in \texttt{REPRODUCE.md}; an internal audit memo is in \texttt{REVIEW.md}. The review is internal and non-formalized: no external peer review, independent third-party recomputation, or Lean/Coq formalization is claimed.
 
 \section{Open boundaries and limitations}
 The following statements are not closed and are not used as hypotheses for the certified results:
@@ -179,7 +183,7 @@ The following statements are not closed and are not used as hypotheses for the c
 \end{itemize}
 
 \begin{thebibliography}{9}
-\bibitem{paper} Direction 06 working paper, \emph{PAPER.md} v8 (R5--R16), local repository, 2026.
+\bibitem{paper} Direction 06 working paper, \emph{PAPER.md} v9 (R5--R17), local repository, 2026.
 \bibitem{report} Direction 06 report, \emph{REPORT.md}, local repository, 2026.
 \bibitem{reproduce} Direction 06 reproduction guide, \emph{REPRODUCE.md}, local repository, 2026.
 \bibitem{review} Direction 06 internal audit memo, \emph{REVIEW.md}, local repository, 2026.

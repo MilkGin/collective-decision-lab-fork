@@ -2,7 +2,7 @@
 
 2026-12-29 · 交付面补齐与复核范围 · 理论推导 + 精确证书
 
-- 负责人：MilkGin。分支：`06/MilkGin/sequential-audit`；PR：lania02/collective-decision-lab#18（head `635d180`）。
+- 负责人：MilkGin。分支：`06/MilkGin/sequential-audit`；PR：lania02/collective-decision-lab#18（R5–R17）。
 - 基线：`d85f6fa914545693bbd8f466f274854cf4f79c13`（lania02 main）。只修改/新增本实验目录 `ideas/06/experiments/MilkGin/sequential-audit/`。
 - **时点说明：本计划写于 R5–R14 结果之后，是按 08 交付面补齐缺口的重整计划，不是事前注册或盲测声明。** 已有结果均保留原始轮次目录与提交历史，不追溯改写。
 
@@ -28,8 +28,8 @@
 
 ## 交付清单
 
-- **文档**：`PLAN.md`（本文件）、`PAPER.md`（v8）、`PAPER.tex`（英文 LaTeX 稿）、`PAPER-en.pdf`（`PAPER.tex` 的 pdfLaTeX 编译产物）、`PAPER.pdf`（中文主稿打印版）、`Overview-zh.pdf`（`CONCLUSION.md` 中文图解版）、`REPORT.md`、`REPRODUCE.md`、`REVIEW.md`、`LITERATURE.md`、`BENCHMARK_08.md`（逐项量化）、`MODEL.md`、`CLOSED_FORM_STATIC.md`。
-- **一键复算**：`reproduce.py`，依次运行静态、顺序、V_static 极小多项式、R12 对偶、R12 紧化、R13/R14/R15 域成员与极小多项式、R16 轨道先验下界共 7 组检查并核对标记（末两组分别 9 步、960 策略）；另保留逐项命令表于 `REPRODUCE.md`。
+- **文档**：`PLAN.md`（本文件）、`PAPER.md`（v9）、`PAPER.tex`（英文 LaTeX 稿）、`PAPER-en.pdf`（`PAPER.tex` 的 pdfLaTeX 编译产物）、`PAPER.pdf`（中文主稿打印版）、`Overview-zh.pdf`（`CONCLUSION.md` 中文图解版）、`REPORT.md`、`REPRODUCE.md`、`REVIEW.md`、`LITERATURE.md`、`BENCHMARK_08.md`（逐项量化）、`MODEL.md`、`CLOSED_FORM_STATIC.md`。
+- **一键复算**：`reproduce.py`，依次运行静态、顺序、V_static 极小多项式、R12 对偶、R12 紧化、R13/R14/R15 域成员与极小多项式、R16 轨道先验下界、R17 整段单先验与 R12 审计共 8 组检查并核对标记（R13/R14/R15 为 9 步）；另保留逐项命令表于 `REPRODUCE.md`。
 - **独立复核**：`REVIEW.md` 记录固定版本的内部独立审查、反例方向、证书链核对与仍未闭合项；不宣称外部同行评审或形式化证明。
 - **材料包**：`review_bundle.py` 生成 `runs/06-review.zip`，内含本目录核心文档/脚本/证书与 `SHA256SUMS`；在空目录可解包核对 SHA 并复算核心链。
 - **图表/数据**：现有 165 个 JSON 证书与 `PAPER.md` 结果表；必要时增补汇总 CSV，不改动已有证书数值。
@@ -49,5 +49,6 @@
 - 三参顺序族参数空间 \((m_A,n_B,w)\) 未区间认证；立方体外负根未隔离；无外部同行评审与形式化证明。
 - （已闭合，2026-12-29 R15）\(V_{\mathrm{seq}}(2)\) 六个 43 次极小多项式的显式系数展开。
 - （已闭合，2026-12-29 R16）过渡带 \(h\in[2/3,7/10]\)（\(\kappa\in[5/3,1.70]\)）的静态对偶连续统一正下界：固定先验 \(t=3/10,q=0\) 给 \(F_s(h)\ge5543/18000\)，与 R12 连续段合并覆盖 \(\kappa\in[5/3,2.00]\)。
+- （已闭合，2026-12-29 R17）整段 \(h\in[2/3,1]\)（\(\kappa\in[5/3,2]\)）单一有理先验 \(t=1/3,q=0\) 给统一严格下界 \(F_s(h)\ge49/162\approx0.302469\)（960 策略精确区间枚举，不使用 Krawczyk）；并审计 R12 48 中心覆盖口径：连续下界来自固定可行先验腔室检查 + 策略区间枚举，Krawczyk 仅认证中心点根。
 
 喵
