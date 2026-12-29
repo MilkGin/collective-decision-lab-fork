@@ -212,7 +212,7 @@ m_V(t) = 28025208984375 t⁹ + 26710446093750 t⁸ + 9704641640625 t⁷ + 152298
 - [已证] **六坐标全 K 闭合（R14）**：由 `R1p(t,s)`（`deg_t=9, deg_s=6`）在 p=421 提升得 43 项 `S(t)`，`verify_S.py` 精确验证 `R1p(t,S(t))≡0 mod Pt`；在凸包小盒上 `∂R1p/∂s∈[−2.6827,−2.6827]<0` 且 `S(t*),s*` 均为根 ⇒ **`s*=S(t*)∈K`**（`cert_S_identify.py`）。又 `H=h1(t,s)xA+h0(t,s)` 对 `xA` 一次 ⇒ `XA=−h0/h1 mod Pt∈K`；代入线性方程得 `M,N∈K`，再由 `F_m` 得 `Λ∈K`（`kkt_field.json`）。`verify_kkt_field.py` 验证六个 KKT 方程在 `QQ[t]/(Pt)` 中精确为 0；Krawczyk 半径 `10^-3` 大盒唯一性证书 + 各坐标小盒区间包含（`cert_kkt_field_identify.py`）证明该 K 场元组就是实际 KKT 根 `x*`。五个坐标多项式均 42 次非零，故各坐标 Q-次数均为 43，且 `Q(t*)=Q(s*)=Q(xA*)=Q(m*)=Q(n*)=Q(λ*)=Q(V*)=K`；特别 `V*=R(t*)∈Q(s*)`。
 - [已证] **六个 43 次极小多项式显式展开（R15）**：对每个坐标 `y=P_y(t)`（`P_y∈{R,XA,S,M,N,Λ}`），用精确结式 `Res_t(Pt(t), Y−P_y(t))/lc(Pt)^deg(P_y)` 得到首一 43 次多项式，清分母并除以内容得到本原整系数多项式 `m_y(Y)`（系数存 `minpoly_{V,xA,s,m,n,lam}.json` 与 `.txt`；最高项系数分别为 `V: 5.323e68`、`xA: 8.519e20`、`s: 1.599e22`、`m: 4.86e8`、`n: 1.8e9`、`lam: 5.039e48`，全部 44 项本原、首项为正）。`verify_minpolys.py` 在 `QQ[t]/(Pt)` 中用 Fraction 精确验证 `m_y(P_y(t))≡0 mod Pt`（6/6 通过），并验证六个多项式模 `p=163` 首项不降次且均不可约（Gauss 引理 ⇒ Q 上不可约）；`expand_minpolys.py` 在 6 进程下约 151 s 重建全部系数，`verify_minpolys.py` 约 42 s 独立复核。故这六个显式整系数多项式就是六坐标各自的 43 次极小多项式。
 - **[撤回 R11 的错误判据]**：R11 由 `f` 在 `QQ(t)[V]` 无一次因子推断 `f(t*,V)` 在 `Q(t*)` 也无一次因子，忽略特化可降次；R13 的显式 `R(t)` 即为反例。R11 的 `V*∉Q(t*)`、`V*∉Q(s*)`、`xA*∉Q(t*)` 三条结论均被反例推翻，原证明全部撤回；旧上界 `deg(V*)≤258` 已被精确值 `43` 取代；`T163` 因子表保留为历史记录。
-- 仍缺：一般 κ 切换点、D 下界、ε0>1/32、3 参顺序族参数空间 `(mA,nB,w)` 区间认证与立方体外负根隔离；ψ 级 `F_s≥ψ` 在 h>2/3 与 R12d 矛盾，已撤销为不可达目标（不是缺口）；xA 侧 `Res_s(H,F19)` 的 48 次二元因子作为历史留痕不再构成缺口（`xA*=XA(t*)` 已闭合）。
+- 仍缺：一般 κ 切换点、D 下界、局部 gap 常数 ε0>1/28（R18 已到 1/28）与主证明 ε0>1/32、3 参顺序族参数空间 `(mA,nB,w)` 区间认证与立方体外负根隔离；ψ 级 `F_s≥ψ` 在 h>2/3 与 R12d 矛盾，已撤销为不可达目标（不是缺口）；xA 侧 `Res_s(H,F19)` 的 48 次二元因子作为历史留痕不再构成缺口（`xA*=XA(t*)` 已闭合）。
 - 入口：`close\round13\vseq_algebra\check_r13.py`（R13+R14+R15 共 **9/9 PASS**，实测 64.90 s）；`expand_minpolys.py`（重建 6 个极小多项式，约 151 s）；`verify_minpolys.py`（42 s）；`close\round12\vseq_algebra\check_r12.py`（28 PASS，历史因子记录）；`close\round11\vseq_algebra\check_r11.py`（历史一般纤维证书，三条非成员结论已全部被推翻）；`close\round10\vseq_algebra\check_r10.py`（R10 因子）；R9 `vseq_r9.py`（~270s）、`check_r9.py`。
 
 ## 8 切换边界与参数 (a,c)（早期版本保留）
@@ -271,7 +271,7 @@ python close\round12\static_window\r12_h23_exact.py      # R12b h=2/3 上界解�
 python close\round12\static_window\r12_static_end_exact.py # R12d 静态 ψ 窗口右端精确 =5/3（14 项 PASS）
 python close\round12\static_dual_analytic\check_r12.py   # R12 对偶连续段 [1.70,2.00]
 python close\round12\vseq_algebra\check_r12.py           # R12 V 序列历史因子/模 p 记录（28 PASS）
-python close\round12\kstar_struct\check_r12_tight.py     # R12 ε0=1/30 路线 c（40 PASS / 2 OPEN）
+python close\round12\kstar_struct\check_r12_tight.py     # R12 路线 c 历史记录（R18 更正覆盖范围；40 PASS / 2 OPEN）
 python close\round13\vseq_algebra\check_r13.py           # R13/R14/R15：六坐标全 K、次数 43、六极小多项式显式展开（9/9 PASS，约 65 s）
 python close\round13\vseq_algebra\expand_minpolys.py     # 可选：用精确结式重建六个极小多项式（6 进程约 151 s）
 python close\round13\vseq_algebra\verify_minpolys.py     # 独立验证已落盘的六个极小多项式（约 42 s）
