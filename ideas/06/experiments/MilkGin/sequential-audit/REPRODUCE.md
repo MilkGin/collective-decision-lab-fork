@@ -118,7 +118,7 @@ python 脚本路径   # Windows 下直接 python，无网络依赖
 - 严格证书链均无浮点（Fraction / 整数区间）；任何 `probe_*.py`、`opt_weights.py`、`kink_lp.py`、`lead_cross_r9.py` 仅数值探针，不进证书。
 - `round9\static_window\check_r9.py` 的一行 PASS/OPEN 输出中 `κ=1.67` 等价 1.670；`wd/wp` 是每支权重（3wd+3wp=1）。
 
-## 5b R10–R17 严格证书复算入口
+## 5b R10–R19 严格证书复算入口
 
 均从实验根目录运行（`OMP_NUM_THREADS=4`，Python 3.12；`python` 需带 sympy/numpy/scipy）。各轮顶层 `RESULT.md` 为汇总，分方向目录另有 `RESULT.md`。
 
@@ -154,6 +154,9 @@ python 脚本路径   # Windows 下直接 python，无网络依赖
 | R18 | `python close\round18\piecewise_cover\build_cover.py` | **ε0=1/28 分段先验候选生成**：80 段、逐段数值定点 `t`（scipy 仅候选定位），写 `cover_segments.json`，约 11 s | `cover_segments.json`，PASS |
 | R18 | `python close\round18\piecewise_cover\verify_cover.py` | **ε0=1/28 严格证书**：重算 80 段 × 960 策略精确枚举、精确余量、q 单调性与 B&B 适用条件；覆盖 `[2/3,67101/100000]∋[2/3,HHI28]`，最小精确余量 `9.3625e-8`，约 3 s | `certificate.json`，PASS |
 | R18 | `python close\round18\check_r18.py` | 一键运行路线 c 审计 + 分段先验证书，输出 `R18 check: 2/2 PASS` | 2/2 PASS，约 3.4 s |
+| R19 | `python close\round19\dual_switch\build_r19.py` | **可选重建**：scipy 仅定位候选，写 `r19_certificate.json`（核心 30 叶）；约 30 s | `r19_certificate.json`，PASS |
+| R19 | `python close\round19\dual_switch\verify_r19.py` | **R19 精确证书复核**：960 策略 89 类、入口/切换点/30 核心叶、85 差类非活动严格正性；只读 JSON + Fraction/sympy 重算，不使用旧 `ivutil`；约 39 s | `ok:true,n_fail:0`，exit 0 |
+| R19 | `python close\round19\check_r19.py` | 一键运行 R19 精确复核并核对标记，输出 `R19 dual switch: PASS` | PASS，约 43 s |
 
 **R10–R12 落盘证书（复核者优先看）**：
 
@@ -166,6 +169,7 @@ python 脚本路径   # Windows 下直接 python，无网络依赖
 - `close\round16\orbit_cover\orbit_cover.json`、`RESULT.md`（R16 过渡带下界）。
 - `close\round17\full_cover\full_cover.json`、`RESULT.md`（R17 整段单先验下界 49/162）；`close\round17\audit_r12\audit_r12.json`、`RESULT.md`（R12 覆盖口径审计）；`close\round17\RESULT.md`。
 - `close\round18\audit_r12_route_c\audit_r12_route_c.json`、`RESULT.md`（R18 路线 c P0 可行域缺口：`h=2/3` 违反 `2/1023`）；`close\round18\piecewise_cover\cover_segments.json`、`certificate.json`、`RESULT.md`（R18 80 段固定先验、ε0=1/28、最小精确余量 9.3625e-8）；`close\round18\RESULT.md`。
+- `close\round19\dual_switch\r19_certificate.json`（R19 精确证书，843,481 bytes；入口 `h∈[6957/10000,6958/10000]`、pair-I/switch1 `h∈[7587/10000,7589/10000]`、核心 `h∈[7589/10000,7961/10000]` 30 叶、switch2/pair-II `h∈[7961/10000,7963/10000]`、85 差类非活动最小下界 `147374420561/250000000000000`）、`dual_switch\RESULT.md`、`close\round19\RESULT.md`。
 - `close\round12\RESULT.md`（R12 总表与剩余缺口）；`close\round10\RESULT.md`、`close\round11\RESULT.md`、`close\round13\RESULT.md` 保留各轮净进展。
 
 **R10–R12 已知小坑**：
@@ -175,24 +179,25 @@ python 脚本路径   # Windows 下直接 python，无网络依赖
 - `r12_h23_exact.py` 为 R12b 新增：h=2/3 交叉点对角纯支计划全域上界的纯符号解析证明，闭合 F_s(5/3)=25/81；`r12_static_end_exact.py` 为 R12d 新增：静态 ψ 窗口右端精确 =5/3 的 14 项符号验证；`r12_upper.py` 的 4000 盒 B&B 仅保留为历史尝试。
 - `r12_probe.py`、`r12_probe.json` 仅数值探针，不进证明链；严格判断以 `r12_static_end_exact.json`、`cert_r12_1670.json`、`cert_r12_16674.json` 等证书与 `check_r12.py` 为准。
 - R13/R14/R15 的 `verify_R.py` 只依赖 `f_biv.json` 与 `R_hensel.json`（0.89 s）；`verify_S.py` 依赖 `R1p.json` 与 `S_hensel.json`（0.83 s）；`cert_kkt_root.py` / `cert_R_identify.py` / `cert_S_identify.py` / `cert_kkt_field_identify.py` 全程 Fraction 区间；`cert_q5_irreducible.py` 的不可约性模 `(p=401,t=70)`；`verify_kkt_field.py` 用 `kkt_field.json` 独立验证六 KKT 方程（约 8–10 s）；`kkt_field_construct.py` 重建 `kkt_field.json` 约 82 s（可选）；`expand_minpolys.py` 用精确结式重建六极小多项式约 151 s（可选）；`verify_minpolys.py` 只读落盘文件做本原性、精确消失与 mod 163 不可约验证（约 42 s）；`R_candidate.json` 是已证伪的 CRT 候选，不得引用；`check_r13.py` 会依次重写九个 json 并校验。
-- R10–R18 新增文件已随本轮提交并入 PR #18（R5–R18），等待维护者合并。
+- R10–R18 新增文件已随本轮提交并入 PR #18（R5–R18）；R19 文件追加至同一 PR #18 分支（R5–R19），等待维护者合并。
+- **R19 区间库审计**：共享 `close\round8\static_dual_analytic\ivutil.py` 的 `IV.__pow__` 偶次幂跨零时漏掉 0（如 `IV(-1,1)**2` 返回 `[1,1]` 而非 `[0,1]`）。R19 使用 `r19_core.py` 本地安全 `IV`/`iev`，不复用旧库；R10/R11/R12 历史产物若经过旧 `ivutil`，其重认证仍为未决审计项（不影响 R18/R16/R17 的精确 Fraction 点枚举，也不影响 R19 证书）。
 
 ## 08 对齐新增入口（2026-12-29）
 
 | 入口 | 命令 | 用途 / 期望 |
 |---|---|---|
-| 一键复算 | `python reproduce.py` | 依次运行静态证书、顺序证书、V_static 极小多项式、R12 对偶连续段、R12 ε0 紧化、R13/R14/R15 域成员与极小多项式、R16 轨道先验下界、R17 整段单先验与 R12 审计、R18 分段先验与路线 c 审计 9 组检查并核对标记；本机实测 **9/9 PASS，142.2 s**（包内空目录复验 9/9 PASS，143.4 s） |
-| 中文主稿 PDF | `python typeset.py PAPER.md PAPER.html --pdf PAPER.pdf` | 生成 `PAPER.pdf`（中文主稿 v10 打印版，约 0.8 MB，由 Edge 无头打印同内容 HTML） |
-| 中文短稿 PDF | `python typeset.py CONCLUSION.md Overview-zh.html --pdf Overview-zh.pdf` | 生成 `Overview-zh.pdf`（v10 结论短稿） |
-| 英文 LaTeX 稿与 PDF | `python build_tex.py` | 用 MiKTeX 的 `pdflatex` 两遍编译 `PAPER.tex`，输出 `PAPER-en.pdf`（6 页，333858 bytes）。2026-12-29 在 MiKTeX 25.12 实测 **0 warnings / 0 errors**；构建在隔离临时目录中完成，不污染仓库 |
-| 独立复核记录 | `REVIEW.md` | 固定版本 `635d180` 的内部独立审查记录（非外部同行评审，非形式化证明），文末追加 R15–R18 补充 |
+| 一键复算 | `python reproduce.py` | 依次运行静态证书、顺序证书、V_static 极小多项式、R12 对偶连续段、R12 ε0 紧化、R13/R14/R15 域成员与极小多项式、R16 轨道先验下界、R17 整段单先验与 R12 审计、R18 分段先验与路线 c 审计、R19 切换点与混合活动集证书 10 组检查并核对标记；本机实测 **10/10 PASS，181.4 s**（R19 组 41.8 s） |
+| 中文主稿 PDF | `python typeset.py PAPER.md PAPER.html --pdf PAPER.pdf` | 生成 `PAPER.pdf`（中文主稿 v11 打印版，由 Edge 无头打印同内容 HTML） |
+| 中文短稿 PDF | `python typeset.py CONCLUSION.md Overview-zh.html --pdf Overview-zh.pdf` | 生成 `Overview-zh.pdf`（v11 结论短稿） |
+| 英文 LaTeX 稿与 PDF | `python build_tex.py` | 用 MiKTeX 的 `pdflatex` 两遍编译 `PAPER.tex`，输出 `PAPER-en.pdf`；构建在隔离临时目录中完成，不污染仓库 |
+| 独立复核记录 | `REVIEW.md` | 固定版本 `635d180` 的内部独立审查记录（非外部同行评审，非形式化证明），文末追加 R15–R19 补充 |
 | 范围与计划 | `PLAN.md` | 08 对齐交付计划（写于 R5–R14 之后，非事前注册） |
-| 材料包 | `python review_bundle.py ../../../../../runs/06-review.zip` | 打包 761 文件 + `SHA256SUMS`（约 5.1 MB）；输出必须在实验目录外且拒绝覆盖已有 zip。本机空目录解包核对 SHA 761/761 并在包内跑通 `reproduce.py`（9/9 PASS，143.4 s） |
-| 复核包复算 | 解包后在包根目录运行 `python reproduce.py` | 期望 **All 9 checks passed**；包内含 `static/`、`seq/`、`close/`、`exact_static.py` 与核心文档 |
+| 材料包 | `python review_bundle.py ../../../../../runs/06-review.zip` | 打包核心文件 + `SHA256SUMS`；输出必须在实验目录外且拒绝覆盖已有 zip；本机空目录解包核对 SHA 并在包内跑通 `reproduce.py` |
+| 复核包复算 | 解包后在包根目录运行 `python reproduce.py` | 期望 **All 10 checks passed**；包内含 `static/`、`seq/`、`close/`、`exact_static.py` 与核心文档 |
 
 **已知限制**：
 
 - `PAPER.pdf` 是 Markdown/HTML 打印版，`PAPER-en.pdf` 才是 `PAPER.tex` 的 pdfLaTeX 编译产物；两者内容对应的主稿版本一致，但排版与语言不同，不能声称逐字节一致。
 - `review_bundle.py` 的 SHA256SUMS 只覆盖当前脚本收集的文件，不含构建临时目录；修改文档后需重新生成 bundle 并复验。
 - `REVIEW.md` 仅为仓库内独立脚本复核，不构成外部审稿或形式化证明。
-- 一般 κ 切换点、ε0>1/28 局部 gap、主证明 ε0>1/32、D 下界等仍未闭合项见 `PAPER.md` §10 与 `REPORT.md`；六个 43 次极小多项式已由 R15 展开并复核。
+- 一般 κ 切换点与混合段活动集已由 R19 给出严格逐盒证书；ε0>1/28 局部 gap、主证明 ε0>1/32、D 下界、旧 `ivutil` 影响的历史产物重认证等仍未闭合项见 `PAPER.md` §10 与 `REPORT.md`；六个 43 次极小多项式已由 R15 展开并复核。
