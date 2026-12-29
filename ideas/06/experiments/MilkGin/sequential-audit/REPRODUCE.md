@@ -117,3 +117,50 @@ python 脚本路径   # Windows 下直接 python，无网络依赖
 - `vseq_r9.py` 全链约 270 s；中间结果落 json 后 `check_r9.py` 可单独复核 xA 48 因子（≈27 s）。
 - 严格证书链均无浮点（Fraction / 整数区间）；任何 `probe_*.py`、`opt_weights.py`、`kink_lp.py`、`lead_cross_r9.py` 仅数值探针，不进证书。
 - `round9\static_window\check_r9.py` 的一行 PASS/OPEN 输出中 `κ=1.67` 等价 1.670；`wd/wp` 是每支权重（3wd+3wp=1）。
+
+## 5b R10–R14 严格证书复算入口
+
+均从实验根目录运行（`OMP_NUM_THREADS=4`，Python 3.12；`python` 需带 sympy/numpy/scipy）。各轮顶层 `RESULT.md` 为汇总，分方向目录另有 `RESULT.md`。
+
+| 轮 | 命令 | 证明 / 产出什么 | 期望 |
+|---|---|---|---|
+| R10 | `python close\round10\static_window\check_r10.py` | 静态窗口 1.6685/1.668/1.6675 等复算（约 98 s） | PASS=5 OPEN=1，exit 0 |
+| R10 | `python close\round10\static_dual_analytic\check_r10.py` | 对偶三段 27 中心；`--recompute` 复算 | PASS，exit 0 |
+| R10 | `python close\round10\vseq_algebra\check_r10.py` | `K` 因子 deg_t=39/deg_V=6；deg(V*)≤258（约 24 s） | exit 0 |
+| R10 | `python close\round10\kstar_struct\check_r10_tight.py` | ε0=1/32，c_proof≈0.109881（约 21 s） | ALL PASS，exit 0 |
+| R11 | `python close\round11\static_window\check_r11.py` | 1.668 STRICT、1.669 加厚（约 97 s） | PASS=8 OPEN=1，exit 0 |
+| R11 | `python close\round11\static_dual_analytic\check_r11.py` | 对偶 44 中心（`--recompute` 约 7.5 min） | exit 0 |
+| R11 | `python close\round11\vseq_algebra\check_r11.py` | 历史一般纤维证书；**其 V∉Q(t*)/Q(s*) 与 xA∉Q(t*) 三条结论已被 R13/R14 推翻**（约 38 s） | exit 0（历史） |
+| R11 | `python close\round11\kstar_struct\check_r11_tight.py` | ε0 先验窗边界（约 28 s） | ALL PASS，exit 0 |
+| R12 | `python close\round12\static_window\check_r12.py` | 静态窗口标准证书（含 1.6674 STRICT）+ h=2/3 解析上界 + R12d 右端精确 =5/3 符号证明（实测 167.9 s） | PASS=9 OPEN=3，exit 0 |
+| R12 | `python close\round12\static_window\r12_tighten.py` | **1.6675 最大堆补强 → STRICT（约 26 s）** | exit 0 |
+| R12b | `python close\round12\static_window\r12_tighten_16674.py` | **1.6674 最大堆补叶（默认 28/85·1/255，约 16 s）→ STRICT** | 写 `cert_r12_16674.json` |
+| R12c | `python close\round12\static_window\r12_tighten_16674.py 3000 16670/10000 3160/9547 67/28641 cert_r12_1670.json` | **1.6670 最大堆补叶 → STRICT（约 18 s；R12c 显式复核点）** | 写 `cert_r12_1670.json` |
+| R12d | `python close\round12\static_window\r12_static_end_exact.py` | **静态 ψ 窗口右端精确 = κ=5/3（h=2/3）的符号恒等式 + 紧集连续性证明（14 项 PASS，约 1 s）** | 写 `r12_static_end_exact.json` |
+| R12 | `python close\round12\static_window\r12_probe.py` | 历史数值 LP 探针（非证明链；旧交叉估计已被严格证书取代）（约 38 s） | 写 `r12_probe.json` |
+| R12 | `python close\round12\static_window\r12_probe_cut.py` | 1.6674 历史切平面+SLSQP 候选 sup（仅数值；已被 STRICT 证书取代）（约 40 s） | 写 `r12_probe_cut.json` |
+| R12b | `python close\round12\static_window\r12_h23_exact.py` | **h=2/3 上界解析证明，与对偶下界合并得 F_s(5/3)=25/81**（约 1 s） | 12 项 PASS，写 `r12_h23_exact.json` |
+| R12 | `python close\round12\static_window\r12_validate.py` | Taylor3 外包络安全校验 | PASS |
+| R12 | `python close\round12\static_dual_analytic\check_r12.py` | **对偶连续段 [1.70,2.00]，48 中心**（回放 0.2 s；`--recompute` 逐中心） | exit 0 |
+| R12 | `python close\round12\vseq_algebra\check_r12.py` | V 序列代数，f 在 QQ(t)[V] 不可约（28 PASS） | exit 0 |
+| R12 | `python close\round12\kstar_struct\check_r12_tight.py` | ε0=1/30 路线 c 固定先验局部 gap（40 PASS / 2 OPEN，约 34 s） | exit 0 |
+| R13+R14 | `python close\round13\vseq_algebra\check_r13.py` | **V*=R(t*)∈Q(t*)、deg(V*)=43、f(t*,V)=(V−R)Q5（Q5 不可约）**；**s*=S(t*)、xA*=XA(t*)、m*=M(t*)、n*=N(t*)、λ*=Λ(t*) 全在 K=Q(t*) 且各坐标次数 43**（8 步：R13 四证书 + `verify_S` + `cert_S_identify` + `verify_kkt_field` + `cert_kkt_field_identify`，总约 22.35 s） | 8/8 PASS，exit 0 |
+
+**R10–R12 落盘证书（复核者优先看）**：
+
+- `close\round12\static_window\cert_r12_tight.json`（1.6675 STRICT，margin 1.6015e-7）、`cert_r12_16674.json`（1.6674 STRICT，1.3853e-7）、`cert_r12_16673.json`（1.6673 STRICT，2.0678e-7）、`cert_r12_16672.json`（1.6672 STRICT，2.5404e-7）、`cert_r12_1670.json`（1.6670 STRICT，1.6281e-7）、`cert_r12_166683.json`/`cert_r12_166685.json`/`cert_r12_16669.json`（R12c 冗余显式复核点）、`cert_r12.json`、`r12_probe.json`、`r12_probe_cut.json`、`r12_h23_exact.json`（R12b 解析上界）、`r12_static_end_exact.json`（R12d 右端精确 =5/3，14 项 PASS）、`r12_kkt.json`、`r12_upper.json`。
+- `close\round12\static_dual_analytic\coverage_r12.json`（48 中心）、`cert_interval.json`、`switch_r12.json`、`relation_r12.json`、`RESULT.md`。
+- `close\round12\vseq_algebra\r12_results.json`（历史因子记录；其中 V∉Q(t*)/Q(s*) 结论已被 R13/R14 推翻）、`RESULT.md`。
+- `close\round12\kstar_struct\check_r12_tight.json`（40 PASS / 2 OPEN）、`RESULT.md`。
+- `close\round13\vseq_algebra\verify_R.json`、`kkt_root_cert.json`、`R_identity_cert.json`、`q5_irreducible_cert.json`、`R_hensel.json`、`f_biv.json`、`RESULT.md`（R13：V*=R(t*)∈Q(t*)、deg=43、1+5 分解）。
+- `close\round13\vseq_algebra\R1p.json`、`s_roots_421.json`、`S_hensel.json`、`verify_S.json`、`S_identity_cert.json`、`kkt_field.json`、`verify_kkt_field.json`、`kkt_field_identify_cert.json`、`RESULT.md`（R14：六坐标全在 K、次数均 43；失败候选 `R_candidate.json` 仅留痕不引用）。
+- `close\round12\RESULT.md`（R12 总表与剩余缺口）；`close\round10\RESULT.md`、`close\round11\RESULT.md`、`close\round13\RESULT.md` 保留各轮净进展。
+
+**R10–R12 已知小坑**：
+
+- `python` 默认可能指向不含 sympy 的 sandbox runtime；须用带 sympy 1.14 / numpy / scipy 的 Python 3.12 解释器。
+- `r12_tighten.py` 固定主案例 1.6675（42/131·5/393）；`r12_tighten_16674.py` 为通用最大堆补叶脚本：默认 1.6674（28/85·1/255，STRICT），可选参数 `max_leaves kappa wd wp out_name` 复算 1.6673/1.6672/1.6670；旧失败权 513/1600·61/4800 已弃用。R12d 已解析证明静态 ψ 窗口右端精确为 κ=5/3（h=2/3），故这些 STRICT 点均为冗余显式复核，无“可能仍在窗内/窗外”的 OPEN 争议。
+- `r12_h23_exact.py` 为 R12b 新增：h=2/3 交叉点对角纯支计划全域上界的纯符号解析证明，闭合 F_s(5/3)=25/81；`r12_static_end_exact.py` 为 R12d 新增：静态 ψ 窗口右端精确 =5/3 的 14 项符号验证；`r12_upper.py` 的 4000 盒 B&B 仅保留为历史尝试。
+- `r12_probe.py`、`r12_probe.json` 仅数值探针，不进证明链；严格判断以 `r12_static_end_exact.json`、`cert_r12_1670.json`、`cert_r12_16674.json` 等证书与 `check_r12.py` 为准。
+- R13/R14 的 `verify_R.py` 只依赖 `f_biv.json` 与 `R_hensel.json`（0.89 s）；`verify_S.py` 依赖 `R1p.json` 与 `S_hensel.json`（0.83 s）；`cert_kkt_root.py` / `cert_R_identify.py` / `cert_S_identify.py` / `cert_kkt_field_identify.py` 全程 Fraction 区间；`cert_q5_irreducible.py` 的不可约性模 `(p=401,t=70)`；`verify_kkt_field.py` 用 `kkt_field.json` 独立验证六 KKT 方程（约 8–10 s）；`kkt_field_construct.py` 重建 `kkt_field.json` 约 82 s（可选）；`R_candidate.json` 是已证伪的 CRT 候选，不得引用；`check_r13.py` 会依次重写八个 json 并校验。
+- R10–R14 新增文件已随本轮提交并入 PR #18（R5–R14），等待维护者合并。

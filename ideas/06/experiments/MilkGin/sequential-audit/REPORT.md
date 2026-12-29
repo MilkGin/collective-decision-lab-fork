@@ -3,8 +3,8 @@
 | 字段 | 本次记录 |
 |---|---|
 | 方向、提交账号、实验短名 | 06（延伸自 06 无标签评委聚合） / MilkGin / sequential-audit |
-| 类型和进度 | 理论推导 + 精确证书。主结果均已严格闭合：静态/顺序值双侧界与极小多项式、平台区间 [3/2,1+h*] 与 ψ 窗口 [1+h*,1+h_q]、**κ*=1+h_q 闭合（c_proof=0.118510）**、静态 ψ 窗口严格括号 **[5/3, 1.669]**、一般 κ 对偶连续段 **[1.82, 2.00]**、V_seq(2) 的 t*/s* 43 次不可约；V_seq(2) 的极小多项式仍 [未闭合] |
-| 关联任务 | 本地委托：把 06 方向延伸按 08 的完成度补齐（严格上下界、极小多项式、参数切换边界、顺序常数、对偶证书、驻点解析认证）；R5–R9 追加：平台连续区间、κ* 闭合、静态 ψ 窗口、一般 κ 对偶、V_seq 代数刻画 |
+| 类型和进度 | 理论推导 + 精确证书（R5–R14）。主结果均已严格闭合：静态/顺序值双侧界与极小多项式、平台区间 [3/2,1+h*] 与 ψ 窗口 [1+h*,1+h_q]、**κ*=1+h_q 闭合（主 c_proof=0.118510；ε0=1/32 时 0.109881；路线 c 另证 1/30 局部 gap）**、**静态 ψ 窗口精确为 [1+h*,5/3]（右端有理点 κ=5/3，h=2/3；F_s(5/3)=25/81，R12d 证明 κ∈(5/3,2] 严格 F_s<ψ）**、一般 κ 对偶连续段 **[1.70, 2.00]**（48 中心）、V_seq(2) 的六变量 KKT 坐标 **全部在 K=Q(t*) 且次数均为 43**（R13 证 V*=R(t*)∈Q(t*)、deg(V*)=43、f(t*,V) 1+5 分解；R14 证 s*,xA*,m*,n*,λ* 全在 K 且各生成域相等）；m_V 等范数形式已定、显式系数未展开 |
+| 关联任务 | 本地委托：把 06 方向延伸按 08 的完成度补齐（严格上下界、极小多项式、参数切换边界、顺序常数、对偶证书、驻点解析认证）；R5–R14 追加：平台连续区间、κ* 闭合、静态 ψ 窗口、一般 κ 对偶、V_seq 代数刻画（六坐标全 K 闭合）、ε0 先验窗 |
 | 基线版本 | `d85f6fa914545693bbd8f466f274854cf4f79c13`（lania02 main） |
 | builds_on | `ideas/06/experiments/MilkGin/unlabeled-judge-minimax`（PR #4，`d657549`）的有限真值审计问题；本篇研究「先审计若干位真值再决策」的两步游戏，静态 vs 顺序两类信息结构 |
 | 工具与分工 | 豆包（superagent：并行子代理做精确证书/消元/切换边界/驻点区间认证，本机 Windows Python 3.12，numpy/scipy/sympy 1.14，OMP≤4）；MilkGin 定范围与验收 |
@@ -54,7 +54,7 @@ python close\round9\vseq_algebra\check_r9.py            # R9 xA 48 因子复核�
 1. 静态最优值有二参闭式变分（策略：异类对均匀；10→J_i，01→J_j，11→½(J_i+J_j)，00→q_s·MAJ+(1−q_s)·J_k），最优 u*≈0.6065168391541685，q*≈0.0170569014670679（400 位，`hp_values.txt`），V_static≈0.09574323906。
 2. 顺序最优策略由 165 维切平面 LP 得到并按 S3 对称化：根均匀；x1=1 复审同类，x1=0 另选一类；四个叶子上的 MAJ/J 权重为有理数（见 `seq\cert_seq.json`）。
 3. 上界：有理策略 + Bernstein/Taylor B&B（`static\certify_static.py`、`seq\certify_seq.py`、`close\seq_ub2\*`、`close\round7–9\*`）；驻点侧用 Krawczyk 算子 + Hessian 负定做解析/区间认证。
-4. 极小多项式：V_static 由闭式变分 resultant 消元（deg 40 → 17 → 9 次因子）证 9 次（mod 7/19 不可约）。V_seq(2)：KKT 6 元系统 → 消元得 t*、s* 的 43 次多项式（QQ 不可约 + mod p 见证）；V 本身的极小多项式未取得。
+4. 极小多项式：V_static 由闭式变分 resultant 消元（deg 40 → 17 → 9 次因子）证 9 次（mod 7/19 不可约）。V_seq(2)：KKT 6 元系统 → 消元得 t*、s* 的 43 次多项式（QQ 不可约 + mod p 见证）；R13 用 p-adic Hensel 构造 `R(t)` 并严格证 `V*=R(t*)∈Q(t*)`、`deg(V*)=43`，`f(t*,V)=(V−R)Q5`（Q5 不可约）；R14 再构造 `S(t), XA(t), M(t), N(t), Λ(t)`，证 `s*,xA*,m*,n*,λ*` 全在 `K=Q(t*)`、各坐标 43 次且生成域相等；极小多项式均为范数形式（显式系数未展开）。
 5. 切换边界/参数：R5 证平台区间 [3/2,1+h*]、ψ 窗口 [1+h*,1+h_q] 与 κ* 下界；R6–R7 证 κ* 上界（ε0=1/100 内 gap_F≥(35/4374)Δ²）；R8–R9 把 c_proof 提到 0.028492→0.118510；R6–R9 用轨道先验与 6 设计混合定价静态 ψ 窗口。
 
 ## 结果与差异
@@ -73,10 +73,11 @@ python close\round9\vseq_algebra\check_r9.py            # R9 xA 48 因子复核�
 | **平台区间（gap=0）** | **κ∈[3/2, 1+h*]，1+h*=1.602147977452924…** | d 单位 | **[已证]**（R5；h* 为 2h³−h²−2/27=0 唯一实根） |
 | **ψ 窗口** | **κ∈[1+h*, 1+h_q]，h_q=(5+√105)/24=0.6352896152483166…；F_s=F_q=cψ(h)** | d 单位 | **[已证]**（R5） |
 | **κ*** | **κ* = 1+h_q = 1.6352896152483166…** | — | **[已证]**（R5+R7+R8+R9） |
-| **局部 gap 系数** | Δ=h−h_q∈(0,1/100] ⟹ gap_F ≥ c_proof·Δ²，**c_proof = 293601280/2477445507 ≈ 0.118510**（ε0=1/50: ≈0.109881） | F 单位 | **[已证]**（R9；R7 35/4374≈0.008002，R8 0.028492） |
-| **静态 ψ 窗口右端** | F_s≥cψ(h) 于 κ∈[1.6021,5/3]；F_s<cψ(h) 于 κ=1.669/1.670/1.672/1.674/1.675/1.68 ⟹ **严格括号 [5/3, 1.669]** | d 单位 | **[已证]**（R6+R8+R9）；数值交叉 (1.6666,1.6668) [数值]；精确代数刻画 [未闭合] |
-| **一般 κ 静态对偶** | 18 个有理 κ 点精确下界（R7）+ **连续段 κ∈[1.82, 2.00] 闭合**（19 中心，dh=0.005），F_s≥L0_min≈0.424788；单点 κ=1.72 | d 单位 | **[已证]**（R9）；I 档 h=0.70 失败、κ_entry/κ_switch [未闭合] |
-| **V_seq(2) 代数** | t*, s* 各 43 次不可约（QQ 不可约 + mod p 见证 p=163,421,443,521,607,1229,1289）；V_acc=0.0826226658548702，V_F=0.4131133292743510；V 极小多项式 | — | t*/s* **[已证]**；V 极小多项式 **[未闭合]** |
+| **局部 gap 系数** | 主：Δ∈(0,1/100] ⟹ gap_F ≥ 0.118510·Δ²（c_proof=293601280/2477445507）；R10：ε0=1/32 时 c_proof≈0.109881；R12：路线 c 固定先验另证 ε0=1/30 局部 gap>0（不依赖 F_s≥ψ） | F 单位 | **[已证]**（R9/R10/R12） |
+| **静态 ψ 窗口右端** | **精确右端 κ=5/3（h=2/3）；静态 ψ 窗口为 κ∈[1+h*,5/3]**：F_s≥cψ 于 [1+h*,5/3]；h=2/3 处 F_s=25/81；R12d 证 κ∈(5/3,2] 严格 F_s<ψ；R12c 显式 STRICT 证书（1.66683–1.6685）为冗余复核 | d 单位 | **[已证]**（R6+R12b+R12d）；无剩余代数交叉 |
+| **h=2/3 交叉点（κ=5/3）** | **F_s(5/3)=25/81（F 单位）=5/81（acc 单位）**：对角纯支计划解析上界 \(f\le25/81\) + 3 世界均匀先验精确对偶下界 | d 单位 | **[已证]**（R12b，`r12_h23_exact.py`） |
+| **一般 κ 静态对偶** | **连续段 κ∈[1.70, 2.00] 闭合**：48 中心（I 21 + II 27），L0_min≈0.34521，L1_max≈0.47678<ψ，最薄 ψ−L0=0.01415；κ_entry (1.6955,1.6958)、κ_switch (1.7588,1.7594)/(1.7956,1.7963) [数值] | d 单位 | **[已证]**（R12）；切换点 [未闭合] |
+| **V_seq(2) 代数** | t*, s*, V*, xA*, m*, n*, λ* 均为 43 次不可约代数数（QQ 不可约 + mod p 见证）；**V*=R(t*)∈Q(t*)，deg(V*)=43**（R13）+ **s*=S(t*), xA*=XA(t*), m*=M(t*), n*=N(t*), λ*=Λ(t*) 全在 K=Q(t*) 且各生成域相等**（R14）；`f(t*,V)=(V−R)Q5` 为 1+5 分解；V_acc=0.0826226658548702，V_F=0.4131133292743510；R11 的 `V∉Q(t*)`、`V∉Q(s*)`、`xA∉Q(t*)` 三条结论全部被反例推翻 | — | 六坐标成员/次数 **[已证]**（R13+R14）；m_V 等显式系数 **[未展开]** |
 | 1.64 / 1.636 顺序 gap 证书 | gap/c>0（历史版本，已被 κ* 定理取代） | — | 已证（`close/switch2/gap_cert.json`、`close/round6/seq_upper`） |
 
 **与基线的差异**：基线（unlabeled-judge-minimax）研究无标签聚合的 minimax；本实验把「有限真值审计」做成两步决策游戏，给出静态与顺序两类信息结构的精确极小极大值、静态值的代数次数、参数 (a,c) 的切换边界与 κ* 的精确位置。两者共享同一套「有限世界混合下界 + 多项式上界证书」的工具链。
@@ -93,13 +94,13 @@ python close\round9\vseq_algebra\check_r9.py            # R9 xA 48 因子复核�
 - **静态 B&B 假象**：R7 旧 `worst` 口径把已剪枝盒界与 (1,1,1) 角点混入导致 1.0/c 假象（已修）；R8 的 1.68 对称族薄边距（2.9e-6）未闭合，改用 6 设计计划。
 - **R9 静态 1.672 之前是 borderline**（R8 包络 margin 6.87e-9）：Taylor 中心展开 + 可行域顶点感知包络在 R9 闭合 1.672（margin 1.85e-6）。
 - **R9 对偶 h=0.70**：cond≈78.4、q0 方向收缩 1.78，陷局部根（I 档其它中心 0.72–0.79 包含成立）；E−L 过渡段 0.75–0.79 非紧 slack 为负。
-- **V_seq(2) 消元**：R8 t/s 43 次多项式候选 → R9 证不可约；V 极小多项式路线 A 最后 Res_t(Pt*,K) 爆炸（K deg_t=101, deg_V=6）；xA 侧 48 次二元因子仍含 t。
-- **未闭合**：(1) 静态 ψ 窗口 1.669 margin 3.84e-7 偏薄；交叉点精确代数方程未得。(2) 一般 κ 对偶连续段仅 [1.82,2.00]（+1.72）；h=0.70、I 档过渡段、κ_entry/κ_switch 严格夹逼、活动集符号分解、L≥cψ 未得。(3) V 极小多项式、xA 单变量化、V 次数与全局最优性证未得。(4) ε0>1/30 受先验窗 h_q+ε0≤2/3（max ε0=(11−√105)/24≈0.031377）限制；D 下界未闭合（证明不用）。(5) 3 参顺序族参数空间 (mA,nB,w) 未区间认证；立方体外负根未隔离。详见 `PAPER.md` §10。
+- **V_seq(2) 消元**：R8 t/s 43 次多项式候选 → R9 证不可约；R10–R12 的 `V∉Q(t*)`/`V∉Q(s*)` 判据因忽略特化降次而撤回；R13 用 Hensel 显式构造 `R(t)` 反驳并闭合 `V*=R(t*)∈Q(t*)`、`deg(V*)=43`；R14 构造 `S,XA,M,N,Λ` 并证六坐标全在 K 且次数均 43，同时推翻 `V∉Q(s*)`、`xA∉Q(t*)`；xA 48 次二元因子仅作历史记录。
+- **未闭合**：(1) 静态 ψ 窗口已闭合：窗口精确 κ∈[1+h*,5/3]（h∈[h*,2/3]），F_s(5/3)=25/81（R12b 上界 + 精确对偶下界），κ∈(5/3,2] 严格 F_s<ψ（R12d，`r12_static_end_exact.py`）；R12c 的 1.66683–1.6685 STRICT 证书为冗余复核，不再有精确代数交叉缺口。(2) 一般 κ 对偶切换点 κ_entry/κ_switch 严格夹逼、混合段活动集符号分解、L≥cψ 未得。(3) V_seq(2) 六坐标的 43 次极小多项式显式系数展开（范数形式已定，均未展开）。(4) ε0>1/32 主证明受静态先验窗限制；R12 路线 c 仅覆盖 1/30 局部 gap，ψ 级 F_s≥ψ 差 1.88e-5；D 下界未闭合。(5) 3 参顺序族参数空间 (mA,nB,w) 未区间认证；立方体外负根未隔离；静态 KKT 非活跃世界 fP−fD 符号包围未做（不影响值与窗口）。详见 `PAPER.md` §10。
 - 不能推出的结论：不能由 κ=1.625 的数值正 gap 断言其严格性（现已被 κ* 定理覆盖）；不能由 mod p 不可约省掉 Gauss 引理的论证。
 
 ## 交接
 
-- **复核者优先查**：`static/cert_static.json`、`seq/cert_seq.json` 的 lower 世界/权（是否在 D 内、和是否为 1）与 upper 盒数；`close/stat_cert/stat_cert.py` 的 Krawczyk 包含与 Hessian 主子式；`close/round9/static_window/cert_r9.json` 的 6 点 STRICT；`close/round9/static_dual_analytic/cert_interval.json` 的 [1.82,2.00] 连续段与 960 策略枚举；`close/round9/kstar_struct/check_r9_tight.json` 的 c_proof；`close/round9/vseq_algebra/vseq_r9.json` 的 43 次多项式与 mod p 见证。
-- **下一项最有价值的检验**：静态窗口交叉精确代数刻画与 1.669 margin 加厚；一般 κ 对偶把连续段扩到 [1.70,2.00]（I 档/过渡段）；V_seq(2) 极小多项式（换消元序/模 p）；ε0 突破先验窗。
-- 目录：`static/`、`seq/`、`switch/`（早期）、`close/minpoly/`、`close/seq_ub2/`、`close/stat_cert/`、`close/stat_cert3/`、`close/switch2/`、`close/static_dual/`（至 PR #18 前）；**`close/round5/`–`close/round9/`（R5–R9 脚本、证书、RESULT.md，每轮顶层有汇总）**；`PAPER.md`（主稿 v4）、`REPRODUCE.md`、`LITERATURE.md`、`MODEL.md`、`CONCLUSION.md`。
-- 共享文件（首页、项目索引、书目）由整合者另行更新；仅 fork 分支 `06/MilkGin/sequential-audit`，PR #18 保持 Draft。
+- **复核者优先查**：`static/cert_static.json`、`seq/cert_seq.json` 的 lower 世界/权（是否在 D 内、和是否为 1）与 upper 盒数；`close/stat_cert/stat_cert.py` 的 Krawczyk 包含与 Hessian 主子式；`close/round12/static_window/cert_r12_1670.json`（1.6670 STRICT，margin 1.6281e-7）、`cert_r12_16674.json`（1.6674 STRICT）、`cert_r12_16673.json`、`cert_r12_16672.json`、`cert_r12_tight.json`；`close/round12/static_window/r12_static_end_exact.py`（或 `r12_static_end_exact.json`，14 项 PASS）证明静态 ψ 窗口右端精确为 κ=5/3（h=2/3）；`close/round12/static_window/r12_h23_exact.py` 的 h=2/3 上界；`close/round12/static_dual_analytic/coverage_r12.json` 的 48 中心 [1.70,2.00]；`close/round12/kstar_struct/check_r12_tight.json` 的路线 c 局部 gap；`close/round13/vseq_algebra/check_r13.py`（R13+R14 共 **8/8 PASS**，约 22.35 s）及 `verify_R.json`、`kkt_root_cert.json`、`R_identity_cert.json`、`q5_irreducible_cert.json`、`verify_S.json`、`S_identity_cert.json`、`verify_kkt_field.json`、`kkt_field_identify_cert.json`（六坐标全在 K 且次数 43）。R11/R12 的 `V∉Q(t*)/Q(s*)/xA∉Q(t*)` 记录仅保留为历史，三条结论均已被 R13/R14 推翻。
+- **下一项最有价值的检验**：一般 κ 对偶切换点 κ_entry/κ_switch 严格夹逼（面支 Krawczyk + 全局最优性）；V_seq(2) 的 `m_V`、`m_xA` 等 43 次极小多项式显式系数展开（范数形式已定）；ε0>1/32 需静态先验窗突破或全 D 新先验族（静态窗口右端已精确闭合为 5/3，见 `close/round12/static_window/r12_static_end_exact.py`）。
+- 目录：`static/`、`seq/`、`switch/`（早期）、`close/minpoly/`、`close/seq_ub2/`、`close/stat_cert/`、`close/stat_cert3/`、`close/switch2/`、`close/static_dual/`（至 PR #18 前）；**`close/round5/`–`close/round13/`（R5–R14 脚本、证书、RESULT.md，每轮顶层有汇总；R14 与 R13 同置 `round13/vseq_algebra/`）**；`PAPER.md`（主稿 v7）、`REPRODUCE.md`、`LITERATURE.md`、`MODEL.md`、`CONCLUSION.md`。
+- 共享文件（首页、项目索引、书目）由整合者另行更新；仅 fork 分支 `06/MilkGin/sequential-audit`，PR #18 已更新至 R5–R14，等待维护者合并。
