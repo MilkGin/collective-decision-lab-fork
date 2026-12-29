@@ -98,6 +98,16 @@ python close\round9\vseq_algebra\check_r9.py            # R9 xA 48 因子复核�
 - **未闭合**：(1) 静态 ψ 窗口已闭合：窗口精确 κ∈[1+h*,5/3]（h∈[h*,2/3]），F_s(5/3)=25/81（R12b 上界 + 精确对偶下界），κ∈(5/3,2] 严格 F_s<ψ（R12d，`r12_static_end_exact.py`）；R12c 的 1.66683–1.6685 STRICT 证书为冗余复核，不再有精确代数交叉缺口。(2) 一般 κ 对偶切换点 κ_entry/κ_switch 严格夹逼、混合段活动集符号分解、L≥cψ 未得。(3) V_seq(2) 六坐标的 43 次极小多项式显式系数展开（范数形式已定，均未展开）。(4) ε0>1/32 主证明受静态先验窗限制；R12 路线 c 仅覆盖 1/30 局部 gap，ψ 级 F_s≥ψ 差 1.88e-5；D 下界未闭合。(5) 3 参顺序族参数空间 (mA,nB,w) 未区间认证；立方体外负根未隔离；静态 KKT 非活跃世界 fP−fD 符号包围未做（不影响值与窗口）。详见 `PAPER.md` §10。
 - 不能推出的结论：不能由 κ=1.625 的数值正 gap 断言其严格性（现已被 κ* 定理覆盖）；不能由 mod p 不可约省掉 Gauss 引理的论证。
 
+## 08 对齐交付面（2026-12-29 补齐）
+
+按 `BENCHMARK_08.md` 的 12 项口径补齐交付面，本轮新增/明确：
+
+- `PLAN.md`（范围与判据，写于 R5–R14 之后，非事前注册）、`REVIEW.md`（固定版本 `635d180` 的内部独立复核，非外部审稿）、`PAPER.tex`（英文 LaTeX 稿，尚未在本机编译）、`PAPER.pdf` 与 `Overview-zh.pdf`（由 `typeset.py` 将 `PAPER.md` / `CONCLUSION.md` 转 HTML 后经 Edge 无头打印，**不是由 `PAPER.tex` 编译得到**）。
+- `reproduce.py`：6 组检查一键复算，本机实测 **6/6 PASS，62.7 s**；覆盖静态、顺序、V_static 极小多项式、R12 对偶连续段、R12 ε0 紧化、R13/R14 域成员。
+- `review_bundle.py`：生成 `runs/06-review.zip`（721 个文件 + `SHA256SUMS`，约 4.6 MB）；已在空目录解包核对全部 SHA 并跑通 `reproduce.py`。
+- `LITERATURE.md` 更新至 v7（R5–R14），新增 `forward.csv`（12 条主张→证书/脚本路径映射）；`BENCHMARK_08.md` 同口径复算由 68.5% 升至 84.4%（仍差 `PAPER.tex` 实际编译与外部独立评审等）。
+- 仍未对齐 08 的部分：`PAPER.tex` 未编译；无外部同行评审/第三方独立复算/形式化证明；`forward.csv` 只做内部主张映射，尚无 08 式系统检索范围记录；六坐标 43 次极小多项式显式系数、一般 κ 切换点等数学缺口保持不变。
+
 ## 交接
 
 - **复核者优先查**：`static/cert_static.json`、`seq/cert_seq.json` 的 lower 世界/权（是否在 D 内、和是否为 1）与 upper 盒数；`close/stat_cert/stat_cert.py` 的 Krawczyk 包含与 Hessian 主子式；`close/round12/static_window/cert_r12_1670.json`（1.6670 STRICT，margin 1.6281e-7）、`cert_r12_16674.json`（1.6674 STRICT）、`cert_r12_16673.json`、`cert_r12_16672.json`、`cert_r12_tight.json`；`close/round12/static_window/r12_static_end_exact.py`（或 `r12_static_end_exact.json`，14 项 PASS）证明静态 ψ 窗口右端精确为 κ=5/3（h=2/3）；`close/round12/static_window/r12_h23_exact.py` 的 h=2/3 上界；`close/round12/static_dual_analytic/coverage_r12.json` 的 48 中心 [1.70,2.00]；`close/round12/kstar_struct/check_r12_tight.json` 的路线 c 局部 gap；`close/round13/vseq_algebra/check_r13.py`（R13+R14 共 **8/8 PASS**，约 22.35 s）及 `verify_R.json`、`kkt_root_cert.json`、`R_identity_cert.json`、`q5_irreducible_cert.json`、`verify_S.json`、`S_identity_cert.json`、`verify_kkt_field.json`、`kkt_field_identify_cert.json`（六坐标全在 K 且次数 43）。R11/R12 的 `V∉Q(t*)/Q(s*)/xA∉Q(t*)` 记录仅保留为历史，三条结论均已被 R13/R14 推翻。

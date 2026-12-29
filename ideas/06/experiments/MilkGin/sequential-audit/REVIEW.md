@@ -1,0 +1,38 @@
+# 06 有限真值审计：内部独立复核记录
+
+**复核结论：R5–R14 的核心数值、极小多项式、切换窗口与 R13/R14 域成员结论在固定版本上通过程序复核；未发现反例。** 本复核是同一仓库内的独立脚本核对与风险排查，不是外部同行评审，也不是形式化证明。审查对象固定为提交 `635d18096968f40621188a6a2b41f656431ad433`；`PLAN.md`、`REVIEW.md`、`BENCHMARK_08.md` 等交付对齐文件写于其后，不改变本记录审查的数学版本。
+
+## 一、审查对象与复算入口
+
+- 复核对象：`PAPER.md` v7、`REPORT.md`、`REPRODUCE.md`、`close/round13/RESULT.md`、`close/round13/vseq_algebra/RESULT.md`，以及 `static/`、`seq/`、`close/minpoly/`、`close/round12/`、`close/round13/` 的脚本与 JSON 证书。
+- 环境：Windows 本机，Python 3.12.10（sympy 1.14、numpy、scipy），`OMP_NUM_THREADS=4`；证书判定只用标准库 + `Fraction`，浮点只用于候选探测。
+- 一键入口：`python reproduce.py`（本文件新增，执行下列 6 组检查并核对标记）；逐项命令与耗时见 `REPRODUCE.md`。
+- 固定版本命令行实测输出（2026-12-29）：
+
+| # | 检查脚本 | 实测输出摘要 | 判定 |
+|---:|---|---|---|
+| 1 | `static\certify_static.py`（3.5 s） | 下界 0.09574324，上界 0.09574340，gap 1.64e-7，B&B 749 盒/深度 29；`ALL PASS` | PASS |
+| 2 | `seq\certify_seq.py`（13.9 s） | \(L=0.08262262\)，\(U=0.08262340\)，gap 7.83e-7；\(U_{\rm cube}=0.08262458\)，gap 1.96e-6；`ALL PASS` | PASS |
+| 3 | `close\minpoly\verify_all.py`（1.8 s） | \(R_1=g_8g_9\)、\(T\) 次数 36 因子 (9,27)、\(m_V\mid T\)、mod 7/19 均 9 次不可约、content gcd 1 | PASS |
+| 4 | `close\round12\static_dual_analytic\check_r12.py`（0.1 s 回放） | 连续段 \([1.70,2.00]\) 48 中心 PASS；\(L<\psi\) 全程（最薄 \(\psi-L_0=0.01415\)）；\(\kappa_{\rm entry}\)、\(\kappa_{\rm switch}\) 显式 OPEN | 部分 PASS（2 项明确未闭合） |
+| 5 | `close\round12\kstar_struct\check_r12_tight.py`（23.6 s） | 40 项结构检查 PASS；\(\varepsilon_0=1/30,1/25\) 先验窗未覆盖的 2 项 OPEN；路线 c 固定先验局部 gap 证书 PASS，路线 a/b 仍 OPEN | PASS（附 OPEN） |
+| 6 | `close\round13\vseq_algebra\check_r13.py`（20.9 s） | `verify_R`、`cert_kkt_root`、`cert_R_identify`、`cert_q5_irreducible`、`verify_S`、`cert_S_identify`、`verify_kkt_field`、`cert_kkt_field_identify` 八步全过；`R13/R14 check: 8/8 PASS` | PASS |
+
+## 二、重点风险方向与反例检查
+
+1. **否定结论是否被过度外推**：R11 曾记录 \(V^*\notin Q(t^*)\)、\(V^*\notin Q(s^*)\)、\(x_A^*\notin Q(t^*)\)。R13/R14 构造显式 Hensel 提升多项式 \(R,S,XA,M,N,\Lambda\in\mathbb Q[t]\)，并证六坐标同在 \(K=\mathbb Q(t^*)\)、次数均 43；三条旧结论已撤回。复核确认 `PAPER.md`、`REPORT.md`、`REPRODUCE.md`、本轮 `RESULT.md` 均同步写明撤回，未把历史 `check_r11.py` 输出当现行结论。
+2. **“域成员”是否只靠数值判断**：`verify_R.py` 检查 \(f(t,R(t))\bmod P_t=0\)；`verify_S.py` 对比 30 位十进制；`cert_R_identify.py`/`cert_S_identify.py` 用 Fraction 区间证 \(f_V\) 与 \(dR_1'/ds\) 符号；`verify_kkt_field.py` 用 `kkt_field.json` 核六条 KKT 方程均零（`all_EQ_zero True`）。因此域成员与 KKT 相容性分别有独立程序证据；`cert_kkt_root.py` 给 Krawczyk 根盒（rad \(10^{-25}\)，盒宽 \(2.2\times10^{-40}\)）。
+3. **1+5 分解是否真正不可约**：`cert_q5_irreducible.py` 在模 \((p=401,t=70)\) 验证 \(Q(70,V)\) 5 次因子不可约，配合 \(\deg(V^*)=43\) 与 \(f(t^*,V)=(V-R)Q_5\) 的域内分解，排除 \(Q_5\) 在 \(K\) 上继续分裂；不把“数值近似因式”当证明。
+4. **证书上界是否覆盖整域**：静态上界来自有理策略 + 749 盒 Bernstein B&B（整立方体同值）；顺序上界来自有理策略 + 1035 盒 B&B，另有整立方体 913 盒上界作为无域剪枝对照。两份证书均用 `Fraction` 记录上下界与盒数，不依赖浮点优化器。
+5. **切换窗口是否仍有代数交叉**：R12d 用 14 项符号恒等式证静态 \(\psi\) 窗口右端恰为 \(h=2/3\)（\(\kappa=5/3\)），且 \(h>2/3\) 时 \(F_s<\psi\)；R12b 用对角纯支计划全域上界 + 3 世界均匀对偶下界得 \(F_s(5/3)=25/81\)。R12c 的 1.66683–1.6685 STRICT 证书仅作冗余复核。
+6. **参数空间盲点**：一般 \(\kappa\) 的 \(\kappa_{\rm entry}\) 数值括号 \((1.6955,1.6958)\) 与 \(\kappa_{\rm switch}\) I→II \((1.7588,1.7594)\)、mixed→II \((1.7956,1.7963)\) 均未严格夹逼；混合段活动集 18/9/6 未做严格符号分解；\(L\ge c\psi\) 未得。这些在 `PAPER.md` §10 与 `REPORT.md` 均标为 [未闭合]/[数值]，未冒充已证。
+7. **\(\varepsilon_0\) 与先验窗**：主证明只给 \(\varepsilon_0=1/32\)；路线 c 固定先验给 \(1/30\) 局部 gap，不覆盖全参数；\(\psi\) 级 \(F_s\ge\psi\) 差 \(1.88\times10^{-5}\)。`check_r12_tight.py` 的 2 项 OPEN 与路线 a/b OPEN 均如实保留。
+8. **外推限制**：有限样本证书不能替代极限定理；`V_seq(2)` 的 43 次极小多项式目前是“成员/次数/范数形式”已证，显式系数未展开；三参族参数空间、立方体外负根、静态 KKT 非活跃世界符号包围均未认证。
+
+## 三、复核工具与本记录的限制
+
+- 复核脚本均为仓库内已提交代码；本次只重新运行并读其输出，不修改被审脚本的数学逻辑。`certify_static.py` 等脚本运行时会重写部分 JSON 的 `elapsed_s` 时间戳，数值字段未变。
+- 本记录没有聘请外部审稿人、没有独立第三方复算、没有形式化证明（Lean/Coq）；因此“通过”仅表示固定版本上的内部证书链自洽，不能表述为外部认证。
+- 复核后仍未闭合项已在 `PAPER.md` §10、`REPORT.md`「失败尝试与边界」和本文件第二节逐条列出；后续若声称闭合任一项目，须新增固定提交、严格证书与对应 `RESULT.md`，并更新本记录的审查版本。
+
+喵

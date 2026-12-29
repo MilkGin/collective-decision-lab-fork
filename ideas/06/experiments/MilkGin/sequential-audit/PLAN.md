@@ -1,0 +1,52 @@
+# 06　有限真值审计与最优顺序决策：交付对齐计划
+
+2026-12-29 · 交付面补齐与复核范围 · 理论推导 + 精确证书
+
+- 负责人：MilkGin。分支：`06/MilkGin/sequential-audit`；PR：lania02/collective-decision-lab#18（head `635d180`）。
+- 基线：`d85f6fa914545693bbd8f466f274854cf4f79c13`（lania02 main）。只修改/新增本实验目录 `ideas/06/experiments/MilkGin/sequential-audit/`。
+- **时点说明：本计划写于 R5–R14 结果之后，是按 08 交付面补齐缺口的重整计划，不是事前注册或盲测声明。** 已有结果均保留原始轮次目录与提交历史，不追溯改写。
+
+## 问题、模型与范围
+
+三位二元评委，世界 \(r=(r_1,r_2,r_3)\in[0,1]^3\)，类 \(k\) 以概率 \(c\) 成为少数派的先验固定；每类准确率约束由 \(a\) 给出。静态（static）先选类对再看两点；顺序（sequential）先看 \(x_1\) 再按结果选 \(k_2\) 看 \(x_2\)。目标为极小极大悔损 \(V_{\mathrm{static}},V_{\mathrm{seq}}\)，标度化 \(F=V/c\)，\(\kappa=(1-a)/c\)，\(h=\kappa-1\)。
+
+本计划冻结的核心目标（与 `REPORT.md:7` 一致）：
+
+1. **严格上下界**：静态、顺序及切换区间均给出有理下界 + 有理策略多项式上界；拒绝浮点/solver 冒充证书。
+2. **极小多项式**：\(V_{\mathrm{static}}\) 的 9 次极小多项式显式给出并证不可约；\(V_{\mathrm{seq}}(2)\) 六坐标的次数与域成员关系显式证明，显式 43 次极小多项式系数列为后续扩展。
+3. **参数切换边界**：平台区间、\(\kappa^*\)、静态 \(\psi\) 窗口右端、一般 \(\kappa\) 对偶连续段与剩余切换点。
+4. **顺序常数**：\(\kappa\ge2\) 顺序常数双侧证书与三参族驻点认证。
+5. **对偶证书**：静态对偶世界/权重/区间覆盖，以及 \(L<\psi\) 的边界。
+6. **驻点解析认证**：Krawczyk 存在唯一性、Hessian 负定、立方体内全局根隔离。
+
+## 判据、失效条件与诚实边界
+
+- 证书以标准库 + `Fraction` 为最终判据；Bernstein/Taylor B&B 必须在给定盒上给出严格含入；任何“数值探针”只作候选，不进结论链。
+- 若严格证书失败、区间含入重叠或结论依赖未被覆盖的参数点，必须降级为 [严格双边界] / [数值] / [未闭合]，不得保留已证标签。
+- 若某轮结论与已有证书冲突，先固定反例与版本，再撤回旧结论并在 `PAPER.md`、`REPORT.md` 与对应 `RESULT.md` 同步标注；R11 的 \(V^*\notin Q(t^*)\)、\(V^*\notin Q(s^*)\)、\(x_A^*\notin Q(t^*)\) 三条即按此流程撤回。
+- 08 基准对齐只量化交付面（PLAN、REPORT、REPRODUCE、REVIEW、LITERATURE、`.tex`+PDF、复算脚本、bundle/SHA、数据）；不把科学突破性折入“完成度”。
+
+## 交付清单
+
+- **文档**：`PLAN.md`（本文件）、`PAPER.md`（v7）、`PAPER.tex`（英文 LaTeX 稿）、`PAPER.pdf`（中文主稿打印版）、`Overview-zh.pdf`（`CONCLUSION.md` 中文图解版）、`REPORT.md`、`REPRODUCE.md`、`REVIEW.md`、`LITERATURE.md`、`BENCHMARK_08.md`（逐项量化）、`MODEL.md`、`CLOSED_FORM_STATIC.md`。
+- **一键复算**：`reproduce.py`，依次运行静态、顺序、极小多项式、R12 对偶、R12 紧化、R13/R14 八个独立检查并核对标记；另保留逐项命令表于 `REPRODUCE.md`。
+- **独立复核**：`REVIEW.md` 记录固定版本的内部独立审查、反例方向、证书链核对与仍未闭合项；不宣称外部同行评审或形式化证明。
+- **材料包**：`review_bundle.py` 生成 `runs/06-review.zip`，内含本目录核心文档/脚本/证书与 `SHA256SUMS`；在空目录可解包核对 SHA 并复算核心链。
+- **图表/数据**：现有 165 个 JSON 证书与 `PAPER.md` 结果表；必要时增补汇总 CSV，不改动已有证书数值。
+
+## 执行顺序
+
+1. 固定版本与目录，清点 R5–R14 文档/脚本/证书；写 `PLAN.md` 与 `REVIEW.md`。
+2. 编写并实测 `reproduce.py`；将成功输出与耗时写入 `REPRODUCE.md`。
+3. 生成 `PAPER.tex`、`PAPER.pdf`、`Overview-zh.pdf`；在 `REPORT.md` 说明 PDF 生成方式与未用 TeX 编译的限制。
+4. 编写并实测 `review_bundle.py`；在空目录校验 SHA 与一键复算。
+5. 更新 `BENCHMARK_08.md` 逐项评分；完成 `tools.check_submission`、`lab.py verify`、单测；经用户授权后提交/推送并更新 PR 文案。
+
+## 剩余研究缺口（不在本轮假装闭合）
+
+- 一般 \(\kappa\) 的 \(\kappa_{\mathrm{entry}}\) 精确夹逼、\(\kappa_{\mathrm{switch}}\) 与混合段活动集严格符号分解、\(L\ge c\psi\) 未得。
+- \(V_{\mathrm{seq}}(2)\) 六个 43 次极小多项式的显式系数展开（目前为范数形式/域成员与次数证书）。
+- \(\varepsilon_0>1/32\) 主证明受静态先验窗限制；路线 c 仅给 \(\varepsilon_0=1/30\) 固定先验局部 gap；\(\psi\) 级 \(F_s\ge\psi\) 差 1.88e-5；\(D\) 下界未闭合。
+- 三参顺序族参数空间 \((m_A,n_B,w)\) 未区间认证；立方体外负根未隔离；无外部同行评审与形式化证明。
+
+喵

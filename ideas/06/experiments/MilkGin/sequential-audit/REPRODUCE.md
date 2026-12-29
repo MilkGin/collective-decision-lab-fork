@@ -164,3 +164,22 @@ python 脚本路径   # Windows 下直接 python，无网络依赖
 - `r12_probe.py`、`r12_probe.json` 仅数值探针，不进证明链；严格判断以 `r12_static_end_exact.json`、`cert_r12_1670.json`、`cert_r12_16674.json` 等证书与 `check_r12.py` 为准。
 - R13/R14 的 `verify_R.py` 只依赖 `f_biv.json` 与 `R_hensel.json`（0.89 s）；`verify_S.py` 依赖 `R1p.json` 与 `S_hensel.json`（0.83 s）；`cert_kkt_root.py` / `cert_R_identify.py` / `cert_S_identify.py` / `cert_kkt_field_identify.py` 全程 Fraction 区间；`cert_q5_irreducible.py` 的不可约性模 `(p=401,t=70)`；`verify_kkt_field.py` 用 `kkt_field.json` 独立验证六 KKT 方程（约 8–10 s）；`kkt_field_construct.py` 重建 `kkt_field.json` 约 82 s（可选）；`R_candidate.json` 是已证伪的 CRT 候选，不得引用；`check_r13.py` 会依次重写八个 json 并校验。
 - R10–R14 新增文件已随本轮提交并入 PR #18（R5–R14），等待维护者合并。
+
+## 08 对齐新增入口（2026-12-29）
+
+| 入口 | 命令 | 用途 / 期望 |
+|---|---|---|
+| 一键复算 | `python reproduce.py` | 依次运行静态证书、顺序证书、V_static 极小多项式、R12 对偶连续段、R12 ε0 紧化、R13/R14 域成员 6 组检查并核对标记；本机实测 **6/6 PASS，62.7 s**（包内空目录复验亦为 62.7 s） |
+| 中文主稿 PDF | `python typeset.py PAPER.md PAPER.html --pdf PAPER.pdf` | 生成 `PAPER.pdf`（中文主稿 v7 打印版，约 0.7 MB）。本机无 TeX 发行版，因此 PDF 由 Edge 无头打印同内容 HTML 生成，**不是由 `PAPER.tex` 编译得到** |
+| 中文短稿 PDF | `python typeset.py CONCLUSION.md Overview-zh.html --pdf Overview-zh.pdf` | 生成 `Overview-zh.pdf`（v7 结论短稿） |
+| 英文 LaTeX 稿 | `PAPER.tex` | 自包含英文 LaTeX 稿（article + amsmath/booktabs/hyperref），可在装有 pdfLaTeX 的环境编译；本机尚未编译验证 |
+| 独立复核记录 | `REVIEW.md` | 固定版本 `635d180` 的内部独立审查记录（非外部同行评审，非形式化证明） |
+| 范围与计划 | `PLAN.md` | 08 对齐交付计划（写于 R5–R14 之后，非事前注册） |
+| 材料包 | `python review_bundle.py ../../../../../runs/06-review.zip` | 打包 720 个文件 + `SHA256SUMS`（约 4.6 MB）；输出必须在实验目录外且拒绝覆盖已有 zip。本机已在空目录解包核对 720/720 SHA 并通过 `reproduce.py` |
+| 复核包复算 | 解包后在包根目录运行 `python reproduce.py` | 期望 **All 6 checks passed**；包内含 `static/`、`seq/`、`close/`、`exact_static.py` 与核心文档 |
+
+**已知限制**：
+
+- `PAPER.tex` 尚未在本机编译，引用/页码需在含 TeX Live 或 MiKTeX 的环境复核；`PAPER.pdf` 是 Markdown 打印版，不能声称与 `PAPER.tex` 逐字节一致。
+- `REVIEW.md` 仅为仓库内独立脚本复核，不构成外部审稿或形式化证明。
+- 一般 κ 切换点、六坐标 43 次极小多项式显式系数、ε0>1/32 等仍未闭合项见 `PAPER.md` §10 与 `REPORT.md`。

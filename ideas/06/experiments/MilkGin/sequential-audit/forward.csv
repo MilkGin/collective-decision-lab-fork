@@ -1,0 +1,13 @@
+claim_id,claim,status,evidence_path,notes
+C1,V_static in [0.0957432356 0.0957434] gap 1.64e-7,已证,static/certify_static.py; static/cert_static.json,Bernstein B&B 749 boxes
+C2,V_static minimal polynomial degree 9 irreducible,已证,close/minpoly/verify_all.py; close/minpoly/minpoly_V.txt,mod 7 and mod 19 irreducible
+C3,V_seq in [0.08262261563 0.08262339847] gap 7.83e-7,已证,seq/certify_seq.py; seq/cert_seq.json,1035 boxes; U_cube=4873395833/58982400000
+C4,stationary point Krawczyk existence and Hessian uniqueness,已证,close/stat_cert/stat_cert.py; close/stat_cert/stat_cert3/stat_cert3.py,station point upper bound 0.0826226916; 3-param family 0.0826226687
+C5,platform interval kappa in [3/2 1+h*],已证,close/round5/platform_end/check_platform_end.py,1+h*=1.602147977452924...
+C6,psi window kappa in [1+h* 1+h_q],已证,close/round5/platform_end/check_platform_end.py,h_q=(5+sqrt(105))/24
+C7,kappa*=1+h_q exact,已证,close/round7/kstar_struct/check_local_kstar.py; close/round9/kstar_struct/check_r9_tight.py,local gap c_proof=293601280/2477445507
+C8,static psi window right endpoint kappa=5/3 with F_s(5/3)=25/81,已证,close/round12/static_window/r12_static_end_exact.py; close/round12/static_window/r12_h23_exact.py,14 symbolic PASS and 12 PASS
+C9,general kappa dual segment [1.70 2.00] with 48 centers,已证,close/round12/static_dual_analytic/check_r12.py; close/round12/static_dual_analytic/coverage_r12.json,thinnest psi-L0=0.01415; switch points OPEN
+C10,V_seq(2) six value/KKT coordinates degree 43 in K=Q(t*),已证,close/round13/vseq_algebra/check_r13.py; close/round13/vseq_algebra/RESULT.md,8/8 PASS; explicit 43-degree coefficients NOT expanded
+C11,R11 three non-membership claims retracted,撤回,close/round13/vseq_algebra/RESULT.md; PAPER.md §7,refuted by R13/R14 explicit constructions
+C12,PR17 0.082505945649 vs V_seq 0.08262262 non-conflict because models differ,待核,LITERATURE.md §数值对接检查,not a certificate claim
