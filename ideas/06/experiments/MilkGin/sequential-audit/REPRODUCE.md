@@ -146,6 +146,7 @@ python 脚本路径   # Windows 下直接 python，无网络依赖
 | R12 | `python close\round12\kstar_struct\check_r12_tight.py` | ε0=1/30 路线 c 固定先验局部 gap（40 PASS / 2 OPEN，约 34 s） | exit 0 |
 | R13–R15 | `python close\round13\vseq_algebra\check_r13.py` | **V*=R(t*)∈Q(t*)、deg(V*)=43、f(t*,V)=(V−R)Q5（Q5 不可约）**；**s*=S(t*)、xA*=XA(t*)、m*=M(t*)、n*=N(t*)、λ*=Λ(t*) 全在 K=Q(t*) 且各坐标次数 43**；**六个 43 次极小多项式显式展开、本原、精确消失且 mod 163 不可约**（9 步，总约 65 s） | 9/9 PASS，exit 0 |
 | R15 重建 | `python close\round13\vseq_algebra\expand_minpolys.py` | 可选：用精确结式重建 6 个极小多项式（6 进程约 151 s），写 `minpoly_{V,xA,s,m,n,lam}.{json,txt}` 与 `minpoly_all_summary.json` | exit 0 |
+| R16 | `python close\round16\orbit_cover\orbit_cover.py` | **过渡带 h∈[2/3,7/10]（κ∈[5/3,1.70]）静态对偶统一下界 F_s≥5543/18000**：固定有理先验 t=3/10,q=0，960 策略精确区间枚举，<1 s | `orbit_cover.json`，PASS |
 
 **R10–R12 落盘证书（复核者优先看）**：
 
@@ -155,6 +156,7 @@ python 脚本路径   # Windows 下直接 python，无网络依赖
 - `close\round12\kstar_struct\check_r12_tight.json`（40 PASS / 2 OPEN）、`RESULT.md`。
 - `close\round13\vseq_algebra\verify_R.json`、`kkt_root_cert.json`、`R_identity_cert.json`、`q5_irreducible_cert.json`、`R_hensel.json`、`f_biv.json`、`RESULT.md`（R13：V*=R(t*)∈Q(t*)、deg=43、1+5 分解）；`minpoly_{V,xA,s,m,n,lam}.{json,txt}`、`minpoly_all_summary.json`、`minpoly_verify.json`（R15：六个 43 次极小多项式显式展开与独立复核）。
 - `close\round13\vseq_algebra\R1p.json`、`s_roots_421.json`、`S_hensel.json`、`verify_S.json`、`S_identity_cert.json`、`kkt_field.json`、`verify_kkt_field.json`、`kkt_field_identify_cert.json`、`RESULT.md`（R14：六坐标全在 K、次数均 43；失败候选 `R_candidate.json` 仅留痕不引用）。
+- `close\round16\orbit_cover\orbit_cover.json`、`RESULT.md`（R16 过渡带下界）。
 - `close\round12\RESULT.md`（R12 总表与剩余缺口）；`close\round10\RESULT.md`、`close\round11\RESULT.md`、`close\round13\RESULT.md` 保留各轮净进展。
 
 **R10–R12 已知小坑**：
@@ -164,20 +166,20 @@ python 脚本路径   # Windows 下直接 python，无网络依赖
 - `r12_h23_exact.py` 为 R12b 新增：h=2/3 交叉点对角纯支计划全域上界的纯符号解析证明，闭合 F_s(5/3)=25/81；`r12_static_end_exact.py` 为 R12d 新增：静态 ψ 窗口右端精确 =5/3 的 14 项符号验证；`r12_upper.py` 的 4000 盒 B&B 仅保留为历史尝试。
 - `r12_probe.py`、`r12_probe.json` 仅数值探针，不进证明链；严格判断以 `r12_static_end_exact.json`、`cert_r12_1670.json`、`cert_r12_16674.json` 等证书与 `check_r12.py` 为准。
 - R13/R14/R15 的 `verify_R.py` 只依赖 `f_biv.json` 与 `R_hensel.json`（0.89 s）；`verify_S.py` 依赖 `R1p.json` 与 `S_hensel.json`（0.83 s）；`cert_kkt_root.py` / `cert_R_identify.py` / `cert_S_identify.py` / `cert_kkt_field_identify.py` 全程 Fraction 区间；`cert_q5_irreducible.py` 的不可约性模 `(p=401,t=70)`；`verify_kkt_field.py` 用 `kkt_field.json` 独立验证六 KKT 方程（约 8–10 s）；`kkt_field_construct.py` 重建 `kkt_field.json` 约 82 s（可选）；`expand_minpolys.py` 用精确结式重建六极小多项式约 151 s（可选）；`verify_minpolys.py` 只读落盘文件做本原性、精确消失与 mod 163 不可约验证（约 42 s）；`R_candidate.json` 是已证伪的 CRT 候选，不得引用；`check_r13.py` 会依次重写九个 json 并校验。
-- R10–R14 新增文件已随本轮提交并入 PR #18（R5–R14），等待维护者合并。
+- R10–R16 新增文件已随本轮提交并入 PR #18（R5–R16），等待维护者合并。
 
 ## 08 对齐新增入口（2026-12-29）
 
 | 入口 | 命令 | 用途 / 期望 |
 |---|---|---|
-| 一键复算 | `python reproduce.py` | 依次运行静态证书、顺序证书、V_static 极小多项式、R12 对偶连续段、R12 ε0 紧化、R13/R14/R15 域成员与极小多项式 6 组检查并核对标记；本机实测 **6/6 PASS，约 112 s**（包内空目录复验同通过） |
-| 中文主稿 PDF | `python typeset.py PAPER.md PAPER.html --pdf PAPER.pdf` | 生成 `PAPER.pdf`（中文主稿 v7 打印版，约 0.7 MB，由 Edge 无头打印同内容 HTML） |
-| 中文短稿 PDF | `python typeset.py CONCLUSION.md Overview-zh.html --pdf Overview-zh.pdf` | 生成 `Overview-zh.pdf`（v7 结论短稿） |
+| 一键复算 | `python reproduce.py` | 依次运行静态证书、顺序证书、V_static 极小多项式、R12 对偶连续段、R12 ε0 紧化、R13/R14/R15 域成员与极小多项式、R16 轨道先验下界 7 组检查并核对标记；本机实测 **7/7 PASS，约 130 s**（129.8 s，包内空目录复验同通过） |
+| 中文主稿 PDF | `python typeset.py PAPER.md PAPER.html --pdf PAPER.pdf` | 生成 `PAPER.pdf`（中文主稿 v8 打印版，约 0.7 MB，由 Edge 无头打印同内容 HTML） |
+| 中文短稿 PDF | `python typeset.py CONCLUSION.md Overview-zh.html --pdf Overview-zh.pdf` | 生成 `Overview-zh.pdf`（v8 结论短稿） |
 | 英文 LaTeX 稿与 PDF | `python build_tex.py` | 用 MiKTeX 的 `pdflatex` 两遍编译 `PAPER.tex`，输出 `PAPER-en.pdf`（6 页，328523 bytes）。2026-12-29 在 MiKTeX 25.12 实测 **0 warnings / 0 errors**；构建在隔离临时目录中完成，不污染仓库 |
 | 独立复核记录 | `REVIEW.md` | 固定版本 `635d180` 的内部独立审查记录（非外部同行评审，非形式化证明） |
 | 范围与计划 | `PLAN.md` | 08 对齐交付计划（写于 R5–R14 之后，非事前注册） |
-| 材料包 | `python review_bundle.py ../../../../../runs/06-review.zip` | 打包 739 个文件 + `SHA256SUMS`（约 5.0 MB）；输出必须在实验目录外且拒绝覆盖已有 zip。本机已在空目录解包核对 739/739 SHA 并跑通 `reproduce.py` |
-| 复核包复算 | 解包后在包根目录运行 `python reproduce.py` | 期望 **All 6 checks passed**；包内含 `static/`、`seq/`、`close/`、`exact_static.py` 与核心文档 |
+| 材料包 | `python review_bundle.py ../../../../../runs/06-review.zip` | 打包 **743 个文件** + `SHA256SUMS`（约 5.0 MB）；输出必须在实验目录外且拒绝覆盖已有 zip。本机已在空目录解包核对 **743/743 SHA** 并在包内跑通 `reproduce.py`（7/7 PASS，134.8 s） |
+| 复核包复算 | 解包后在包根目录运行 `python reproduce.py` | 期望 **All 7 checks passed**；包内含 `static/`、`seq/`、`close/`、`exact_static.py` 与核心文档 |
 
 **已知限制**：
 

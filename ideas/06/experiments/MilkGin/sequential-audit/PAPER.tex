@@ -11,12 +11,12 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \title{Finite-Truth Auditing and Optimal Sequential Decisions:\\Exact Minimax Values, Minimal Polynomials, and Switching Boundaries}
-\author{Direction 06 working paper (v7, R5--R15)\thanks{Companion material: \texttt{PAPER.md}, \texttt{REPORT.md}, \texttt{REPRODUCE.md}, \texttt{REVIEW.md}, and the certificate directories \texttt{static/}, \texttt{seq/}, \texttt{close/}. The Markdown-printed PDF is a reporting copy; this \LaTeX\ source is the typeset manuscript compiled to \texttt{PAPER-en.pdf}.}}
+\author{Direction 06 working paper (v8, R5--R16)\thanks{Companion material: \texttt{PAPER.md}, \texttt{REPORT.md}, \texttt{REPRODUCE.md}, \texttt{REVIEW.md}, and the certificate directories \texttt{static/}, \texttt{seq/}, \texttt{close/}. The Markdown-printed PDF is a reporting copy; this \LaTeX\ source is the typeset manuscript compiled to \texttt{PAPER-en.pdf}.}}
 \date{December 29, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a two-step finite-truth auditing game with three binary judges and a class-disagreement model. Before observing either audit, a static rule chooses a pair of judges; a sequential rule chooses a first judge, observes a binary answer, and then chooses a second judge. We compare the minimax regret of the two information structures against the full-information benchmark. The static value is enclosed by an exact rational lower certificate and a Bernstein branch-and-bound upper certificate and is shown to be an algebraic number of degree $9$ with an explicit irreducible minimal polynomial. The sequential value is enclosed by rational upper and lower certificates with gap $7.83\times 10^{-7}$, and its stationary point is certified by a Krawczyk box and Hessian definiteness. At the baseline capacity $\kappa=2$, the six KKT coordinates of the sequential game lie in the same degree-$43$ field $K=\mathbb{Q}(t^*)$, with explicit rational-function representatives, an irreducible $1+5$ factorization, and explicit primitive integer minimal polynomials of degree $43$ that are irreducible modulo $163$. We also locate the exact phase boundaries: a zero-gap platform $[3/2,1+h^*]$, a $\psi$-window $[1+h^*,1+h_q]$, the first positive-gap point $\kappa^*=1+h_q$, and the exact right endpoint $\kappa=5/3$ of the static $\psi$-window. All numerical claims are accompanied by exact rational or interval certificates; open boundaries are stated explicitly.
+We study a two-step finite-truth auditing game with three binary judges and a class-disagreement model. Before observing either audit, a static rule chooses a pair of judges; a sequential rule chooses a first judge, observes a binary answer, and then chooses a second judge. We compare the minimax regret of the two information structures against the full-information benchmark. The static value is enclosed by an exact rational lower certificate and a Bernstein branch-and-bound upper certificate and is shown to be an algebraic number of degree $9$ with an explicit irreducible minimal polynomial. The sequential value is enclosed by rational upper and lower certificates with gap $7.83\times 10^{-7}$, and its stationary point is certified by a Krawczyk box and Hessian definiteness. At the baseline capacity $\kappa=2$, the six KKT coordinates of the sequential game lie in the same degree-$43$ field $K=\mathbb{Q}(t^*)$, with explicit rational-function representatives, an irreducible $1+5$ factorization, and explicit primitive integer minimal polynomials of degree $43$ that are irreducible modulo $163$. We also locate the exact phase boundaries: a zero-gap platform $[3/2,1+h^*]$, a $\psi$-window $[1+h^*,1+h_q]$, the first positive-gap point $\kappa^*=1+h_q$, and the exact right endpoint $\kappa=5/3$ of the static $\psi$-window. On the transition band $\kappa\in[5/3,1.70]$, a single rational orbit prior gives the exact uniform dual lower bound $F_s(h)\ge 5543/18000$, completing continuous positive dual coverage to $[5/3,2.00]$. All numerical claims are accompanied by exact rational or interval certificates; open boundaries are stated explicitly.
 \end{abstract}
 
 \tableofcontents
@@ -131,7 +131,15 @@ For every $h\in(2/3,1]$, a six-support symmetric mixture with sufficiently small
 \[
 \kappa\in[1.70,2.00],\qquad L_{0,\min}\approx0.34521,\quad L_{1,\max}\approx0.47678<\psi,
 \]
-with thinnest margin $\psi-L_0=0.01415$. The switching values are numerically bracketed as $\kappa_{\mathrm{entry}}\in(1.6955,1.6958)$ and $\kappa_{\mathrm{switch}}$ in $(1.7588,1.7594)$ and $(1.7956,1.7963)$, but their strict interval enclosures remain open.
+with thinnest margin $\psi-L_0=0.01415$. On the transition band $h\in[2/3,7/10]$ ($\kappa\in[5/3,1.70]$), the single rational orbit prior
+\[
+\lambda_h=\tfrac13\delta_{(h,3/10,3/10)}+\tfrac13\delta_{(3/10,h,3/10)}+\tfrac13\delta_{(3/10,3/10,h)}
+\]
+is feasible in $D(h)$ and exact interval enumeration over all $960$ pure strategies gives the uniform bound
+\[
+F_s(h)\ge \frac{5543}{18000}\approx0.307944444444>0.
+\]
+Combining this with the $48$-center segment yields continuous positive dual coverage on $\kappa\in[5/3,2.00]$, and $5543/18000\le F_s(h)\le\psi(h)$ on the transition band (the right inequality is strict for $h>2/3$). The switching values are numerically bracketed as $\kappa_{\mathrm{entry}}\in(1.6955,1.6958)$ and $\kappa_{\mathrm{switch}}$ in $(1.7588,1.7594)$ and $(1.7956,1.7963)$; these are structural descriptions of the prior family, while strict interval enclosures remain open and are not needed for the uniform bound.
 
 \section{Algebraic structure at \texorpdfstring{$\kappa=2$}{kappa=2}}
 At the baseline $\kappa=2$, the six value/KKT coordinates $V^*,s^*,x_A^*,m^*,n^*,\lambda^*$ (with parameter $t^*$ and $V^*=V_{\mathrm{seq}}$) are degree-$43$ algebraic numbers. The key field is $K=\mathbb{Q}(t^*)$. One has
@@ -159,20 +167,19 @@ Every strict claim in this paper falls into one of two forms:
 \item a finite set of rational worlds with rational weights and exact Fraction enumeration (lower bounds); or
 \item a rational policy together with a Bernstein/Taylor branch-and-bound or Krawczyk/Hessian interval certificate (upper bounds and uniqueness).
 \end{enumerate}
-Floating-point computations are used only for candidate search and diagnostics, never as proof. A single command \texttt{python reproduce.py} runs six independent checks covering static, sequential, minimal-polynomial, R12 dual coverage, R12 tightness, and R13/R14/R15 field membership and expanded minimal polynomials; it currently reports $6/6$ checks passed in about $112$ seconds (the R13/R14/R15 check is $9/9$ in about $64$ seconds). Individual commands and file locations are listed in \texttt{REPRODUCE.md}; an internal audit memo is in \texttt{REVIEW.md}. The review is internal and non-formalized: no external peer review, independent third-party recomputation, or Lean/Coq formalization is claimed.
+Floating-point computations are used only for candidate search and diagnostics, never as proof. A single command \texttt{python reproduce.py} runs seven independent checks covering static, sequential, minimal-polynomial, R12 dual coverage, R12 tightness, R13/R14/R15 field membership and expanded minimal polynomials, and the R16 orbit-prior dual bound; it currently reports $7/7$ checks passed in about $130$ seconds (the R13/R14/R15 check is $9/9$ in about $64$ seconds). Individual commands and file locations are listed in \texttt{REPRODUCE.md}; an internal audit memo is in \texttt{REVIEW.md}. The review is internal and non-formalized: no external peer review, independent third-party recomputation, or Lean/Coq formalization is claimed.
 
 \section{Open boundaries and limitations}
 The following statements are not closed and are not used as hypotheses for the certified results:
 \begin{itemize}
 \item strict interval enclosures for $\kappa_{\mathrm{entry}}$ and $\kappa_{\mathrm{switch}}$, and a symbolic sign decomposition of the mixed active set (sizes 18/9/6);
-\item a dual family with $L\ge c\psi$ beyond the current segment;
 \item the parameter space $(m_A,n_B,w)$ of the three-parameter sequential family, negative roots outside the cube $[0,1]^3$, and the static KKT inactive-world sign enclosure;
-\item $\varepsilon_0>1/32$ in the main proof, and the remaining $1.88\times10^{-5}$ gap between the route-(a) prior family and $\psi$ at the $\psi$ level;
+\item $\varepsilon_0>1/32$ in the main proof and the lower bound for $D$; the $L\ge c\psi$ target on $h>2/3$ is impossible because $F_s(h)<\psi(h)$ is proved, so it is withdrawn rather than left open;
 \item external peer review, independent third-party replication, and formal proof-assistant verification.
 \end{itemize}
 
 \begin{thebibliography}{9}
-\bibitem{paper} Direction 06 working paper, \emph{PAPER.md} v7 (R5--R14), local repository, 2026.
+\bibitem{paper} Direction 06 working paper, \emph{PAPER.md} v8 (R5--R16), local repository, 2026.
 \bibitem{report} Direction 06 report, \emph{REPORT.md}, local repository, 2026.
 \bibitem{reproduce} Direction 06 reproduction guide, \emph{REPRODUCE.md}, local repository, 2026.
 \bibitem{review} Direction 06 internal audit memo, \emph{REVIEW.md}, local repository, 2026.

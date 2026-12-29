@@ -11,3 +11,4 @@ C9,general kappa dual segment [1.70 2.00] with 48 centers,已证,close/round12/s
 C10,V_seq(2) six value/KKT coordinates degree 43 in K=Q(t*) with explicit minimal polynomials,已证,close/round13/vseq_algebra/check_r13.py; close/round13/vseq_algebra/minpoly_verify.json; close/round13/vseq_algebra/RESULT.md,9/9 PASS; six 43-degree primitive integer minimal polynomials expanded; m_y(P_y(t))==0 mod Pt and irreducible mod 163
 C11,R11 three non-membership claims retracted,撤回,close/round13/vseq_algebra/RESULT.md; PAPER.md §7,refuted by R13/R14 explicit constructions
 C12,PR17 0.082505945649 vs V_seq 0.08262262 non-conflict because models differ,待核,LITERATURE.md §数值对接检查,not a certificate claim
+C13,static dual lower bound F_s(h) >= 5543/18000 on transition band h in [2/3 7/10],已证,close/round16/orbit_cover/orbit_cover.py; close/round16/orbit_cover/orbit_cover.json,single rational orbit prior t=3/10; interval enumeration of 960 strategies; extends R12 coverage down to kappa=5/3
