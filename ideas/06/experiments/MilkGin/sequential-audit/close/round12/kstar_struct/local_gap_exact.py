@@ -1,6 +1,14 @@
 # -*- coding: utf-8 -*-
 """R12 路线(c) 精确证书：不依赖静态 ψ 下界的局部 gap 合并（固定有理先验）。
 
+R18 更正（2026-12-29）：本文件是 R12 历史记录。`feasible_world_exact` 只检查
+固定 floor=3/5 的旧域 r_i−r_j−r_l≥−1（等价于 h=1 的 D(h)），并未检查参数化
+D(h)= {r_i−r_j−r_l≥−h}。P0 实际只在 h≥WH=228/341 可行；h=2/3 时违反 2/1023。
+因此旧证书只覆盖 [WH,HHI30]，不覆盖 [2/3,WH)。整条带修复与 ε0=1/28 证书见
+`close/round18/audit_r12_route_c/` 与 `close/round18/piecewise_cover/`。
+
+以下为原始 R12 文档（保留不改写历史）：
+
 论证链（证明链全部 Fraction / sympy 精确算术；Q(√105) 内符号判定）：
 
   顺序侧（R11 已证，复用 R9 B&B 常数）：chamber B
@@ -45,12 +53,23 @@ P0_WEIGHTS = [F(1, 3), F(1, 3), F(1, 3)]
 
 
 def feasible_world_exact(r):
-    """D 可行域：acc_i≥3/5 ⟺ r_i−r_j−r_l ≥ −1（Fraction 精确）。"""
+    """旧口径 D：floor=3/5 ⟺ r_i−r_j−r_l ≥ −1（仅 h=1 的特例；非参数化 D(h)）。"""
     for i in range(3):
         j, l = [k for k in range(3) if k != i]
         if sp.simplify(r[i] - r[j] - r[l] + 1) < 0:
             return False
     return all(F(0) <= x <= F(1) for x in r)
+
+
+def feasible_world_at_h(r, h):
+    """R18 审计用的参数化可行性：r∈[0,1]^3 且 r_i−r_j−r_l ≥ −h。"""
+    if not all(F(0) <= x <= F(1) for x in r):
+        return False
+    for i in range(3):
+        j, l = [k for k in range(3) if k != i]
+        if r[i] - r[j] - r[l] + h < 0:
+            return False
+    return True
 
 
 def static_lower(worlds, weights):
@@ -105,6 +124,7 @@ def monotonicity():
 
 def analyze():
     feas = [feasible_world_exact(r) for r in P0_WORLDS]
+    feas_start = [feasible_world_at_h(r, F(2, 3)) for r in P0_WORLDS]
     L, info = static_lower(P0_WORLDS, P0_WEIGHTS)
     Lc = L / C5
     margin_HHI = sp.simplify(Lc - Q_HHI)
@@ -136,6 +156,10 @@ def analyze():
             worlds=[[str(x) for x in w] for w in P0_WORLDS],
             weights=[str(x) for x in P0_WEIGHTS],
             feasible=all(feas),
+            feasible_legacy_floor_3_5=all(feas),
+            feasible_at_h_2_3=all(feas_start),
+            scope_warning=("历史口径：feasible 仅按 floor=3/5（h=1）检查；"
+                           "P0 在 h=2/3 不可行（缺 2/1023），整条带覆盖已由 R18 分段证书取代"),
             L=str(L), Lc=str(Lc), Lc_f=float(Lc),
             info=[list(map(str, info[0])), list(map(str, info[1]))]),
         q=dict(expression=str(sp.expand(QEXPR)), Q_HHI=str(Q_HHI), Q_HI=str(Q_HI),

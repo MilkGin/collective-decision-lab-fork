@@ -1,4 +1,4 @@
-"""Run the fixed R5-R17 verification chain from the experiment root."""
+"""Run the fixed R5-R18 verification chain from the experiment root."""
 
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ CHECKS = (
     ("R13/R14 field membership and minpolys", "close/round13/vseq_algebra/check_r13.py", "R13/R14 check: 9/9 PASS"),
     ("R16 orbit-prior dual bound", "close/round16/orbit_cover/orbit_cover.py", "strategies=960 L0=5543/18000"),
     ("R17 full-prior cover and R12 audit", "close/round17/check_r17.py", "R17 check: 2/2 PASS"),
+    ("R18 piecewise cover and R12 route-c audit", "close/round18/check_r18.py", "R18 check: 2/2 PASS"),
 )
 
 

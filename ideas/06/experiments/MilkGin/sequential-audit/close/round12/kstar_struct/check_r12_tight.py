@@ -1,6 +1,12 @@
 # -*- coding: utf-8 -*-
 """R12 方向4 入口：ε0≥1/30 突破 / 静态先验窗右端延展。
 
+R18 更正（2026-12-29）：第 5 节路线(c) 的固定先验 P0 只按旧 floor=3/5 的
+r_i−r_j−r_l≥−1 检查了可行性；参数化 D(h) 下 P0 实际只对 h≥WH=228/341 可行，
+h=2/3 时缺 2/1023，故原“整条带 [2/3,HHI30] 已证”不成立。本脚本保留为历史
+记录（40 项历史检查仍通过）；严格整条带覆盖由 `close/round18/piecewise_cover`
+的分段固定先验（ε0=1/28，80 段）给出，反例见 `close/round18/audit_r12_route_c`。
+
 复算链（全部只读复用 R5–R11；R12 新增部分见 local_gap_exact.py 与 probe_*.py）：
   1. R7 恒等式/引理复算；
   2. R9 三区间常数复算对账；
@@ -166,9 +172,11 @@ def main():
     checks_c = [res['prior']['feasible'], res['margin_HHI_pos'], res['margin_HI_pos'],
                 mono['q_pp_neg'], mono['qp_HHI_pos'], mono['qp_HI_pos']]
     checks_c += [row['gap_positive'] for row in res['rows']]
-    check("[已证] 路线(c) 固定先验局部 gap 证书", all(checks_c),
-          f"L/c={res['prior']['Lc_f']:.6f}；最劣右端 HHI gap≥{res['worst']['gap_f']:.3e}；"
-          f"margin_HHI={res['margin_HHI_f']:.3e}；q 单调增={mono['q_pp_neg'] and mono['qp_HHI_pos']}")
+    check("[历史记录：R18 更正其整条带覆盖缺口] 路线(c) P0 floor=3/5 局部 gap",
+          all(checks_c),
+          f"L/c={res['prior']['Lc_f']:.6f}；floor=3/5 可行={res['prior']['feasible']}；"
+          f"h=2/3 可行={res['prior'].get('feasible_at_h_2_3')}（R18：缺 2/1023）；"
+          f"旧最劣右端 HHI gap≥{res['worst']['gap_f']:.3e}")
     route_c = res
 
     # ---------- 6. 路线(a) 先验族定位（数值） ----------
