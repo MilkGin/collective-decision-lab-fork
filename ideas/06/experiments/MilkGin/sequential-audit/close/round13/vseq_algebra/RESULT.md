@@ -1,4 +1,4 @@
-# Round 13–14 · 方向 3：V_seq(2) 的显式域成员、精确次数与全 K 闭合（close/round13/vseq_algebra）
+# Round 13–15 · 方向 3：V_seq(2) 的显式域成员、精确次数、全 K 闭合与六个 43 次极小多项式（close/round13/vseq_algebra）
 
 口径：`c=1/5`；`κ=2, h=1`；`V=E0A=E3B=V_acc`，`V_F=5·V_acc`。HP 根沿用 R10：
 `t*=0.29283146582607599337251205789`，`s*=0.869317680158503693373797002923`，
@@ -67,7 +67,7 @@ f(t,V)=(V-R(t))\,Q(t,V)\pmod{P_t(t)},\qquad \deg_V Q=5,\quad Q \text{ 在 }K\tex
 - `Pt` 是 43 次 QQ 不可约（R10/R11 的精确分解 + mod p 见证），`[K:Q]=43` 为素数。
 - `V*=R(t*)∈K`，故 `deg(V*)∈{1,43}`。
 - 若 `V*=r∈Q`，则 `Pt | f(t,r)` 且 `deg_t f(t,r)≤39<43`，迫使 `f(t,V)` 在 `QQ[t,V]` 有线性因子，与 `f` 在 `QQ(t)[V]` 不可约矛盾。故 **`deg(V*)=43`**，且 `Q(V*)=K`。
-- 极小多项式为 `m_V(V)=Norm_{K/Q}(V−R(t))`，次数 43（范数形式已定，显式系数未展开）。
+- 极小多项式为 `m_V(V)=Norm_{K/Q}(V−R(t))`，次数 43；R15 已显式展开为本原整系数多项式（见下）。
 
 ## R14 证明链（s*、xA*、m*、n*、λ* 全在 K）
 
@@ -136,8 +136,31 @@ f(t,V)=(V-R(t))\,Q(t,V)\pmod{P_t(t)},\qquad \deg_V Q=5,\quad Q \text{ 在 }K\tex
 - R11 三条结论同源的错误判据（由 `QQ(t)[V]` 无一次因子推特化后仍无一次因子，忽略特化降次）作废；
   `deg(V*)≤258` 被精确值 43 取代，`T163` 的 258 次因子记录保留为历史。
 - `xA` 的 `Res_s(H,F19)` 48 次二元因子仍含 `t` 的历史记录不再构成缺口：R14 直接给出 `xA*=XA(t*)∈K`，
-  其极小多项式可定义为 `m_xA(X)=Norm_{K/Q}(X−XA(t))`（43 次，范数形式已定，显式系数未展开）；
+  其极小多项式可定义为 `m_xA(X)=Norm_{K/Q}(X−XA(t))`（43 次；R15 已显式展开，见下）；
   `Res_t(Pt,g48)` 单变量化不再是必需路线。
+
+## R15 补充：六个 43 次极小多项式显式展开
+
+### 8. 精确结式 → 本原整系数多项式
+
+- 对每个坐标 `y=P_y(t)`（`P_y∈{R,XA,S,M,N,Λ}`），计算
+  \[
+  M_y(Y)=\frac{\operatorname{Res}_t(P_t(t),\,Y-P_y(t))}{\operatorname{lc}(P_t)^{\deg P_y}},
+  \]
+  得到首一 43 次有理系数多项式；清分母并除以内容，得到本原整系数多项式 `m_y(Y)`（首项取正）。
+  6 个坐标并行计算（`expand_minpolys.py`，`ProcessPoolExecutor` 6 进程），总耗时 **151.15 s**。
+- 系数位数（十进制，最小..最大）：`V: 40..76`、`xA: 19..33`、`s: 23..31`、`m: 9..42`、`n: 10..42`、`lam: 27..62`；
+  每个多项式恰 44 项（43 次）、本原、首项为正。首项系数分别以
+  `V: 5.323...e68`、`xA: 8.519...e20`、`s: 1.599...e22`、`m: 4.86e8`、`n: 1.8e9`、`lam: 5.039...e48` 开始。
+- 系数落盘：`minpoly_V.json`、`minpoly_xA.json`、`minpoly_s.json`、`minpoly_m.json`、`minpoly_n.json`、`minpoly_lam.json`
+  及对应 `.txt`；汇总哈希/位数见 `minpoly_all_summary.json`。
+
+### 9. 独立复核（`verify_minpolys.py`，`minpoly_verify.json`）
+
+- **精确消失验证**：在 `QQ[t]/(Pt)` 中用纯 `Fraction` 算术计算 `m_y(P_y(t)) mod Pt`，六个坐标全部严格为 0。
+- **不可约性见证**：六个多项式模 `p=163` 首项均不降次（43 次），且 `sympy.Poly(..., modulus=163).is_irreducible` 全为真；
+  由 Gauss 引理，`m_y` 在 `QQ[Y]` 上不可约，次数 43，正是对应坐标的极小多项式。
+- 实测 `verify_minpolys.py` **ALL PASS，42.1 s**；接入 `check_r13.py` 后总复核 **9/9 PASS，64.90 s**。
 - R13/R14 已同步勘误到 `close/round11/vseq_algebra/RESULT.md`、`close/round12/vseq_algebra/RESULT.md`、
   `close/round12/RESULT.md`、`close/round11/RESULT.md` 及主稿 `PAPER.md`、`CONCLUSION.md`、`REPORT.md`、`REPRODUCE.md`。
 
@@ -148,10 +171,10 @@ cd close\round13\vseq_algebra
 python check_r13.py
 ```
 
-复核入口现含 R13+R14 共 8 步（`verify_R`、`cert_kkt_root`、`cert_R_identify`、`cert_q5_irreducible`、
-`verify_S`、`cert_S_identify`、`verify_kkt_field`、`cert_kkt_field_identify`）。本机实测
-**8/8 PASS，总 22.35 s**（各步约 1.5–1.9 s，`verify_kkt_field.py` 约 10.5 s）。
-`kkt_field_construct.py` 从符号方程重新构造 `kkt_field.json` 约 82 s，重建后仍由 `verify_kkt_field.py` 独立核验。
+复核入口现含 R13+R14+R15 共 9 步（`verify_R`、`cert_kkt_root`、`cert_R_identify`、`cert_q5_irreducible`、
+`verify_S`、`cert_S_identify`、`verify_kkt_field`、`cert_kkt_field_identify`、`verify_minpolys`）。本机实测
+**9/9 PASS，总 64.90 s**。`kkt_field_construct.py` 从符号方程重新构造 `kkt_field.json` 约 82 s；
+`expand_minpolys.py` 重建六个极小多项式约 151 s（6 进程），重建后由 `verify_minpolys.py` 独立核验（约 42 s）。
 
 ## 产物清单（均在 `close/round13/vseq_algebra/`）
 
@@ -170,13 +193,15 @@ python check_r13.py
 | `kkt_field_construct.py` / `kkt_field.json` | 构造 `XA,S,M,N,Λ` 的 K 场表达式并验证六 KKT 方程 |
 | `verify_kkt_field.py` / `verify_kkt_field.json` | 独立验证六个 KKT 方程 mod Pt 精确为 0、各多项式 42 次 |
 | `cert_kkt_field_identify.py` / `kkt_field_identify_cert.json` | 半径 `10^-3` 大盒唯一性 + 区间包含证书，证六坐标全在 K 且次数 43 |
-| `check_r13.py` | 复核入口（8/8 PASS，约 22 s） |
+| `expand_minpolys.py` / `minpoly_{V,xA,s,m,n,lam}.{json,txt}` | 精确结式展开六个 43 次本原整系数极小多项式；`minpoly_all_summary.json` 汇总 |
+| `verify_minpolys.py` / `minpoly_verify.json` | 独立验证六个多项式：本原、43 次、`m_y(P_y(t))≡0 mod Pt`、mod 163 不可约（42.1 s） |
+| `check_r13.py` | 复核入口（9/9 PASS，约 65 s） |
 | `resmod.py` / `scan_root_irred.py` / `scan_hits.json` | 模多项式、结式、DDF、早期扫描留痕 |
 | `extract_lt_roots.py` / `lt_roots_*.json` / `find_deg1_roots.py` | R11 `vfield` 的线性支提取留痕 |
 | `R_candidate.json` | 失败 CRT 候选（已证伪，仅留痕不引用） |
 
 ## 仍未完成
 
-- `m_V(V)`、`m_xA(X)`、`m_s(S)`、`m_m(M)`、`m_n(N)`、`m_λ(Λ)` 等范数形式的显式系数展开（次数均为 43，系数预计巨大；不影响域成员/次数/分解已闭合）。
 - 一般 κ 的 `κ_entry/κ_switch` 严格夹逼、混合段活动集符号分解、静态 KKT 非活跃世界 `fP−fD` 符号包围；
   ψ 级 `F_s≥ψ` 的 1.88e-5 缺口、ε0>1/32 与 D 下界；3 参顺序族参数空间 `(mA,nB,w)` 区间认证、立方体外负根隔离。
+- （已闭合，2026-12-29 R15）：`m_V`、`m_xA`、`m_s`、`m_m`、`m_n`、`m_λ` 的 43 次显式系数已全部展开并通过 `verify_minpolys.py` 独立复核。

@@ -13,7 +13,7 @@
 本计划冻结的核心目标（与 `REPORT.md:7` 一致）：
 
 1. **严格上下界**：静态、顺序及切换区间均给出有理下界 + 有理策略多项式上界；拒绝浮点/solver 冒充证书。
-2. **极小多项式**：\(V_{\mathrm{static}}\) 的 9 次极小多项式显式给出并证不可约；\(V_{\mathrm{seq}}(2)\) 六坐标的次数与域成员关系显式证明，显式 43 次极小多项式系数列为后续扩展。
+2. **极小多项式**：\(V_{\mathrm{static}}\) 的 9 次极小多项式显式给出并证不可约；\(V_{\mathrm{seq}}(2)\) 六坐标的次数与域成员关系显式证明；R15 将六个 43 次极小多项式显式展开并验证 mod 163 不可约。
 3. **参数切换边界**：平台区间、\(\kappa^*\)、静态 \(\psi\) 窗口右端、一般 \(\kappa\) 对偶连续段与剩余切换点。
 4. **顺序常数**：\(\kappa\ge2\) 顺序常数双侧证书与三参族驻点认证。
 5. **对偶证书**：静态对偶世界/权重/区间覆盖，以及 \(L<\psi\) 的边界。
@@ -28,8 +28,8 @@
 
 ## 交付清单
 
-- **文档**：`PLAN.md`（本文件）、`PAPER.md`（v7）、`PAPER.tex`（英文 LaTeX 稿）、`PAPER.pdf`（中文主稿打印版）、`Overview-zh.pdf`（`CONCLUSION.md` 中文图解版）、`REPORT.md`、`REPRODUCE.md`、`REVIEW.md`、`LITERATURE.md`、`BENCHMARK_08.md`（逐项量化）、`MODEL.md`、`CLOSED_FORM_STATIC.md`。
-- **一键复算**：`reproduce.py`，依次运行静态、顺序、极小多项式、R12 对偶、R12 紧化、R13/R14 八个独立检查并核对标记；另保留逐项命令表于 `REPRODUCE.md`。
+- **文档**：`PLAN.md`（本文件）、`PAPER.md`（v7）、`PAPER.tex`（英文 LaTeX 稿）、`PAPER-en.pdf`（`PAPER.tex` 的 pdfLaTeX 编译产物）、`PAPER.pdf`（中文主稿打印版）、`Overview-zh.pdf`（`CONCLUSION.md` 中文图解版）、`REPORT.md`、`REPRODUCE.md`、`REVIEW.md`、`LITERATURE.md`、`BENCHMARK_08.md`（逐项量化）、`MODEL.md`、`CLOSED_FORM_STATIC.md`。
+- **一键复算**：`reproduce.py`，依次运行静态、顺序、V_static 极小多项式、R12 对偶、R12 紧化、R13/R14/R15 域成员与极小多项式 6 组检查并核对标记（末组 9 步）；另保留逐项命令表于 `REPRODUCE.md`。
 - **独立复核**：`REVIEW.md` 记录固定版本的内部独立审查、反例方向、证书链核对与仍未闭合项；不宣称外部同行评审或形式化证明。
 - **材料包**：`review_bundle.py` 生成 `runs/06-review.zip`，内含本目录核心文档/脚本/证书与 `SHA256SUMS`；在空目录可解包核对 SHA 并复算核心链。
 - **图表/数据**：现有 165 个 JSON 证书与 `PAPER.md` 结果表；必要时增补汇总 CSV，不改动已有证书数值。
@@ -38,15 +38,15 @@
 
 1. 固定版本与目录，清点 R5–R14 文档/脚本/证书；写 `PLAN.md` 与 `REVIEW.md`。
 2. 编写并实测 `reproduce.py`；将成功输出与耗时写入 `REPRODUCE.md`。
-3. 生成 `PAPER.tex`、`PAPER.pdf`、`Overview-zh.pdf`；在 `REPORT.md` 说明 PDF 生成方式与未用 TeX 编译的限制。
+3. 生成 `PAPER.tex`、`PAPER.pdf`、`Overview-zh.pdf`；安装 MiKTeX 后用 `build_tex.py` 编译 `PAPER.tex` 为 `PAPER-en.pdf`，并在 `REPORT.md` / `REPRODUCE.md` 区分两类 PDF 的生成方式。
 4. 编写并实测 `review_bundle.py`；在空目录校验 SHA 与一键复算。
 5. 更新 `BENCHMARK_08.md` 逐项评分；完成 `tools.check_submission`、`lab.py verify`、单测；经用户授权后提交/推送并更新 PR 文案。
 
 ## 剩余研究缺口（不在本轮假装闭合）
 
 - 一般 \(\kappa\) 的 \(\kappa_{\mathrm{entry}}\) 精确夹逼、\(\kappa_{\mathrm{switch}}\) 与混合段活动集严格符号分解、\(L\ge c\psi\) 未得。
-- \(V_{\mathrm{seq}}(2)\) 六个 43 次极小多项式的显式系数展开（目前为范数形式/域成员与次数证书）。
 - \(\varepsilon_0>1/32\) 主证明受静态先验窗限制；路线 c 仅给 \(\varepsilon_0=1/30\) 固定先验局部 gap；\(\psi\) 级 \(F_s\ge\psi\) 差 1.88e-5；\(D\) 下界未闭合。
 - 三参顺序族参数空间 \((m_A,n_B,w)\) 未区间认证；立方体外负根未隔离；无外部同行评审与形式化证明。
+- （已闭合，2026-12-29 R15）\(V_{\mathrm{seq}}(2)\) 六个 43 次极小多项式的显式系数展开。
 
 喵

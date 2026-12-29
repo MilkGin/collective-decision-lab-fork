@@ -13,6 +13,7 @@ steps = [
     ('cert_S_identify.py', 'S_identity_cert.json', lambda j: j.get('S_equals_s_star') is True),
     ('verify_kkt_field.py', 'verify_kkt_field.json', lambda j: j.get('all_EQ_zero') is True and j.get('all_degree_42_nonconstant') is True),
     ('cert_kkt_field_identify.py', 'kkt_field_identify_cert.json', lambda j: j.get('all_coords_in_K') is True),
+    ('verify_minpolys.py', 'minpoly_verify.json', lambda j: j.get('all_pass') is True),
 ]
 t0 = time.time()
 npass = 0

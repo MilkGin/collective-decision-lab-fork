@@ -11,10 +11,10 @@ HERE = Path(__file__).resolve().parent
 
 ROOT_FILES = (
     "PLAN.md", "REPORT.md", "REPRODUCE.md", "REVIEW.md", "LITERATURE.md",
-    "BENCHMARK_08.md", "PAPER.md", "PAPER.pdf", "PAPER.tex", "PAPER.html",
+    "BENCHMARK_08.md", "PAPER.md", "PAPER.pdf", "PAPER-en.pdf", "PAPER.tex", "PAPER.html",
     "Overview-zh.pdf", "Overview-zh.html", "CONCLUSION.md", "MODEL.md",
     "forward.csv", "CLOSED_FORM_STATIC.md", "RESOURCE_POLICY.md", "hp_values.txt",
-    "reproduce.py", "typeset.py", "exact_static.py",
+    "reproduce.py", "typeset.py", "build_tex.py", "exact_static.py",
 )
 
 TREES = ("static", "seq", "close")

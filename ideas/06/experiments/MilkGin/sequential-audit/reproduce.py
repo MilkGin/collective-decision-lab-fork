@@ -16,7 +16,7 @@ CHECKS = (
     ("minimal polynomial", "close/minpoly/verify_all.py", "m_V | T: True"),
     ("R12 dual coverage", "close/round12/static_dual_analytic/check_r12.py", "合计 6 行"),
     ("R12 kappa* tight", "close/round12/kstar_struct/check_r12_tight.py", "检查 40 条；ALL PASS"),
-    ("R13/R14 field membership", "close/round13/vseq_algebra/check_r13.py", "R13/R14 check: 8/8 PASS"),
+    ("R13/R14 field membership and minpolys", "close/round13/vseq_algebra/check_r13.py", "R13/R14 check: 9/9 PASS"),
 )
 
 

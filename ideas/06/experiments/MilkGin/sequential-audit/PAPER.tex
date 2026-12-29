@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
 \usepackage{xcolor}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\emergencystretch=1.5em
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -10,12 +11,12 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \title{Finite-Truth Auditing and Optimal Sequential Decisions:\\Exact Minimax Values, Minimal Polynomials, and Switching Boundaries}
-\author{Direction 06 working paper (v7, R5--R14)\thanks{Companion material: \texttt{PAPER.md}, \texttt{REPORT.md}, \texttt{REPRODUCE.md}, \texttt{REVIEW.md}, and the certificate directories \texttt{static/}, \texttt{seq/}, \texttt{close/}. The PDF built from the Markdown draft is a reporting copy; this \LaTeX\ source is the typeset manuscript.}}
+\author{Direction 06 working paper (v7, R5--R15)\thanks{Companion material: \texttt{PAPER.md}, \texttt{REPORT.md}, \texttt{REPRODUCE.md}, \texttt{REVIEW.md}, and the certificate directories \texttt{static/}, \texttt{seq/}, \texttt{close/}. The Markdown-printed PDF is a reporting copy; this \LaTeX\ source is the typeset manuscript compiled to \texttt{PAPER-en.pdf}.}}
 \date{December 29, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study a two-step finite-truth auditing game with three binary judges and a class-disagreement model. Before observing either audit, a static rule chooses a pair of judges; a sequential rule chooses a first judge, observes a binary answer, and then chooses a second judge. We compare the minimax regret of the two information structures against the full-information benchmark. The static value is enclosed by an exact rational lower certificate and a Bernstein branch-and-bound upper certificate and is shown to be an algebraic number of degree $9$ with an explicit irreducible minimal polynomial. The sequential value is enclosed by rational upper and lower certificates with gap $7.83\times 10^{-7}$, and its stationary point is certified by a Krawczyk box and Hessian definiteness. At the baseline capacity $\kappa=2$, the six KKT coordinates of the sequential game lie in the same degree-$43$ field $K=\mathbb{Q}(t^*)$, with explicit norm-form representations and an irreducible $1+5$ factorization. We also locate the exact phase boundaries: a zero-gap platform $[3/2,1+h^*]$, a $\psi$-window $[1+h^*,1+h_q]$, the first positive-gap point $\kappa^*=1+h_q$, and the exact right endpoint $\kappa=5/3$ of the static $\psi$-window. All numerical claims are accompanied by exact rational or interval certificates; open boundaries are stated explicitly.
+We study a two-step finite-truth auditing game with three binary judges and a class-disagreement model. Before observing either audit, a static rule chooses a pair of judges; a sequential rule chooses a first judge, observes a binary answer, and then chooses a second judge. We compare the minimax regret of the two information structures against the full-information benchmark. The static value is enclosed by an exact rational lower certificate and a Bernstein branch-and-bound upper certificate and is shown to be an algebraic number of degree $9$ with an explicit irreducible minimal polynomial. The sequential value is enclosed by rational upper and lower certificates with gap $7.83\times 10^{-7}$, and its stationary point is certified by a Krawczyk box and Hessian definiteness. At the baseline capacity $\kappa=2$, the six KKT coordinates of the sequential game lie in the same degree-$43$ field $K=\mathbb{Q}(t^*)$, with explicit rational-function representatives, an irreducible $1+5$ factorization, and explicit primitive integer minimal polynomials of degree $43$ that are irreducible modulo $163$. We also locate the exact phase boundaries: a zero-gap platform $[3/2,1+h^*]$, a $\psi$-window $[1+h^*,1+h_q]$, the first positive-gap point $\kappa^*=1+h_q$, and the exact right endpoint $\kappa=5/3$ of the static $\psi$-window. All numerical claims are accompanied by exact rational or interval certificates; open boundaries are stated explicitly.
 \end{abstract}
 
 \tableofcontents
@@ -117,7 +118,7 @@ The first positive gap is at $\kappa^*=1+h_q=1.6352896152483166\ldots$; for $\De
 \]
 At $\varepsilon_0=1/32$ one obtains $c_{\mathrm{proof}}=18350080/166999563\approx0.109881$; a separate fixed-prior route gives local positivity for $\varepsilon_0=1/30$ without using $F_s\ge\psi$.
 
-\subsection{Static $\psi$-window and dual coverage}
+\subsection{Static \texorpdfstring{$\psi$}{psi}-window and dual coverage}
 The static $\psi$-window is exactly
 \[
 \kappa\in[1+h^*,5/3],\qquad h\in[h^*,2/3],
@@ -132,7 +133,7 @@ For every $h\in(2/3,1]$, a six-support symmetric mixture with sufficiently small
 \]
 with thinnest margin $\psi-L_0=0.01415$. The switching values are numerically bracketed as $\kappa_{\mathrm{entry}}\in(1.6955,1.6958)$ and $\kappa_{\mathrm{switch}}$ in $(1.7588,1.7594)$ and $(1.7956,1.7963)$, but their strict interval enclosures remain open.
 
-\section{Algebraic structure at $\kappa=2$}
+\section{Algebraic structure at \texorpdfstring{$\kappa=2$}{kappa=2}}
 At the baseline $\kappa=2$, the six value/KKT coordinates $V^*,s^*,x_A^*,m^*,n^*,\lambda^*$ (with parameter $t^*$ and $V^*=V_{\mathrm{seq}}$) are degree-$43$ algebraic numbers. The key field is $K=\mathbb{Q}(t^*)$. One has
 \[
 V^*=R(t^*)\in K,\qquad \deg(V^*)=43,\qquad
@@ -146,7 +147,11 @@ all in $K$ and of degree $43$, with
 \[
 \mathbb{Q}(t^*)=\mathbb{Q}(s^*)=\mathbb{Q}(x_A^*)=\mathbb{Q}(m^*)=\mathbb{Q}(n^*)=\mathbb{Q}(\lambda^*)=\mathbb{Q}(V^*).
 \]
-The earlier R11 claims $V^*\notin\mathbb{Q}(t^*)$, $V^*\notin\mathbb{Q}(s^*)$, and $x_A^*\notin\mathbb{Q}(t^*)$ are refuted by these explicit constructions and are retained only as historical records. Explicit coefficients of the six degree-$43$ minimal polynomials are still in norm form and are not expanded.
+The earlier R11 claims $V^*\notin\mathbb{Q}(t^*)$, $V^*\notin\mathbb{Q}(s^*)$, and $x_A^*\notin\mathbb{Q}(t^*)$ are refuted by these explicit constructions and are retained only as historical records. For each coordinate $y=P_y(t^*)$ with $P_y\in\{R,X_A,S,M,N,\Lambda\}$, R15 expands the exact resultant
+\[
+m_y(Y)=\operatorname{Res}_t\!\bigl(P_t(t),\,Y-P_y(t)\bigr)/\operatorname{lc}(P_t)^{\deg P_y}
+\]
+into a primitive integer polynomial of degree $43$ (coefficients stored as \path{minpoly_V.json}, \path{minpoly_xA.json}, \path{minpoly_s.json}, \path{minpoly_m.json}, \path{minpoly_n.json}, and \path{minpoly_lam.json}, with matching \texttt{.txt} copies). All six satisfy $m_y(P_y(t))\equiv0\pmod{P_t}$ in $\mathbb{Q}[t]/(P_t)$ and are irreducible modulo $163$; hence they are the exact degree-$43$ minimal polynomials of the six KKT coordinates. The expansion is reproducible by \texttt{expand\_minpolys.py} (about 151\,s on six processes) and independently checked by \texttt{verify\_minpolys.py} (about 42\,s).
 
 \section{Certificates and reproducibility}
 Every strict claim in this paper falls into one of two forms:
@@ -154,14 +159,13 @@ Every strict claim in this paper falls into one of two forms:
 \item a finite set of rational worlds with rational weights and exact Fraction enumeration (lower bounds); or
 \item a rational policy together with a Bernstein/Taylor branch-and-bound or Krawczyk/Hessian interval certificate (upper bounds and uniqueness).
 \end{enumerate}
-Floating-point computations are used only for candidate search and diagnostics, never as proof. The repository contains 472 Python files and 165 JSON certificate files. A single command \texttt{python reproduce.py} runs six independent checks covering static, sequential, minimal-polynomial, R12 dual coverage, R12 tightness, and R13/R14 field membership; it currently reports $6/6$ checks passed in about $63$ seconds. Individual commands and file locations are listed in \texttt{REPRODUCE.md}; an internal audit memo is in \texttt{REVIEW.md}. The review is internal and non-formalized: no external peer review, independent third-party recomputation, or Lean/Coq formalization is claimed.
+Floating-point computations are used only for candidate search and diagnostics, never as proof. A single command \texttt{python reproduce.py} runs six independent checks covering static, sequential, minimal-polynomial, R12 dual coverage, R12 tightness, and R13/R14/R15 field membership and expanded minimal polynomials; it currently reports $6/6$ checks passed in about $112$ seconds (the R13/R14/R15 check is $9/9$ in about $64$ seconds). Individual commands and file locations are listed in \texttt{REPRODUCE.md}; an internal audit memo is in \texttt{REVIEW.md}. The review is internal and non-formalized: no external peer review, independent third-party recomputation, or Lean/Coq formalization is claimed.
 
 \section{Open boundaries and limitations}
 The following statements are not closed and are not used as hypotheses for the certified results:
 \begin{itemize}
 \item strict interval enclosures for $\kappa_{\mathrm{entry}}$ and $\kappa_{\mathrm{switch}}$, and a symbolic sign decomposition of the mixed active set (sizes 18/9/6);
 \item a dual family with $L\ge c\psi$ beyond the current segment;
-\item explicit degree-$43$ coefficients of the six minimal polynomials (membership, degree, and norm form are certified);
 \item the parameter space $(m_A,n_B,w)$ of the three-parameter sequential family, negative roots outside the cube $[0,1]^3$, and the static KKT inactive-world sign enclosure;
 \item $\varepsilon_0>1/32$ in the main proof, and the remaining $1.88\times10^{-5}$ gap between the route-(a) prior family and $\psi$ at the $\psi$ level;
 \item external peer review, independent third-party replication, and formal proof-assistant verification.

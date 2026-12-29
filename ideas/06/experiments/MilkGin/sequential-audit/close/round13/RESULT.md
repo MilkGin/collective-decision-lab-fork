@@ -1,6 +1,6 @@
-# R13–R14 汇总：V_seq(2) 的全 K 闭合与精确次数（close/round13/）
+# R13–R15 汇总：V_seq(2) 的全 K 闭合、精确次数与六个 43 次极小多项式（close/round13/）
 
-状态：严格证书，已随 R5–R14 并入 PR #18，等待维护者合并；未删除任何旧文件。主稿已同步到 `PAPER.md` v7、`CONCLUSION.md` v7、`REPORT.md`、`REPRODUCE.md`。
+状态：严格证书，已随 R5–R15 并入 PR #18，等待维护者合并；未删除任何旧文件。主稿已同步到 `PAPER.md` v7、`CONCLUSION.md` v7、`REPORT.md`、`REPRODUCE.md`。
 
 ## 核心结论
 
@@ -23,8 +23,9 @@ x_A^*=X_A(t^*),\quad s^*=S(t^*),\quad m^*=M(t^*),\quad n^*=N(t^*),\quad \lambda^
 \[
 f(t,V)=(V-R(t))\,Q(t,V),\qquad \deg_V Q=5,\quad Q \text{ 在 }K\text{ 上不可约},
 \]
-即 `f(t*,V)` 恰为一次 × 五次（1+5）分解；`m_V(V)=Norm_{K/Q}(V-R(t))` 与
-`m_xA(X)=Norm_{K/Q}(X-X_A(t))` 等均为 43 次极小多项式的范数形式（显式系数未展开）。
+即 `f(t*,V)` 恰为一次 × 五次（1+5）分解；R15 进一步把
+`m_V(V)=Norm_{K/Q}(V-R(t))`、`m_xA(X)=Norm_{K/Q}(X-X_A(t))` 等六个 43 次极小多项式
+显式展开为本原整系数多项式，逐项满足 `m_y(P_y(t))≡0 mod Pt` 且 mod 163 不可约。
 
 ## 关键证书（`vseq_algebra/`）
 
@@ -41,19 +42,19 @@ f(t,V)=(V-R(t))\,Q(t,V),\qquad \deg_V Q=5,\quad Q \text{ 在 }K\text{ 上不可�
 | `kkt_field_construct.py` / `kkt_field.json` | 构造 `XA,S,M,N,Λ` 的 K 场表达式并核验六 KKT 方程 | 82.4 s（重建） |
 | `verify_kkt_field.py` / `verify_kkt_field.json` | 独立验证六 KKT 方程 mod Pt 全为 0；五个多项式均 42 次非零 | 8.1–9.2 s |
 | `cert_kkt_field_identify.py` / `kkt_field_identify_cert.json` | 半径 `10^-3` 大盒唯一性 + 精确区间包含，证六坐标全在 K | 0.32 s |
-| `check_r13.py` | 依次重跑上述 8 步证书并校验 json | **8/8 PASS，总 22.35 s** |
+| `expand_minpolys.py` / `minpoly_*.json,txt` | 精确结式展开六个 43 次本原整系数极小多项式 | 151 s（6 进程） |
+| `verify_minpolys.py` / `minpoly_verify.json` | 独立验证六个极小多项式：本原、43 次、精确消失、mod 163 不可约 | 42.1 s，`all_pass=True` |
+| `check_r13.py` | 依次重跑上述 9 步证书并校验 json | **9/9 PASS，总 64.90 s** |
 
 ## 更正旧结论
 
 - R11 的 `V*∉Q(t*)` 结论**撤回**；R13 显式构造 `R(t)` 给出反例（特化降次逻辑错误）。
 - R11 的 `V*∉Q(s*)` 与 `xA*∉Q(t*)` 原证明同源错误且结论**已被 R14 反例推翻**：`Q(s*)=Q(t*)=K` 且 `V*=R(t*)∈Q(s*)`，`xA*=XA(t*)∈K` 且 `deg(xA*)=43`。
 - R11/R12 的 `deg(V*)≤258` 上界被精确值 **43** 取代；`T163` 的 258 次因子记录保留为历史。
-- `xA` 侧 `Res_s(H,F19)` 48 次二元因子不再构成缺口；`xA*=XA(t*)` 已闭合，其极小多项式为 43 次范数形式（显式系数未展开）。
+- `xA` 侧 `Res_s(H,F19)` 48 次二元因子不再构成缺口；`xA*=XA(t*)` 已闭合，其 43 次极小多项式已由 R15 显式展开并通过 `verify_minpolys.py` 复核。
 - R13/R14 已同步勘误到 `close/round11/vseq_algebra/RESULT.md`、`close/round12/vseq_algebra/RESULT.md`、`close/round12/RESULT.md`、`close/round11/RESULT.md` 及主稿各文件。
 
 ## 仍未闭合
 
-- `m_V`、`m_xA` 等 43 次极小多项式的显式系数展开（范数定义已给出；系数规模预计巨大）。
 - 一般 κ 切换点 `κ_entry/κ_switch`、混合段活动集符号分解、静态 KKT 非活跃世界 `fP−fD` 符号包围；ψ 级 `F_s≥ψ` 的 1.88e-5 缺口、ε0>1/32 与 D 下界；3 参顺序族参数空间 `(mA,nB,w)` 区间认证、立方体外负根隔离。
-
-详见 `vseq_algebra/RESULT.md`。
+- （已闭合，R15）六个 43 次极小多项式的显式系数展开与不可约性见证。详见 `vseq_algebra/RESULT.md`。
