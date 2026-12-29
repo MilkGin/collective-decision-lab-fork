@@ -69,3 +69,9 @@ python check_r12.py --recompute   # 对 48 中心严格复算（Krawczyk + 腔�
 | `relation_r12.json` | L/ψ 关系、48 中心汇总 |
 | `coverage12.py`、`switch12.py`、`relation12.py`、`family12.py` | R12 生成脚本 |
 | `probe_*_r12.py` | 失败/定位探针（诊断，不参与结论） |
+
+## 6. R20 旧 `ivutil` 修复后的重认证备注（2026-12-30）
+
+- 共享旧库 `close/round8/static_dual_analytic/ivutil.py` 的 `IV.__pow__` 已修复（跨零偶次幂补 0）；本轮 48 中心 `--recompute` 全部仍通过。
+- `switch_r12.json` 的 147 条 entry 细盒记录按存储有理根用固定 IV 重验：**14 条旧 `inclusion=true` 是假阳性，已改 `false`**（其余 39 条仍真）；`entry_bracket` 更新为 `kkt_inc_first=1.7000`（原 1.6998）、`kkt_fine_inc_first=1.6975`（原 1.6973）、`kkt_vfine_inc_first=1.6965`（true 数由 23 降为 12）。`check_r12.py` 回放现打印更正后的 1.6975 / 1.6965。
+- R12 的 OPEN 口径与 S2 下界定理不变；旧库问题详见 `close/round20/RESULT.md` 与 `r20_certificate.json`。

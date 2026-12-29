@@ -48,10 +48,11 @@ class IV:
             raise ValueError("negative pow unsupported")
         if n == 0:
             return IV(1, 1)
-        if n % 2 == 0:
-            a, b = min(self.lo, F(0)), max(self.hi, F(0))
-            return IV(min(self.lo ** n, self.hi ** n), max(self.lo ** n, self.hi ** n))
-        return IV(self.lo ** n, self.hi ** n)
+        # 幂函数在区间上单调；偶次幂在跨零时必须包含最小值 0。
+        vals = [self.lo ** n, self.hi ** n]
+        if n % 2 == 0 and self.lo <= 0 <= self.hi:
+            vals.append(F(0))
+        return IV(min(vals), max(vals))
 
     def contains(self, o):
         o = IV.c(o)

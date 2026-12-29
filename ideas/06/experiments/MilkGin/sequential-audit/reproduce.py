@@ -1,4 +1,4 @@
-"""Run the fixed R5-R19 verification chain from the experiment root."""
+"""Run the fixed R5-R20 verification chain from the experiment root."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ CHECKS = (
     ("R17 full-prior cover and R12 audit", "close/round17/check_r17.py", "R17 check: 2/2 PASS"),
     ("R18 piecewise cover and R12 route-c audit", "close/round18/check_r18.py", "R18 check: 2/2 PASS"),
     ("R19 dual switch bracket and mixed active decomposition", "close/round19/check_r19.py", "R19 dual switch: PASS"),
+    ("R20 legacy ivutil even-power fix and historical recertification", "close/round20/check_r20.py", "R20 ivutil audit: PASS"),
 )
 
 

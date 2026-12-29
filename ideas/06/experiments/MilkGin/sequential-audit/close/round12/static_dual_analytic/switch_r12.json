@@ -1335,7 +1335,7 @@
     "q_hi": "81430886453218564244187/70236789717388360998191104",
     "sign": "positive",
     "cost": 3.328724248010103e-24,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "54807/207946",
      "62581/653329",
@@ -1417,7 +1417,7 @@
     "q_hi": "29753174102251016460483/16956763661387883712872448",
     "sign": "positive",
     "cost": 2.713311320618794e-22,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "257320/975083",
      "51171/535820",
@@ -1431,7 +1431,7 @@
     "q_hi": "57810671838363244468419/33913527322775767425744896",
     "sign": "positive",
     "cost": 2.713311320618794e-22,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "257320/975083",
      "51171/535820",
@@ -1527,7 +1527,7 @@
     "q_hi": "200890894269917197982221/89399267461157843216891904",
     "sign": "positive",
     "cost": 5.583150450519352e-19,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "136553/516798",
      "23856/250553",
@@ -1623,7 +1623,7 @@
     "q_hi": "136520346256711581912785/48988206579811213006340096",
     "sign": "positive",
     "cost": 2.733602443253842e-23,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "153022/578393",
      "22679/238910",
@@ -1719,7 +1719,7 @@
     "q_hi": "71505357549942107946731/21513773530380796505882624",
     "sign": "positive",
     "cost": 1.5226460554080112e-22,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "204923/773584",
      "83165/878741",
@@ -1815,7 +1815,7 @@
     "q_hi": "195486573794735399003951/50672615674669779583500288",
     "sign": "positive",
     "cost": 4.847295141597184e-19,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "158400/597197",
      "85647/907703",
@@ -1883,7 +1883,7 @@
     "q_hi": "65260417102646957001909/14067136542473503580880896",
     "sign": "positive",
     "cost": 1.6187734897612744e-21,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "223416/841241",
      "93307/991879",
@@ -1911,7 +1911,7 @@
     "q_hi": "493949063736228652080753/112537092339788028647047168",
     "sign": "positive",
     "cost": 1.6187734897612744e-21,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "223416/841241",
      "93307/991879",
@@ -1979,7 +1979,7 @@
     "q_hi": "24420746122747685605067/4725520876106249547022336",
     "sign": "positive",
     "cost": 5.701288048191596e-24,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "241415/907846",
      "50331/536654",
@@ -2007,7 +2007,7 @@
     "q_hi": "185914927229768986830607/37804167008849996376178688",
     "sign": "positive",
     "cost": 5.701288048191596e-24,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "241415/907846",
      "50331/536654",
@@ -2103,7 +2103,7 @@
     "q_hi": "734730710024149428500183/134968037985513664059277312",
     "sign": "positive",
     "cost": 4.310897305023314e-27,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "249649/937600",
      "65335/698748",
@@ -2199,7 +2199,7 @@
     "q_hi": "776845645004701203595317/130192249731806555984101376",
     "sign": "positive",
     "cost": 7.033497045229505e-18,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "105191/394552",
      "93035/998018",
@@ -2295,7 +2295,7 @@
     "q_hi": "232449643060800534629085/35831103262726022735331328",
     "sign": "positive",
     "cost": 7.726994143759849e-20,
-    "inclusion": true,
+    "inclusion": false,
     "root": [
      "39909/149497",
      "76249/820437",
@@ -3465,12 +3465,85 @@
   "right_first": 1.6958,
   "kkt_zero_last": null,
   "kkt_pos_first": 1.6963,
-  "kkt_inc_first": "1.6998",
+  "kkt_inc_first": "1.7000",
   "kkt_fine_zero_last": null,
   "kkt_fine_pos_first": 1.696,
-  "kkt_fine_inc_first": "1.6973",
+  "kkt_fine_inc_first": "1.6975",
   "kkt_vfine_zero_last": null,
   "kkt_vfine_pos_first": 1.696,
   "kkt_vfine_inc_first": "1.6965"
+ },
+ "r20_ivutil_recert": {
+  "date": "2026-12-30",
+  "reason": "legacy ivutil.IV.__pow__ omitted 0 for even powers crossing zero; inclusion flags rechecked with fixed IV",
+  "method": "stored rational root + stored q-box radius + fixed rigid.krawczyk (exact Fraction)",
+  "rows_checked": 147,
+  "old_true": 53,
+  "new_true": 39,
+  "flipped_old_true_to_false": [
+   [
+    "1.6968",
+    "kkt_vfine"
+   ],
+   [
+    "1.6973",
+    "kkt_fine"
+   ],
+   [
+    "1.6973",
+    "kkt_vfine"
+   ],
+   [
+    "1.6978",
+    "kkt_vfine"
+   ],
+   [
+    "1.6983",
+    "kkt_vfine"
+   ],
+   [
+    "1.6988",
+    "kkt_vfine"
+   ],
+   [
+    "1.6993",
+    "kkt_vfine"
+   ],
+   [
+    "1.6998",
+    "kkt"
+   ],
+   [
+    "1.6998",
+    "kkt_vfine"
+   ],
+   [
+    "1.7003",
+    "kkt"
+   ],
+   [
+    "1.7003",
+    "kkt_vfine"
+   ],
+   [
+    "1.7008",
+    "kkt_vfine"
+   ],
+   [
+    "1.7013",
+    "kkt_vfine"
+   ],
+   [
+    "1.7018",
+    "kkt_vfine"
+   ]
+  ],
+  "first_inclusion_after_fix": {
+   "kkt": "1.7000",
+   "kkt_fine": "1.6975",
+   "kkt_vfine": "1.6965"
+  },
+  "face_unchanged": true,
+  "note": "旧 53 条 true 中 14 条为偶次幂漏 0 造成的假阳性，已改 false；其余 39 条仍 true。OPEN 口径不变。"
  }
 }
