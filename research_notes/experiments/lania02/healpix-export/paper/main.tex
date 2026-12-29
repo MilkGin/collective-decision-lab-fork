@@ -1,0 +1,569 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.33in,textheight=8.92in,centering,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\definecolor{ink}{RGB}{21,47,69}
+\definecolor{teal}{RGB}{0,94,98}
+\usepackage[unicode,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+% Before submission, supply approved names and affiliations here.
+\newcommand{\AuthorLine}{}
+\newcommand{\paperhead}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={\AuthorLine}}
+\pagestyle{myheadings}\markright{\small\itshape #2}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}#3\par}
+\ifx\AuthorLine\empty\else\medskip{\large\AuthorLine\par}\fi
+\end{center}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\begin{document}
+
+\paperhead{How many vertices does a HEALPix export need? Area guarantees for spherical polygons}{Area guarantees for HEALPix exports}{How many vertices does a HEALPix export need?\\[4pt]Area guarantees for spherical polygons}
+\begin{abstract}
+A grid export can preserve the area of the sphere while changing
+the area assigned to individual observations. We study a common
+conversion of HEALPix cells into polygons with short great-circle
+edges. Suppose every polygon must preserve its original cell area
+to within one percent. Building on a four-corner classification,
+we show that for every integer resolution $N\ge6$ the smallest
+uniform number of segments per edge is four when sampling at equal
+increments in face coordinates. For $N\ge24$ we give a second
+construction that adds only 19,200 vertex occurrences across the
+entire grid, independently of resolution, while keeping adjacent
+boundaries identical. At $N=256$ uniform refinement would add over
+nine million. A full-grid experiment also identifies a failed repair.
+Refining just the sixteen offending cells and updating their shared
+edges clears every original violation but creates thirty-two others.
+We provide regression cases for data handoffs and separate the area
+guarantee from questions of overlap and flux.
+\end{abstract}
+
+\section{A data handoff that passes a global check}
+A satellite data provider supplies the number of accepted observations
+per HEALPix cell. A customer divides each count by the area of its
+polygon in a spatial warehouse. Both parties agree on cell identifiers,
+counts, corner coordinates and global area. At resolution
+$N=N_{\rm side}=256$, the resulting density for a cell touching a pole
+can nevertheless differ by 11.07\%.
+
+The discrepancy comes from the geometry of the handoff. HEALPix
+partitions a sphere of radius $R$ into $12N^2$ cells of area
+$\pi R^2/(3N^2)$ \cite{gorski,calabretta}. Its edges generally curve
+away from the shorter great-circle arcs through their endpoints.
+Four vertices in a Well-Known Text (WKT) polygon can therefore describe
+a different region. For example, the default WKT interpretation in
+BigQuery uses spherical geodesics, and Snowflake's GEOGRAPHY type
+uses great-circle arcs \cite{bigquery,snowflake}. A related conversion
+is documented in the HEALPix-to-UGRID path of cf-python \cite{cf}.
+These are documented interface conventions. The example is a
+calculation on the sphere, with no claim of an incident at a provider.
+
+For a true area $A$ and reconstructed area $G$, the ratio of the
+two densities at fixed positive count is $A/G$. At the pole,
+$G/A\simeq0.900319$ in the four-corner example. The change of
+denominator alone explains the discrepancy. If the recipient needs
+only a whole-cell area, the identifier, resolution and sphere
+convention suffice to use the analytic value. A polygon interface
+poses a different design question. How many coordinates must travel
+with each record to meet a stated area tolerance?
+
+\paragraph{Prior observations and scope.}
+UXarray documents the persistence of large local discrepancies
+under refinement \cite{ux}. The pole-cell limit $2\sqrt{2}/\pi$ and
+numerical observations of sixteen exceptional cells were already
+recorded in the Astro-CS-Database study \cite{astro}. The research
+note by raederhans \cite{fourcorner} gives a uniform classification
+over all cells, including non-dyadic integer resolutions. We use
+that specific result as a mathematical input, state the dependence
+below and study a different choice available at export time,
+the number and placement of samples on the original edges.
+
+\paragraph{Contract and contributions.}
+We require a relative error of at most $0.01$ on \emph{each} full cell,
+using its original area as denominator. We derive a sharp uniform
+budget, then construct a smaller variable budget with matching shared
+edges. We test two tempting repairs and describe a warehouse
+regression check. Neither a small area error nor exact total area
+guarantees small intersection errors. A product sold on the accuracy
+of masked integrals would require its own acceptance criteria.
+
+\subsection{Geometric inputs}
+We use the standard twelve square faces with an $N$ by $N$ grid in
+each face. Rings of centers are numbered from the nearer pole, starting
+at one. A polar ring $r\le N$ has $4r$ cells per hemisphere, indexed
+within each quadrant by $j=0,\ldots,r-1$. In a north polar quadrant,
+let $u,v$ be face distances from the pole in cell units. For
+$m=u+v\le N$, height and longitude relative to the quadrant origin are
+\[
+ z=1-\frac{m^2}{3N^2},\qquad \phi=\frac{\pi}{2}\frac{u}{m}
+ \quad(m>0).
+\]
+The pole has arbitrary longitude. Reflections and rotations supply
+the other quadrants. The construction is independent of storage order.
+We take the following facts from \cite[Sections 2--4]{fourcorner}.
+\begin{itemize}
+\item The four-corner geodesic cells admit consistent oriented
+triangulations and have total area $4\pi$ on the unit sphere.
+\item At every integer resolution $M\ge24$, the only cells outside
+the one-percent tolerance are the eight pole cells and the eight
+middle cells of ring three, one per quadrant per hemisphere.
+All sixteen areas are too small.
+\item For $2\le r<M$, the four-corner deficit relative to the exact
+area is bounded above by $\pi^2/(96r^2)+(r-1)/(6M^2-2)$.
+\end{itemize}
+This last inequality is only needed here to count exceptions at
+two segments. We do not assume any multi-segment bound from the
+four-corner study.
+
+\section{How many segments does a one-percent contract require?}
+\label{sec:segments}
+On the unit sphere let $A_N=\pi/(3N^2)$ and write
+$e_{N,s}(C)=G_{N,s}(C)/A_N-1$, where $G_{N,s}(C)$ is the area enclosed
+after sampling the four sides of cell $C$ at equal increments of the
+HEALPix face coordinates and joining successive samples by shorter
+great-circle arcs. There are $s$ segments per side. The points must be
+sampled on the original boundary. Inserting more points on an already
+constructed great-circle arc leaves the area unchanged.
+
+\begin{theorem}[Uniform edge budget]\label{thm:budget}
+For every integer $N\ge6$ and positive integer $s$,
+\[
+ \max_C |e_{N,s}(C)|\le 0.01
+ \quad\Longleftrightarrow\quad s\ge4.
+\]
+For $N\ge24$, the number of cells with $|e_{N,s}(C)|>0.01$ is
+$16$ for $s=1$, $8$ for $s=2$ or $3$, and zero for $s\ge4$.
+The eight violations in the middle case are precisely the pole cells.
+\end{theorem}
+
+The proof uses the four-corner classification in
+\cite[Theorem~2]{fourcorner} and, for the count at $s=2$, the polar
+estimates in \cite[Lemma~3]{fourcorner}. We separate the additional
+argument into a refinement identity and an estimate for a pole cell.
+
+\subsection{Refinement in face coordinates}
+Put $M=sN$. A parent square on any of the twelve HEALPix faces divides
+into $s^2$ squares of the grid at $M$. Denote this set by $D_s(C)$.
+This uses the geometry of the faces and requires no particular pixel
+ordering or hierarchy of identifiers. The outer edges of the block
+are exactly the sampled polygon of $C$. Thus
+\begin{equation}\label{eq:refine}
+ e_{N,s}(C)=\frac{1}{s^2}\sum_{F\in D_s(C)}e_{M,1}(F).
+\end{equation}
+Indeed, interior arcs occur twice with opposite orientations, and
+$A_N=s^2 A_M$.
+
+For clarity, cancellation gives ordinary area in this setting. At
+resolution $M$, the east--west diagonal of each four-corner cell gives
+two positively oriented triangles with disjoint interiors, and the
+areas of all cells sum to $4\pi$ \cite[Section~2]{fourcorner}.
+Map the abstract triangulated grid to the sphere by radial projection
+of the affine triangle maps. This map is open in each triangle and
+across each edge because the orientations agree. At a vertex its
+successive rays turn through angles in $(0,\pi)$ in the same direction
+and close after a positive integral number of turns, so the map is
+open there as well. Its image is compact and open, hence the whole
+sphere. If two points had the same image, disjoint neighborhoods would
+map onto overlapping open sets. That would give positive area covered
+twice, contradicting the area sum. Thus the geodesic grid tiles the
+sphere and each block has a simple boundary.
+
+Measure the ring index from the nearer pole. For a nonpole parent all
+fine centers have ring index at least $s+1$. In fact, in each polar
+quadrant the level from its pole is the sum of the two face coordinates
+measured from that pole in cell units. The pole parent occupies
+$[0,1]^2$, and every fine center outside that square has coordinate sum
+at least $(s+1)/s$. Centers outside the polar caps have ring index at least $M$. For $s\ge3$ and $M\ge24$, no such center belongs to
+rings one or three. The only four-corner violations at $M$ occur on
+these two rings \cite[Theorem~2]{fourcorner}. Equation~\eqref{eq:refine}
+therefore controls every nonpole parent.
+
+\subsection{A pole cell under edge sampling}
+Write $R_{N,s}=1+e_{N,s}(P)$ for a cell $P$ touching a pole. Set
+$h=1/s$, $k=\pi/2$, $m_j=1+jh$, $d_j=kh/[m_j(m_j+h)]$ and
+\[
+ L_s=h\sum_{j=0}^{s-1}\frac{\sin d_j}{d_j}.
+\]
+For every $N\ge2$,
+\begin{equation}\label{eq:polebound}
+ 0\le R_{N,s}-L_s\le\frac{1}{3N^2s^2},\qquad
+ 0<1-L_s\le\frac{7\pi^2}{576s^2}.
+\end{equation}
+These bounds also identify the limiting obstruction. For fixed $s$
+the pole-cell deficit tends to $1-L_s$ as $N$ increases, and
+$1-L_s=7\pi^2/(576s^2)+O(s^{-4})$ as $s\to\infty$.
+
+To prove this, choose the first quadrant at the north pole. Two
+boundaries are meridians. One other side is parametrized by
+\[
+ z=1-m^2/(3N^2),\qquad \phi=k(1-1/m),\qquad 1\le m\le2,
+\]
+with $m$ linear in the varying face coordinate. The remaining side is
+its reflection about $\phi=\pi/4$. The angle between consecutive
+longitudes on the first curved side is $d_j$. For $m=m_j$ put
+$x=m/(\sqrt6N)$, $y=(m+h)/(\sqrt6N)$, and
+\[
+ W_j=xy\sin d_j,\qquad
+ D_j=\sqrt{(1-x^2)(1-y^2)}+xy\cos d_j.
+\]
+A triangle with these two endpoints and the pole has solid angle
+$2\arctan(W_j/D_j)$ by the spherical triangle formula
+\cite[Section~2]{fourcorner}. Summing over both sides gives
+\[
+ R_{N,s}=\frac{12N^2}{\pi}\sum_j\arctan(W_j/D_j),\qquad
+ L_s=\frac{12N^2}{\pi}\sum_j W_j.
+\]
+Here $D_j>0$ and $D_j^2+W_j^2\le1$ by Cauchy--Schwarz. Consequently
+$W_j\le\arctan(W_j/D_j)\le W_j/D_j$. Since $x,y\le1/\sqrt{6}$,
+\begin{align*}
+ 1-D_j
+ &=1-\cos(\arcsin y-\arcsin x)+xy(1-\cos d_j)\\
+ &\le \frac{h^2}{12N^2}\left(\frac65+\frac{k^2}{m(m+h)}\right)
+ \le c\frac{h^2}{N^2}.
+\end{align*}
+Here
+$c=(6/5+k^2)/12<0.306$.
+Then $c/(1-c/4)<1/3$ and $L_s\le1$, proving the first
+pair of bounds in \eqref{eq:polebound}.
+
+For the second, $d_j/(kh)$ is the mean of $t^{-2}$ on $[m_j,m_j+h]$.
+Use $1-\sin d/d\le d^2/6$ and Jensen's inequality to obtain
+\[
+ 1-L_s\le \frac{k^2h^2}{6}\int_1^2 t^{-4}\,dt
+ =\frac{7\pi^2h^2}{576}.
+\]
+The variance of $t^{-2}$ within any such interval is $O(h^2)$ by
+its bounded derivative. The Jensen gap after multiplication by
+$k^2h^2/6$ is therefore $O(h^4)$, as is the integrated Taylor
+remainder for $\sin d/d$. This gives the stated expansion.
+
+\subsection{Completing the threshold and count}
+For $s\ge4$ and $N\ge6$, the two bounds in
+\eqref{eq:polebound} put the absolute pole error below $0.0075$.
+For $s=1,2,3$ the deficits $1-L_s$ exceed $0.099$, $0.028$ and
+$0.0129$, respectively. These rational lower bounds follow by
+substituting $d_j$ in
+$1-\sin d/d\ge d^2/6-d^4/120$, using $3.14159<\pi<3.14160$.
+Subtracting $1/(3N^2s^2)$ still leaves more than $0.01$ in every
+case for $N\ge6$. Together with the nonpole argument, this proves
+the equivalence.
+
+For the counts, only $s=2$ requires further work. Suppose $N\ge24$.
+Under twofold subdivision, every parent outside the first two rings
+has fine centers in rings five or higher. In ring two the four fine
+centers have ring indices $3,4,4,5$. The four-corner result excludes
+positive errors greater than $0.01$. For a negative error, the polar
+estimate of \cite[Lemma~3]{fourcorner} gives
+$-e_{M,1}(F)\le\pi^2/(96r^2)+(r-1)/(6M^2-2)$ in ring $r$.
+Averaging these four bounds gives at most
+\[
+ \frac{\pi^2}{384}\left(\frac19+\frac{2}{16}+\frac1{25}\right)
+ +\frac{3}{6\cdot24^2-2}<0.008 .
+\]
+This accounts for every parent and completes the proof.
+\section{Meeting the tolerance with a bounded number of added vertices}
+\label{sec:adaptive}
+
+A fixed sampling budget per edge is convenient, but most cells
+already satisfy the area tolerance. Refining only the sixteen
+violations could give adjacent polygons two different versions
+of their shared edge. We give a conforming alternative.
+
+\begin{theorem}[A polar refinement rule]\label{thm:local}
+Let $N\ge24$ and count rings from the nearer pole.
+Use four segments per edge in rings $1$ through $19$. In ring $20$
+use four segments on the two poleward edges and one on each of the
+other two. Use one segment everywhere else. With the same sampling
+convention as in Theorem~\ref{thm:budget}, the resulting polygons
+share identical boundary arcs and have absolute relative area
+error at most one percent. The number of added vertex occurrences
+over the four-corner export is $19{,}200$, independent of $N$.
+\end{theorem}
+
+\begin{proof}
+Inside a polar quadrant the two poleward edges of a cell in ring
+$r$ connect levels $r-1$ and $r$. Its two other edges connect
+levels $r$ and $r+1$. Adjacent cells therefore agree on every
+edge, including the meridians between quadrants. Away from ring
+$20$, the claim follows from Theorem~\ref{thm:budget} and the
+four-corner classification \cite[Theorem~2]{fourcorner}.
+
+Put $r=20$. The two boundary chains on either side of the east--west
+diagonal enclose a simple region. To see this, use the polar gnomonic
+projection, in which great-circle segments are straight and the radius
+at level $m$ is $P_m=\tan(2\arcsin(m/(\sqrt{6}N)))$.
+The diagonal lies at distance $P_r\cos(\pi/(4r))$ from the origin.
+All intermediate samples on the poleward chain have radius at most
+$P_{r-1/4}\le(1-1/(4r))P_r<P_r\cos(\pi/(4r))$ by convexity.
+The opposite corner is across the diagonal
+\cite[Section~2]{fourcorner}. Each chain is ordered in longitude,
+with radial pieces only at an endpoint longitude, where the radius
+varies monotonically. The result also tiles the sphere. Oriented
+edges cancel in pairs, so the covering multiplicity is constant
+off the boundaries. Each cell has positive orientation by the
+chain comparison, and the sum of areas stays $4\pi$ because
+the changed shared-edge integrals cancel within each polar cap.
+
+Write $k=\pi/2$. An edge piece connects levels $m,m+\ell$ and
+has longitude span $d=kq\ell/[m(m+\ell)]$, since its longitude
+is a constant plus or minus $kq/m$. In a cell of quadrant index
+$j\in\{0,\ldots,r-1\}$, the two equatorward edges have
+$q=r-j,j+1$, while the poleward pair have $q=j,r-1-j$.
+Thus $0\le q\le m$. The exact area between the curved piece and
+the two meridians from the pole, divided by $A_N$, is
+$\tau=q\ell/2$, by integrating $(1-z)|d\phi|$.
+Let $g$ be the corresponding normalized area for the short arc.
+The same wedge estimate as in \eqref{eq:polebound}, now with
+$x=m/(\sqrt{6}N)$ and $y=(m+\ell)/(\sqrt{6}N)$, gives
+\[
+ 1-D\le \frac{\ell^2}{12N^2}
+ \left(\frac65+\frac{k^2 q^2}{m(m+\ell)}\right)
+ \le \frac{\ell^2}{3N^2},
+ \qquad
+ -\frac{\tau d^2}{6}\le g-\tau
+ \le\frac{\tau\ell^2}{3N^2-\ell^2}.
+\]
+Indeed, the normalized contribution from $2W$ is
+$\tau\sin(d)/d$ with the continuous convention at zero.
+
+Sum the equatorward errors ($m=r$, $\ell=1$) and subtract the
+poleward errors ($m\ge r-1$, $\ell=1/4$). The equatorward sum
+of the cubes of $q$ is at most $r^3+1$ by convexity.
+The poleward spans are at most $k/(4(r-1))$. The resulting signed
+cell error $e$ satisfies
+\begin{align*}
+ -e&\le\frac{\pi^2(r^3+1)}{48r^2(r+1)^2}
+          +\frac{r-1}{6(4N)^2-2}<0.0097,\\
+ e&\le\frac{r+1}{6N^2-2}
+          +\frac{\pi^2}{48\cdot16(r-1)}<0.0068.
+\end{align*}
+Finally each ring $i$ considered here contains $8i$ cells across the
+two caps. Counting occurrences in separate polygon records gives
+$12\cdot8\sum_{i=1}^{19}i+6\cdot8\cdot20=19{,}200$ extra vertices.
+\end{proof}
+
+At $N=256$, uniform four-segment sampling adds $9{,}437{,}184$
+vertex occurrences. The polar rule uses $0.2035\%$ of this increment.
+The comparison counts coordinate pairs before compression, excluding
+any repeated closing coordinate. Actual file sizes depend on encoding.
+The cutoff is sufficient and we make no minimality claim for this
+nonuniform rule. An area contract alone does not control intersection
+or interpolation error.
+
+
+\section{Testing the handoff}
+\subsection{Full-grid evaluation}
+We generated all RING cells at $N=32,64,128,256$ with
+\texttt{astropy-healpix} 2.0.1 \cite{astropy}. The boundary routine
+samples the original sides at equal face-coordinate increments.
+At each resolution we swept $s=1,2,3,4,8$. For unit endpoints
+$u,v$ and a normalized mean vertex direction $w$, we sum signed
+triangle angles \cite{vos} around each polygon using
+\[
+ 2\operatorname{atan2}\!\left(
+ w\cdot((u-w)\times(v-w)),\,1+w\cdot u+u\cdot v+v\cdot w
+ \right).
+\]
+We take the magnitude of the sum and divide by $A_N$. Using differences
+in the determinant reduces cancellation for short edges.
+For selected WKT records and mixed polygons we also calculate areas
+using \texttt{pyproj.Geod} with both radii set to one \cite{karney}.
+All numerical comparisons use binary64 arithmetic. The threshold proof
+in Sections~\ref{sec:segments}--\ref{sec:adaptive} is separate from
+these tests.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.97\linewidth]{geometry.pdf}
+\caption{A pole cell and the grid-wide maximum error at $N=256$.
+Left, segments in a Lambert equal-area view illustrate samples
+on the original edges. Right, the calculation is on the sphere.
+The reference line denotes the illustrative one-percent contract.}
+\label{fig:boundary}
+\end{figure}
+
+At $N=256$ the mean absolute four-corner error is $0.000947\%$,
+while the maximum is $9.96812\%$. Uniform sampling at two, three,
+four and eight segments produces maxima of $2.82265\%$, $1.29460\%$,
+$0.73713\%$ and $0.18659\%$ respectively. Every scan gives the
+exception counts of Theorem~\ref{thm:budget}.
+Table~\ref{tab:methods} compares the full-grid alternatives.
+
+\begin{table}[ht]
+\centering\small
+\caption{Maximum absolute relative cell-area error in percent.
+The local repair changes only edges incident to the original failures.
+The polar rule includes a transition ring.}\label{tab:methods}
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & Cells & Corners & Local repair & Uniform four & Polar rule\\
+\midrule
+32  &12,288 &9.9525&4.1559&0.7360&0.7524\\
+64  &49,152 &9.9644&4.1710&0.7369&0.8064\\
+128 &196,608&9.9674&4.1747&0.7371&0.8550\\
+256 &786,432&9.9681&4.1757&0.7371&0.8672\\
+\midrule
+\multicolumn{2}{l}{Violations per grid} &16&32&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two failed repairs}
+\paragraph{Resampling the exported arcs.}
+At $N=256$ we took the sixteen failures and eleven control cells.
+We divided the already exported geodesics into four equal-length
+arcs each. This leaves the region unchanged by construction.
+The largest absolute change in $G/A_N$ in the numerical comparison
+was below $3\times10^{-11}$. All sixteen violations persisted.
+The program producing the coordinates needs access to the original
+HEALPix geometry to perform the repair in Figure~\ref{fig:boundary}.
+
+\paragraph{Repairing only the failing cells.}
+We refined every distinct edge of the sixteen failures using four
+segments sampled on the original boundary. We also updated each
+neighbor's representation of that edge. There were 56 distinct
+modified edges, each present in two cells. We identified shared edges
+by their unordered pair of unit-vector endpoints rounded to ten
+decimal places and checked multiplicities.
+At all four resolutions the sixteen failures disappeared, but sixteen
+cells in ring two and sixteen in ring four crossed the tolerance.
+At $N=256$ the largest remaining error was $4.176\%$.
+The patches changed only part of each neighboring boundary.
+Whole-grid closure persisted despite the new violations.
+
+The polar rule fully refines 1,520 cells and changes two edges
+in another 160. At the three higher resolutions the maximum
+occurs in ring 20. The conventional choice of a larger uniform
+budget buys a smaller worst-case error at a greater coordinate cost.
+For the 27 selected examples, the total uncompressed WKT payload
+at 15 significant digits rose from 3,130 to 11,969 ASCII bytes
+under uniform four-segment sampling, counting closing vertices.
+This is a sample-specific encoding measurement. The vertex count
+of Theorem~\ref{thm:local} applies before serialization.
+
+\section{An acceptance test for a spatial data product}
+A global checksum cannot recover the signed errors that cancel
+between cells. Even a random local inspection can miss the problem.
+For $M=12N^2$ cells and exactly sixteen violations, the probability
+that a uniform sample of $b$ distinct cells misses them all is
+\[
+ \frac{\binom{M-16}{b}}{\binom{M}{b}}
+   =\prod_{i=0}^{15}\frac{M-b-i}{M-i}, \qquad b\le M-16.
+\]
+At $N=256$ the miss probability with 1,000 checks is $97.985\%$.
+Reaching a 95\% chance of seeing at least one requires 134,282
+random checks. The theorem gives exact locations for a targeted
+regression suite.
+
+\paragraph{Supplier checks.}
+Record the cell ID convention, $N$, sphere radius, coordinate order
+and whether each sample lies on the native boundary. For
+$N\ge24$ the northern exceptions in zero-based RING numbering are
+$\{0,1,2,3,13,16,19,22\}$. Add the southern reflections $M-1-i$.
+Convert NESTED indices before applying this list. Preserve analytic
+whole-cell areas where possible. For a polygon contract, compare
+the smallest supported uniform setting with the polar rule and
+verify edge sharing across seams.
+
+\paragraph{Recipient checks.}
+Load a known four-corner fixture and its repaired counterpart.
+Compare the database area with the expected polygon area and
+separately compare that area with the true cell area. The first
+comparison can detect a different edge convention, coordinate order
+or parsing error. The second measures geometric approximation.
+Our example SQL normalizes by eight times the area of a spherical
+octant to cancel a constant sphere radius. It includes 27 cells at
+each of two settings and has been parsed offline. We have not run a
+commercial warehouse benchmark.
+
+\paragraph{What to monitor after a change.}
+The sixteen locations diagnose a specific simplification. Testing
+only those locations would certify the failed local repair.
+Retain tests on the neighboring rings, the transition ring, seams,
+ordinary cells and a sample of other regions. Recheck the full grid
+when a change to the geometry engine or rounding convention can
+invalidate the model. Quantization at very high resolution requires
+a separate error allowance.
+
+\section{Discussion}
+The results give two choices for a spherical polygon interface.
+Uniform four-segment sampling minimizes the common integer budget
+under the stated convention for $N\ge6$. A conforming polar rule
+achieves the same tolerance with constant added coordinate count
+for $N\ge24$. It requires per-edge control and retains slightly larger
+maximum errors in our tests. If an interface mandates a fixed number
+of vertices per polygon, the uniform rule may be simpler.
+
+These statements concern scalar areas on a sphere. Ellipsoidal
+geodesics, planar coordinate interpolation, different thresholds
+and alternative sampling parameters change the problem.
+For a mask or a regridding weight, two regions can have the same
+area and very different overlap with a third region. A deployment
+study should compare the original and reconstructed intersections
+against a high-accuracy reference, record the spatial field near
+the displaced edge, and measure actual ingestion and query costs.
+No accuracy or cost improvement for a weather forecast follows
+from the area theorem alone.
+
+\paragraph{Reproducibility.}
+The accompanying \href{https://github.com/lania02/collective-decision-lab/tree/ad03be2a053d02441e1d054d972828d3db535224/research_notes/experiments/lania02/healpix-export}{experiment directory}
+provides the native-boundary scan, the hybrid and failed-repair
+experiments, 135 synthetic WKT records, a read-only query and
+tests. The four-corner classification is cited at its original
+revision \cite{fourcorner}. The multi-segment arguments and controls
+in this manuscript extend that analysis.
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with mathematical derivations, code,
+numerical checks, figures and preparation of the manuscript.
+The checks reported here were internal. The product examples
+are based on documentation and do not involve customer data.
+
+\begin{thebibliography}{11}\small
+\setlength{\itemsep}{2pt}
+\bibitem{gorski} K.~M. G\'orski et al.
+HEALPix: A framework for high-resolution discretization and fast analysis of data distributed on the sphere.
+\emph{Astrophysical Journal} 622, 759--771, 2005.
+\href{https://doi.org/10.1086/427976}{doi:10.1086/427976}.
+\bibitem{calabretta} M.~R. Calabretta and B.~F. Roukema.
+Mapping on the HEALPix grid.
+\emph{Monthly Notices of the Royal Astronomical Society} 381, 865--872, 2007.
+\href{https://doi.org/10.1111/j.1365-2966.2007.12297.x}{doi:10.1111/j.1365-2966.2007.12297.x}.
+\bibitem{bigquery} Google Cloud. \href{https://docs.cloud.google.com/bigquery/docs/geospatial-data}{Work with geospatial data}. BigQuery documentation, WKT edge interpretation.
+\bibitem{snowflake} Snowflake. \href{https://docs.snowflake.com/en/sql-reference/data-types-geospatial}{Geospatial data types} and
+\href{https://docs.snowflake.com/en/sql-reference/functions/st_area}{ST\_AREA}. Product documentation.
+\bibitem{cf} NCAS Computational Modelling Services.
+\href{https://ncas-cms.github.io/cf-python/method/cf.Field.regrids.html}{cf.Field.regrids}. HEALPix grids and conservative regridding.
+\bibitem{ux} UXarray contributors.
+\href{https://uxarray.readthedocs.io/en/v2026.09.0/user-guide/healpix.html\#healpix-equal-area-property}{Working with HEALPix data}. Equal-area comparison, version 2026.09.0.
+\bibitem{astro} Astro-CS-Database contributors.
+\href{https://github.com/fujiaze/Astro-CS-Database/blob/217e56d99dab32041d1ecbab0564042d1883dfd3/\%E5\%AE\%9E\%E9\%AA\%8C/healpix-polar/docs/DERIVATIONS-P3.md\#L48-L72}{HEALPix polar-cell derivations, D2}. Research note, revision \texttt{217e56d}.
+\bibitem{fourcorner} raederhans, Collective Decision Lab.
+\href{https://github.com/lania02/collective-decision-lab/blob/beedeb3d2d1f11f8ad42d727d2370faa47233ff3/research_notes/experiments/raederhans/healpix-area/paper/healpix-area.pdf}{Sharp area errors for the four-corner approximation of HEALPix cells}.
+Research manuscript, contribution \#15, revision \texttt{beedeb3}, 2026. See Theorem 2, Lemma 3 and the associated finite certificate.
+\bibitem{astropy} Astropy HEALPix contributors.
+\href{https://docs.astropy.org/projects/astropy-healpix/en/stable/boundaries.html}{Pixel corners and edges}. \texttt{astropy-healpix}, version 2.0.1.
+\bibitem{vos} A.~Van Oosterom and J.~Strackee.
+The solid angle of a plane triangle.
+\emph{IEEE Transactions on Biomedical Engineering} BME-30, 125--126, 1983.
+\href{https://doi.org/10.1109/TBME.1983.325207}{doi:10.1109/TBME.1983.325207}.
+\bibitem{karney} C.~F.~F. Karney. Algorithms for geodesics.
+\emph{Journal of Geodesy} 87, 43--55, 2013.
+\href{https://doi.org/10.1007/s00190-012-0578-z}{doi:10.1007/s00190-012-0578-z}.
+\end{thebibliography}
+\end{document}
