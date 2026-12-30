@@ -1,0 +1,2955 @@
+{
+  "binary": {
+    "pattern_groups": {
+      "b_asym_pi1/20_r19/20|n=2|constant|a": [
+        "0"
+      ],
+      "b_asym_pi1/20_r19/20|n=2|constant|bemp": [
+        "0"
+      ],
+      "b_asym_pi1/20_r19/20|n=2|constant|bpop": [
+        "0"
+      ],
+      "b_asym_pi1/20_r19/20|n=2|flip|a": [
+        "0"
+      ],
+      "b_asym_pi1/20_r19/20|n=2|flip|bemp": [
+        "0"
+      ],
+      "b_asym_pi1/20_r19/20|n=2|flip|bpop": [
+        "0"
+      ],
+      "b_asym_pi1/20_r19/20|n=3|constant|a": [
+        "+-"
+      ],
+      "b_asym_pi1/20_r19/20|n=3|constant|bemp": [
+        "++",
+        "-+"
+      ],
+      "b_asym_pi1/20_r19/20|n=3|constant|bpop": [
+        "+-"
+      ],
+      "b_asym_pi1/20_r19/20|n=3|flip|a": [
+        "+-"
+      ],
+      "b_asym_pi1/20_r19/20|n=3|flip|bemp": [
+        "-+"
+      ],
+      "b_asym_pi1/20_r19/20|n=3|flip|bpop": [
+        "+-"
+      ],
+      "b_asym_pi1/20_r19/20|n=4|constant|a": [
+        "++-",
+        "+--"
+      ],
+      "b_asym_pi1/20_r19/20|n=4|constant|bemp": [
+        "+++",
+        "--+"
+      ],
+      "b_asym_pi1/20_r19/20|n=4|constant|bpop": [
+        "++-"
+      ],
+      "b_asym_pi1/20_r19/20|n=4|flip|a": [
+        "+--"
+      ],
+      "b_asym_pi1/20_r19/20|n=4|flip|bemp": [
+        "-0+"
+      ],
+      "b_asym_pi1/20_r19/20|n=4|flip|bpop": [
+        "+0-"
+      ],
+      "b_asym_pi1/20_r19/20|n=5|constant|a": [
+        "++--",
+        "+---"
+      ],
+      "b_asym_pi1/20_r19/20|n=5|constant|bemp": [
+        "++++",
+        "--++"
+      ],
+      "b_asym_pi1/20_r19/20|n=5|constant|bpop": [
+        "+++-",
+        "++--"
+      ],
+      "b_asym_pi1/20_r19/20|n=5|flip|a": [
+        "+---"
+      ],
+      "b_asym_pi1/20_r19/20|n=5|flip|bemp": [
+        "--++"
+      ],
+      "b_asym_pi1/20_r19/20|n=5|flip|bpop": [
+        "++--"
+      ],
+      "b_asym_pi1/20_r19/20|n=6|constant|a": [
+        "+++--",
+        "+----"
+      ],
+      "b_asym_pi1/20_r19/20|n=6|constant|bemp": [
+        "+++++",
+        "+--++"
+      ],
+      "b_asym_pi1/20_r19/20|n=6|constant|bpop": [
+        "++++-",
+        "+++--"
+      ],
+      "b_asym_pi1/20_r19/20|n=6|flip|a": [
+        "+----"
+      ],
+      "b_asym_pi1/20_r19/20|n=6|flip|bemp": [
+        "--0++"
+      ],
+      "b_asym_pi1/20_r19/20|n=6|flip|bpop": [
+        "++0--"
+      ],
+      "b_asym_pi1/20_r19/20|n=7|constant|a": [
+        "+++---",
+        "+-----"
+      ],
+      "b_asym_pi1/20_r19/20|n=7|constant|bemp": [
+        "++++++",
+        "+---++"
+      ],
+      "b_asym_pi1/20_r19/20|n=7|constant|bpop": [
+        "+++++-",
+        "+++---"
+      ],
+      "b_asym_pi1/20_r19/20|n=7|flip|a": [
+        "++----"
+      ],
+      "b_asym_pi1/20_r19/20|n=7|flip|bemp": [
+        "+--++-"
+      ],
+      "b_asym_pi1/20_r19/20|n=7|flip|bpop": [
+        "+++---"
+      ],
+      "b_asym_pi1/20_r19/20|n=8|constant|a": [
+        "++++---",
+        "++-----"
+      ],
+      "b_asym_pi1/20_r19/20|n=8|constant|bemp": [
+        "+++++++",
+        "+---+++"
+      ],
+      "b_asym_pi1/20_r19/20|n=8|constant|bpop": [
+        "++++++-",
+        "++++---"
+      ],
+      "b_asym_pi1/20_r19/20|n=8|flip|a": [
+        "++-----"
+      ],
+      "b_asym_pi1/20_r19/20|n=8|flip|bemp": [
+        "+--0++-"
+      ],
+      "b_asym_pi1/20_r19/20|n=8|flip|bpop": [
+        "+++0---"
+      ],
+      "b_asym_pi1/3_r3/4|n=2|constant|a": [
+        "0"
+      ],
+      "b_asym_pi1/3_r3/4|n=2|constant|bemp": [
+        "0"
+      ],
+      "b_asym_pi1/3_r3/4|n=2|constant|bpop": [
+        "0"
+      ],
+      "b_asym_pi1/3_r3/4|n=2|flip|a": [
+        "0"
+      ],
+      "b_asym_pi1/3_r3/4|n=2|flip|bemp": [
+        "0"
+      ],
+      "b_asym_pi1/3_r3/4|n=2|flip|bpop": [
+        "0"
+      ],
+      "b_asym_pi1/3_r3/4|n=3|constant|a": [
+        "+-"
+      ],
+      "b_asym_pi1/3_r3/4|n=3|constant|bemp": [
+        "-+"
+      ],
+      "b_asym_pi1/3_r3/4|n=3|constant|bpop": [
+        "+-"
+      ],
+      "b_asym_pi1/3_r3/4|n=3|flip|a": [
+        "+-"
+      ],
+      "b_asym_pi1/3_r3/4|n=3|flip|bemp": [
+        "-+"
+      ],
+      "b_asym_pi1/3_r3/4|n=3|flip|bpop": [
+        "+-"
+      ],
+      "b_asym_pi1/3_r3/4|n=4|constant|a": [
+        "+--"
+      ],
+      "b_asym_pi1/3_r3/4|n=4|constant|bemp": [
+        "+-+"
+      ],
+      "b_asym_pi1/3_r3/4|n=4|constant|bpop": [
+        "++-"
+      ],
+      "b_asym_pi1/3_r3/4|n=4|flip|a": [
+        "+--"
+      ],
+      "b_asym_pi1/3_r3/4|n=4|flip|bemp": [
+        "-0+"
+      ],
+      "b_asym_pi1/3_r3/4|n=4|flip|bpop": [
+        "+0-"
+      ],
+      "b_asym_pi1/3_r3/4|n=5|constant|a": [
+        "+---"
+      ],
+      "b_asym_pi1/3_r3/4|n=5|constant|bemp": [
+        "++-+",
+        "+--+"
+      ],
+      "b_asym_pi1/3_r3/4|n=5|constant|bpop": [
+        "++--"
+      ],
+      "b_asym_pi1/3_r3/4|n=5|flip|a": [
+        "++--"
+      ],
+      "b_asym_pi1/3_r3/4|n=5|flip|bemp": [
+        "+-+-"
+      ],
+      "b_asym_pi1/3_r3/4|n=5|flip|bpop": [
+        "++--"
+      ],
+      "b_asym_pi1/3_r3/4|n=6|constant|a": [
+        "+----"
+      ],
+      "b_asym_pi1/3_r3/4|n=6|constant|bemp": [
+        "+++-+",
+        "++-++"
+      ],
+      "b_asym_pi1/3_r3/4|n=6|constant|bpop": [
+        "+++--"
+      ],
+      "b_asym_pi1/3_r3/4|n=6|flip|a": [
+        "++---"
+      ],
+      "b_asym_pi1/3_r3/4|n=6|flip|bemp": [
+        "+-0+-"
+      ],
+      "b_asym_pi1/3_r3/4|n=6|flip|bpop": [
+        "++0--"
+      ],
+      "b_asym_pi1/3_r3/4|n=7|constant|a": [
+        "++----",
+        "+-----"
+      ],
+      "b_asym_pi1/3_r3/4|n=7|constant|bemp": [
+        "++++-+",
+        "+++-++"
+      ],
+      "b_asym_pi1/3_r3/4|n=7|constant|bpop": [
+        "++++--"
+      ],
+      "b_asym_pi1/3_r3/4|n=7|flip|a": [
+        "+++---"
+      ],
+      "b_asym_pi1/3_r3/4|n=7|flip|bemp": [
+        "++-+--"
+      ],
+      "b_asym_pi1/3_r3/4|n=7|flip|bpop": [
+        "+++---"
+      ],
+      "b_asym_pi1/3_r3/4|n=8|constant|a": [
+        "++-----",
+        "+------"
+      ],
+      "b_asym_pi1/3_r3/4|n=8|constant|bemp": [
+        "+++++++",
+        "+++--++"
+      ],
+      "b_asym_pi1/3_r3/4|n=8|constant|bpop": [
+        "+++++--",
+        "++++---"
+      ],
+      "b_asym_pi1/3_r3/4|n=8|flip|a": [
+        "+++----"
+      ],
+      "b_asym_pi1/3_r3/4|n=8|flip|bemp": [
+        "++-0+--"
+      ],
+      "b_asym_pi1/3_r3/4|n=8|flip|bpop": [
+        "+++0---"
+      ],
+      "b_asym_pi2/3_r3/4|n=2|constant|a": [
+        "0"
+      ],
+      "b_asym_pi2/3_r3/4|n=2|constant|bemp": [
+        "0"
+      ],
+      "b_asym_pi2/3_r3/4|n=2|constant|bpop": [
+        "0"
+      ],
+      "b_asym_pi2/3_r3/4|n=2|flip|a": [
+        "0"
+      ],
+      "b_asym_pi2/3_r3/4|n=2|flip|bemp": [
+        "0"
+      ],
+      "b_asym_pi2/3_r3/4|n=2|flip|bpop": [
+        "0"
+      ],
+      "b_asym_pi2/3_r3/4|n=3|constant|a": [
+        "+-"
+      ],
+      "b_asym_pi2/3_r3/4|n=3|constant|bemp": [
+        "-+"
+      ],
+      "b_asym_pi2/3_r3/4|n=3|constant|bpop": [
+        "+-"
+      ],
+      "b_asym_pi2/3_r3/4|n=3|flip|a": [
+        "+-"
+      ],
+      "b_asym_pi2/3_r3/4|n=3|flip|bemp": [
+        "-+"
+      ],
+      "b_asym_pi2/3_r3/4|n=3|flip|bpop": [
+        "+-"
+      ],
+      "b_asym_pi2/3_r3/4|n=4|constant|a": [
+        "+--"
+      ],
+      "b_asym_pi2/3_r3/4|n=4|constant|bemp": [
+        "+-+"
+      ],
+      "b_asym_pi2/3_r3/4|n=4|constant|bpop": [
+        "++-"
+      ],
+      "b_asym_pi2/3_r3/4|n=4|flip|a": [
+        "+--"
+      ],
+      "b_asym_pi2/3_r3/4|n=4|flip|bemp": [
+        "-0+"
+      ],
+      "b_asym_pi2/3_r3/4|n=4|flip|bpop": [
+        "+0-"
+      ],
+      "b_asym_pi2/3_r3/4|n=5|constant|a": [
+        "+---"
+      ],
+      "b_asym_pi2/3_r3/4|n=5|constant|bemp": [
+        "++-+",
+        "+--+"
+      ],
+      "b_asym_pi2/3_r3/4|n=5|constant|bpop": [
+        "++--"
+      ],
+      "b_asym_pi2/3_r3/4|n=5|flip|a": [
+        "++--"
+      ],
+      "b_asym_pi2/3_r3/4|n=5|flip|bemp": [
+        "+-+-"
+      ],
+      "b_asym_pi2/3_r3/4|n=5|flip|bpop": [
+        "++--"
+      ],
+      "b_asym_pi2/3_r3/4|n=6|constant|a": [
+        "+----"
+      ],
+      "b_asym_pi2/3_r3/4|n=6|constant|bemp": [
+        "+++-+",
+        "++-++"
+      ],
+      "b_asym_pi2/3_r3/4|n=6|constant|bpop": [
+        "+++--"
+      ],
+      "b_asym_pi2/3_r3/4|n=6|flip|a": [
+        "++---"
+      ],
+      "b_asym_pi2/3_r3/4|n=6|flip|bemp": [
+        "+-0+-"
+      ],
+      "b_asym_pi2/3_r3/4|n=6|flip|bpop": [
+        "++0--"
+      ],
+      "b_asym_pi2/3_r3/4|n=7|constant|a": [
+        "++----",
+        "+-----"
+      ],
+      "b_asym_pi2/3_r3/4|n=7|constant|bemp": [
+        "++++-+",
+        "+++-++"
+      ],
+      "b_asym_pi2/3_r3/4|n=7|constant|bpop": [
+        "++++--"
+      ],
+      "b_asym_pi2/3_r3/4|n=7|flip|a": [
+        "+++---"
+      ],
+      "b_asym_pi2/3_r3/4|n=7|flip|bemp": [
+        "++-+--"
+      ],
+      "b_asym_pi2/3_r3/4|n=7|flip|bpop": [
+        "+++---"
+      ],
+      "b_asym_pi2/3_r3/4|n=8|constant|a": [
+        "++-----",
+        "+------"
+      ],
+      "b_asym_pi2/3_r3/4|n=8|constant|bemp": [
+        "+++++++",
+        "+++--++"
+      ],
+      "b_asym_pi2/3_r3/4|n=8|constant|bpop": [
+        "+++++--",
+        "++++---"
+      ],
+      "b_asym_pi2/3_r3/4|n=8|flip|a": [
+        "+++----"
+      ],
+      "b_asym_pi2/3_r3/4|n=8|flip|bemp": [
+        "++-0+--"
+      ],
+      "b_asym_pi2/3_r3/4|n=8|flip|bpop": [
+        "+++0---"
+      ],
+      "b_asym_pi3/4_r4/5|n=2|constant|a": [
+        "0"
+      ],
+      "b_asym_pi3/4_r4/5|n=2|constant|bemp": [
+        "0"
+      ],
+      "b_asym_pi3/4_r4/5|n=2|constant|bpop": [
+        "0"
+      ],
+      "b_asym_pi3/4_r4/5|n=2|flip|a": [
+        "0"
+      ],
+      "b_asym_pi3/4_r4/5|n=2|flip|bemp": [
+        "0"
+      ],
+      "b_asym_pi3/4_r4/5|n=2|flip|bpop": [
+        "0"
+      ],
+      "b_asym_pi3/4_r4/5|n=3|constant|a": [
+        "+-"
+      ],
+      "b_asym_pi3/4_r4/5|n=3|constant|bemp": [
+        "++",
+        "-+"
+      ],
+      "b_asym_pi3/4_r4/5|n=3|constant|bpop": [
+        "+-"
+      ],
+      "b_asym_pi3/4_r4/5|n=3|flip|a": [
+        "+-"
+      ],
+      "b_asym_pi3/4_r4/5|n=3|flip|bemp": [
+        "-+"
+      ],
+      "b_asym_pi3/4_r4/5|n=3|flip|bpop": [
+        "+-"
+      ],
+      "b_asym_pi3/4_r4/5|n=4|constant|a": [
+        "+--"
+      ],
+      "b_asym_pi3/4_r4/5|n=4|constant|bemp": [
+        "+++",
+        "+-+"
+      ],
+      "b_asym_pi3/4_r4/5|n=4|constant|bpop": [
+        "++-"
+      ],
+      "b_asym_pi3/4_r4/5|n=4|flip|a": [
+        "+--"
+      ],
+      "b_asym_pi3/4_r4/5|n=4|flip|bemp": [
+        "-0+"
+      ],
+      "b_asym_pi3/4_r4/5|n=4|flip|bpop": [
+        "+0-"
+      ],
+      "b_asym_pi3/4_r4/5|n=5|constant|a": [
+        "+---"
+      ],
+      "b_asym_pi3/4_r4/5|n=5|constant|bemp": [
+        "++-+",
+        "+--+"
+      ],
+      "b_asym_pi3/4_r4/5|n=5|constant|bpop": [
+        "+++-",
+        "++--"
+      ],
+      "b_asym_pi3/4_r4/5|n=5|flip|a": [
+        "++--"
+      ],
+      "b_asym_pi3/4_r4/5|n=5|flip|bemp": [
+        "+-+-"
+      ],
+      "b_asym_pi3/4_r4/5|n=5|flip|bpop": [
+        "++--"
+      ],
+      "b_asym_pi3/4_r4/5|n=6|constant|a": [
+        "++---",
+        "+----"
+      ],
+      "b_asym_pi3/4_r4/5|n=6|constant|bemp": [
+        "+++-+",
+        "++-++"
+      ],
+      "b_asym_pi3/4_r4/5|n=6|constant|bpop": [
+        "+++--"
+      ],
+      "b_asym_pi3/4_r4/5|n=6|flip|a": [
+        "++---"
+      ],
+      "b_asym_pi3/4_r4/5|n=6|flip|bemp": [
+        "+-0+-"
+      ],
+      "b_asym_pi3/4_r4/5|n=6|flip|bpop": [
+        "++0--"
+      ],
+      "b_asym_pi3/4_r4/5|n=7|constant|a": [
+        "++----",
+        "+-----"
+      ],
+      "b_asym_pi3/4_r4/5|n=7|constant|bemp": [
+        "++++-+",
+        "+++-++"
+      ],
+      "b_asym_pi3/4_r4/5|n=7|constant|bpop": [
+        "++++--"
+      ],
+      "b_asym_pi3/4_r4/5|n=7|flip|a": [
+        "+++---"
+      ],
+      "b_asym_pi3/4_r4/5|n=7|flip|bemp": [
+        "++-+--"
+      ],
+      "b_asym_pi3/4_r4/5|n=7|flip|bpop": [
+        "+++---"
+      ],
+      "b_asym_pi3/4_r4/5|n=8|constant|a": [
+        "++-----"
+      ],
+      "b_asym_pi3/4_r4/5|n=8|constant|bemp": [
+        "+++++-+",
+        "+++--++"
+      ],
+      "b_asym_pi3/4_r4/5|n=8|constant|bpop": [
+        "+++++--",
+        "++++---"
+      ],
+      "b_asym_pi3/4_r4/5|n=8|flip|a": [
+        "+++----"
+      ],
+      "b_asym_pi3/4_r4/5|n=8|flip|bemp": [
+        "++-0+--"
+      ],
+      "b_asym_pi3/4_r4/5|n=8|flip|bpop": [
+        "+++0---"
+      ],
+      "b_sym_r2/3|n=2|constant|a": [
+        "0"
+      ],
+      "b_sym_r2/3|n=2|constant|bemp": [
+        "0"
+      ],
+      "b_sym_r2/3|n=2|constant|bpop": [
+        "0"
+      ],
+      "b_sym_r2/3|n=2|flip|a": [
+        "0"
+      ],
+      "b_sym_r2/3|n=2|flip|bemp": [
+        "0"
+      ],
+      "b_sym_r2/3|n=2|flip|bpop": [
+        "0"
+      ],
+      "b_sym_r2/3|n=3|constant|a": [
+        "+-"
+      ],
+      "b_sym_r2/3|n=3|constant|bemp": [
+        "-+"
+      ],
+      "b_sym_r2/3|n=3|constant|bpop": [
+        "+-"
+      ],
+      "b_sym_r2/3|n=3|flip|a": [
+        "+-"
+      ],
+      "b_sym_r2/3|n=3|flip|bemp": [
+        "-+"
+      ],
+      "b_sym_r2/3|n=3|flip|bpop": [
+        "+-"
+      ],
+      "b_sym_r2/3|n=4|constant|a": [
+        "+--"
+      ],
+      "b_sym_r2/3|n=4|constant|bemp": [
+        "--+"
+      ],
+      "b_sym_r2/3|n=4|constant|bpop": [
+        "++-"
+      ],
+      "b_sym_r2/3|n=4|flip|a": [
+        "+0-"
+      ],
+      "b_sym_r2/3|n=4|flip|bemp": [
+        "000"
+      ],
+      "b_sym_r2/3|n=4|flip|bpop": [
+        "+0-"
+      ],
+      "b_sym_r2/3|n=5|constant|a": [
+        "+---"
+      ],
+      "b_sym_r2/3|n=5|constant|bemp": [
+        "+--+"
+      ],
+      "b_sym_r2/3|n=5|constant|bpop": [
+        "++--"
+      ],
+      "b_sym_r2/3|n=5|flip|a": [
+        "++--"
+      ],
+      "b_sym_r2/3|n=5|flip|bemp": [
+        "+-+-"
+      ],
+      "b_sym_r2/3|n=5|flip|bpop": [
+        "++--"
+      ],
+      "b_sym_r2/3|n=6|constant|a": [
+        "+----"
+      ],
+      "b_sym_r2/3|n=6|constant|bemp": [
+        "+0-++"
+      ],
+      "b_sym_r2/3|n=6|constant|bpop": [
+        "+++--"
+      ],
+      "b_sym_r2/3|n=6|flip|a": [
+        "++0--"
+      ],
+      "b_sym_r2/3|n=6|flip|bemp": [
+        "+-0+-"
+      ],
+      "b_sym_r2/3|n=6|flip|bpop": [
+        "++0--"
+      ],
+      "b_sym_r2/3|n=7|constant|a": [
+        "+-----"
+      ],
+      "b_sym_r2/3|n=7|constant|bemp": [
+        "++--++"
+      ],
+      "b_sym_r2/3|n=7|constant|bpop": [
+        "+++---"
+      ],
+      "b_sym_r2/3|n=7|flip|a": [
+        "+++---"
+      ],
+      "b_sym_r2/3|n=7|flip|bemp": [
+        "++-+--"
+      ],
+      "b_sym_r2/3|n=7|flip|bpop": [
+        "+++---"
+      ],
+      "b_sym_r2/3|n=8|constant|a": [
+        "+------"
+      ],
+      "b_sym_r2/3|n=8|constant|bemp": [
+        "+++--++"
+      ],
+      "b_sym_r2/3|n=8|constant|bpop": [
+        "++++---"
+      ],
+      "b_sym_r2/3|n=8|flip|a": [
+        "+++0---"
+      ],
+      "b_sym_r2/3|n=8|flip|bemp": [
+        "++-0+--"
+      ],
+      "b_sym_r2/3|n=8|flip|bpop": [
+        "+++0---"
+      ],
+      "b_sym_r3/4|n=2|constant|a": [
+        "0"
+      ],
+      "b_sym_r3/4|n=2|constant|bemp": [
+        "0"
+      ],
+      "b_sym_r3/4|n=2|constant|bpop": [
+        "0"
+      ],
+      "b_sym_r3/4|n=2|flip|a": [
+        "0"
+      ],
+      "b_sym_r3/4|n=2|flip|bemp": [
+        "0"
+      ],
+      "b_sym_r3/4|n=2|flip|bpop": [
+        "0"
+      ],
+      "b_sym_r3/4|n=3|constant|a": [
+        "+-"
+      ],
+      "b_sym_r3/4|n=3|constant|bemp": [
+        "-+"
+      ],
+      "b_sym_r3/4|n=3|constant|bpop": [
+        "+-"
+      ],
+      "b_sym_r3/4|n=3|flip|a": [
+        "+-"
+      ],
+      "b_sym_r3/4|n=3|flip|bemp": [
+        "-+"
+      ],
+      "b_sym_r3/4|n=3|flip|bpop": [
+        "+-"
+      ],
+      "b_sym_r3/4|n=4|constant|a": [
+        "+--"
+      ],
+      "b_sym_r3/4|n=4|constant|bemp": [
+        "+-+"
+      ],
+      "b_sym_r3/4|n=4|constant|bpop": [
+        "++-"
+      ],
+      "b_sym_r3/4|n=4|flip|a": [
+        "+0-"
+      ],
+      "b_sym_r3/4|n=4|flip|bemp": [
+        "000"
+      ],
+      "b_sym_r3/4|n=4|flip|bpop": [
+        "+0-"
+      ],
+      "b_sym_r3/4|n=5|constant|a": [
+        "+---"
+      ],
+      "b_sym_r3/4|n=5|constant|bemp": [
+        "++-+"
+      ],
+      "b_sym_r3/4|n=5|constant|bpop": [
+        "++--"
+      ],
+      "b_sym_r3/4|n=5|flip|a": [
+        "++--"
+      ],
+      "b_sym_r3/4|n=5|flip|bemp": [
+        "+-+-"
+      ],
+      "b_sym_r3/4|n=5|flip|bpop": [
+        "++--"
+      ],
+      "b_sym_r3/4|n=6|constant|a": [
+        "+----"
+      ],
+      "b_sym_r3/4|n=6|constant|bemp": [
+        "++0-+"
+      ],
+      "b_sym_r3/4|n=6|constant|bpop": [
+        "+++--"
+      ],
+      "b_sym_r3/4|n=6|flip|a": [
+        "++0--"
+      ],
+      "b_sym_r3/4|n=6|flip|bemp": [
+        "+-0+-"
+      ],
+      "b_sym_r3/4|n=6|flip|bpop": [
+        "++0--"
+      ],
+      "b_sym_r3/4|n=7|constant|a": [
+        "+0----"
+      ],
+      "b_sym_r3/4|n=7|constant|bemp": [
+        "+++-++"
+      ],
+      "b_sym_r3/4|n=7|constant|bpop": [
+        "++++--"
+      ],
+      "b_sym_r3/4|n=7|flip|a": [
+        "+++---"
+      ],
+      "b_sym_r3/4|n=7|flip|bemp": [
+        "++-+--"
+      ],
+      "b_sym_r3/4|n=7|flip|bpop": [
+        "+++---"
+      ],
+      "b_sym_r3/4|n=8|constant|a": [
+        "++-----"
+      ],
+      "b_sym_r3/4|n=8|constant|bemp": [
+        "++++-++"
+      ],
+      "b_sym_r3/4|n=8|constant|bpop": [
+        "+++++--"
+      ],
+      "b_sym_r3/4|n=8|flip|a": [
+        "+++0---"
+      ],
+      "b_sym_r3/4|n=8|flip|bemp": [
+        "++-0+--"
+      ],
+      "b_sym_r3/4|n=8|flip|bpop": [
+        "+++0---"
+      ],
+      "b_sym_r3/5|n=2|constant|a": [
+        "0"
+      ],
+      "b_sym_r3/5|n=2|constant|bemp": [
+        "0"
+      ],
+      "b_sym_r3/5|n=2|constant|bpop": [
+        "0"
+      ],
+      "b_sym_r3/5|n=2|flip|a": [
+        "0"
+      ],
+      "b_sym_r3/5|n=2|flip|bemp": [
+        "0"
+      ],
+      "b_sym_r3/5|n=2|flip|bpop": [
+        "0"
+      ],
+      "b_sym_r3/5|n=3|constant|a": [
+        "+-"
+      ],
+      "b_sym_r3/5|n=3|constant|bemp": [
+        "-+"
+      ],
+      "b_sym_r3/5|n=3|constant|bpop": [
+        "+-"
+      ],
+      "b_sym_r3/5|n=3|flip|a": [
+        "+-"
+      ],
+      "b_sym_r3/5|n=3|flip|bemp": [
+        "-+"
+      ],
+      "b_sym_r3/5|n=3|flip|bpop": [
+        "+-"
+      ],
+      "b_sym_r3/5|n=4|constant|a": [
+        "+--"
+      ],
+      "b_sym_r3/5|n=4|constant|bemp": [
+        "--+"
+      ],
+      "b_sym_r3/5|n=4|constant|bpop": [
+        "++-"
+      ],
+      "b_sym_r3/5|n=4|flip|a": [
+        "+0-"
+      ],
+      "b_sym_r3/5|n=4|flip|bemp": [
+        "000"
+      ],
+      "b_sym_r3/5|n=4|flip|bpop": [
+        "+0-"
+      ],
+      "b_sym_r3/5|n=5|constant|a": [
+        "+---"
+      ],
+      "b_sym_r3/5|n=5|constant|bemp": [
+        "---+"
+      ],
+      "b_sym_r3/5|n=5|constant|bpop": [
+        "++--"
+      ],
+      "b_sym_r3/5|n=5|flip|a": [
+        "++--"
+      ],
+      "b_sym_r3/5|n=5|flip|bemp": [
+        "+-+-"
+      ],
+      "b_sym_r3/5|n=5|flip|bpop": [
+        "++--"
+      ],
+      "b_sym_r3/5|n=6|constant|a": [
+        "+----"
+      ],
+      "b_sym_r3/5|n=6|constant|bemp": [
+        "---++"
+      ],
+      "b_sym_r3/5|n=6|constant|bpop": [
+        "+++--"
+      ],
+      "b_sym_r3/5|n=6|flip|a": [
+        "++0--"
+      ],
+      "b_sym_r3/5|n=6|flip|bemp": [
+        "+-0+-"
+      ],
+      "b_sym_r3/5|n=6|flip|bpop": [
+        "++0--"
+      ],
+      "b_sym_r3/5|n=7|constant|a": [
+        "+-----"
+      ],
+      "b_sym_r3/5|n=7|constant|bemp": [
+        "+---++"
+      ],
+      "b_sym_r3/5|n=7|constant|bpop": [
+        "+++---"
+      ],
+      "b_sym_r3/5|n=7|flip|a": [
+        "+++---"
+      ],
+      "b_sym_r3/5|n=7|flip|bemp": [
+        "++-+--"
+      ],
+      "b_sym_r3/5|n=7|flip|bpop": [
+        "+++---"
+      ],
+      "b_sym_r3/5|n=8|constant|a": [
+        "+------"
+      ],
+      "b_sym_r3/5|n=8|constant|bemp": [
+        "+----++"
+      ],
+      "b_sym_r3/5|n=8|constant|bpop": [
+        "++++---"
+      ],
+      "b_sym_r3/5|n=8|flip|a": [
+        "+++0---"
+      ],
+      "b_sym_r3/5|n=8|flip|bemp": [
+        "++-0+--"
+      ],
+      "b_sym_r3/5|n=8|flip|bpop": [
+        "+++0---"
+      ],
+      "b_sym_r4/5|n=2|constant|a": [
+        "0"
+      ],
+      "b_sym_r4/5|n=2|constant|bemp": [
+        "0"
+      ],
+      "b_sym_r4/5|n=2|constant|bpop": [
+        "0"
+      ],
+      "b_sym_r4/5|n=2|flip|a": [
+        "0"
+      ],
+      "b_sym_r4/5|n=2|flip|bemp": [
+        "0"
+      ],
+      "b_sym_r4/5|n=2|flip|bpop": [
+        "0"
+      ],
+      "b_sym_r4/5|n=3|constant|a": [
+        "+-"
+      ],
+      "b_sym_r4/5|n=3|constant|bemp": [
+        "++"
+      ],
+      "b_sym_r4/5|n=3|constant|bpop": [
+        "+-"
+      ],
+      "b_sym_r4/5|n=3|flip|a": [
+        "+-"
+      ],
+      "b_sym_r4/5|n=3|flip|bemp": [
+        "-+"
+      ],
+      "b_sym_r4/5|n=3|flip|bpop": [
+        "+-"
+      ],
+      "b_sym_r4/5|n=4|constant|a": [
+        "+--"
+      ],
+      "b_sym_r4/5|n=4|constant|bemp": [
+        "+-+"
+      ],
+      "b_sym_r4/5|n=4|constant|bpop": [
+        "++-"
+      ],
+      "b_sym_r4/5|n=4|flip|a": [
+        "+0-"
+      ],
+      "b_sym_r4/5|n=4|flip|bemp": [
+        "000"
+      ],
+      "b_sym_r4/5|n=4|flip|bpop": [
+        "+0-"
+      ],
+      "b_sym_r4/5|n=5|constant|a": [
+        "+---"
+      ],
+      "b_sym_r4/5|n=5|constant|bemp": [
+        "++-+"
+      ],
+      "b_sym_r4/5|n=5|constant|bpop": [
+        "+++-"
+      ],
+      "b_sym_r4/5|n=5|flip|a": [
+        "++--"
+      ],
+      "b_sym_r4/5|n=5|flip|bemp": [
+        "+-+-"
+      ],
+      "b_sym_r4/5|n=5|flip|bpop": [
+        "++--"
+      ],
+      "b_sym_r4/5|n=6|constant|a": [
+        "++---"
+      ],
+      "b_sym_r4/5|n=6|constant|bemp": [
+        "+++-+"
+      ],
+      "b_sym_r4/5|n=6|constant|bpop": [
+        "+++--"
+      ],
+      "b_sym_r4/5|n=6|flip|a": [
+        "++0--"
+      ],
+      "b_sym_r4/5|n=6|flip|bemp": [
+        "+-0+-"
+      ],
+      "b_sym_r4/5|n=6|flip|bpop": [
+        "++0--"
+      ],
+      "b_sym_r4/5|n=7|constant|a": [
+        "++----"
+      ],
+      "b_sym_r4/5|n=7|constant|bemp": [
+        "++++-+"
+      ],
+      "b_sym_r4/5|n=7|constant|bpop": [
+        "++++--"
+      ],
+      "b_sym_r4/5|n=7|flip|a": [
+        "+++---"
+      ],
+      "b_sym_r4/5|n=7|flip|bemp": [
+        "++-+--"
+      ],
+      "b_sym_r4/5|n=7|flip|bpop": [
+        "+++---"
+      ],
+      "b_sym_r4/5|n=8|constant|a": [
+        "++-----"
+      ],
+      "b_sym_r4/5|n=8|constant|bemp": [
+        "+++++-+"
+      ],
+      "b_sym_r4/5|n=8|constant|bpop": [
+        "+++++--"
+      ],
+      "b_sym_r4/5|n=8|flip|a": [
+        "+++0---"
+      ],
+      "b_sym_r4/5|n=8|flip|bemp": [
+        "++-0+--"
+      ],
+      "b_sym_r4/5|n=8|flip|bpop": [
+        "+++0---"
+      ],
+      "b_sym_r9/10|n=2|constant|a": [
+        "0"
+      ],
+      "b_sym_r9/10|n=2|constant|bemp": [
+        "0"
+      ],
+      "b_sym_r9/10|n=2|constant|bpop": [
+        "0"
+      ],
+      "b_sym_r9/10|n=2|flip|a": [
+        "0"
+      ],
+      "b_sym_r9/10|n=2|flip|bemp": [
+        "0"
+      ],
+      "b_sym_r9/10|n=2|flip|bpop": [
+        "0"
+      ],
+      "b_sym_r9/10|n=3|constant|a": [
+        "+-"
+      ],
+      "b_sym_r9/10|n=3|constant|bemp": [
+        "++"
+      ],
+      "b_sym_r9/10|n=3|constant|bpop": [
+        "+-"
+      ],
+      "b_sym_r9/10|n=3|flip|a": [
+        "+-"
+      ],
+      "b_sym_r9/10|n=3|flip|bemp": [
+        "-+"
+      ],
+      "b_sym_r9/10|n=3|flip|bpop": [
+        "+-"
+      ],
+      "b_sym_r9/10|n=4|constant|a": [
+        "+--"
+      ],
+      "b_sym_r9/10|n=4|constant|bemp": [
+        "+++"
+      ],
+      "b_sym_r9/10|n=4|constant|bpop": [
+        "++-"
+      ],
+      "b_sym_r9/10|n=4|flip|a": [
+        "+0-"
+      ],
+      "b_sym_r9/10|n=4|flip|bemp": [
+        "000"
+      ],
+      "b_sym_r9/10|n=4|flip|bpop": [
+        "+0-"
+      ],
+      "b_sym_r9/10|n=5|constant|a": [
+        "++--"
+      ],
+      "b_sym_r9/10|n=5|constant|bemp": [
+        "++++"
+      ],
+      "b_sym_r9/10|n=5|constant|bpop": [
+        "+++-"
+      ],
+      "b_sym_r9/10|n=5|flip|a": [
+        "++--"
+      ],
+      "b_sym_r9/10|n=5|flip|bemp": [
+        "+-+-"
+      ],
+      "b_sym_r9/10|n=5|flip|bpop": [
+        "++--"
+      ],
+      "b_sym_r9/10|n=6|constant|a": [
+        "++---"
+      ],
+      "b_sym_r9/10|n=6|constant|bemp": [
+        "+++-+"
+      ],
+      "b_sym_r9/10|n=6|constant|bpop": [
+        "++++-"
+      ],
+      "b_sym_r9/10|n=6|flip|a": [
+        "++0--"
+      ],
+      "b_sym_r9/10|n=6|flip|bemp": [
+        "+-0+-"
+      ],
+      "b_sym_r9/10|n=6|flip|bpop": [
+        "++0--"
+      ],
+      "b_sym_r9/10|n=7|constant|a": [
+        "++----"
+      ],
+      "b_sym_r9/10|n=7|constant|bemp": [
+        "++++-+"
+      ],
+      "b_sym_r9/10|n=7|constant|bpop": [
+        "++++--"
+      ],
+      "b_sym_r9/10|n=7|flip|a": [
+        "+++---"
+      ],
+      "b_sym_r9/10|n=7|flip|bemp": [
+        "++-+--"
+      ],
+      "b_sym_r9/10|n=7|flip|bpop": [
+        "+++---"
+      ],
+      "b_sym_r9/10|n=8|constant|a": [
+        "+++----"
+      ],
+      "b_sym_r9/10|n=8|constant|bemp": [
+        "+++++-+"
+      ],
+      "b_sym_r9/10|n=8|constant|bpop": [
+        "+++++--"
+      ],
+      "b_sym_r9/10|n=8|flip|a": [
+        "+++0---"
+      ],
+      "b_sym_r9/10|n=8|flip|bemp": [
+        "++-0+--"
+      ],
+      "b_sym_r9/10|n=8|flip|bpop": [
+        "+++0---"
+      ]
+    },
+    "prior_marginals": {
+      "b_asym_pi1/20_r19/20": [
+        [
+          "343/400",
+          "19/400"
+        ],
+        [
+          "19/400",
+          "19/400"
+        ]
+      ],
+      "b_asym_pi1/3_r3/4": [
+        [
+          "19/48",
+          "3/16"
+        ],
+        [
+          "3/16",
+          "11/48"
+        ]
+      ],
+      "b_asym_pi2/3_r3/4": [
+        [
+          "11/48",
+          "3/16"
+        ],
+        [
+          "3/16",
+          "19/48"
+        ]
+      ],
+      "b_asym_pi3/4_r4/5": [
+        [
+          "19/100",
+          "4/25"
+        ],
+        [
+          "4/25",
+          "49/100"
+        ]
+      ],
+      "b_sym_r2/3": [
+        [
+          "5/18",
+          "2/9"
+        ],
+        [
+          "2/9",
+          "5/18"
+        ]
+      ],
+      "b_sym_r3/4": [
+        [
+          "5/16",
+          "3/16"
+        ],
+        [
+          "3/16",
+          "5/16"
+        ]
+      ],
+      "b_sym_r3/5": [
+        [
+          "13/50",
+          "6/25"
+        ],
+        [
+          "6/25",
+          "13/50"
+        ]
+      ],
+      "b_sym_r4/5": [
+        [
+          "17/50",
+          "4/25"
+        ],
+        [
+          "4/25",
+          "17/50"
+        ]
+      ],
+      "b_sym_r9/10": [
+        [
+          "41/100",
+          "9/100"
+        ],
+        [
+          "9/100",
+          "41/100"
+        ]
+      ]
+    },
+    "rows": 567,
+    "stats": {
+      "a": {
+        "monotone_rows": 189,
+        "nonmonotone_rows": 0,
+        "rows": 189,
+        "with_neg": 162,
+        "with_pos_after_neg": 0
+      },
+      "bemp": {
+        "monotone_rows": 50,
+        "nonmonotone_rows": 139,
+        "rows": 189,
+        "with_neg": 139,
+        "with_pos_after_neg": 139
+      },
+      "bpop": {
+        "monotone_rows": 189,
+        "nonmonotone_rows": 0,
+        "rows": 189,
+        "with_neg": 162,
+        "with_pos_after_neg": 0
+      }
+    }
+  },
+  "runtime_sec": 21.48,
+  "ternary": {
+    "pattern_groups": {
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|constant|a": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|constant|bemp": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|constant|bpop": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|perm_3cycle|a": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|perm_3cycle|bemp": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|perm_3cycle|bpop": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|perm_transposition|a": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|perm_transposition|bemp": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|perm_transposition|bpop": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|rank2_2cycle_tail|a": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|rank2_2cycle_tail|bemp": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|rank2_2cycle_tail|bpop": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|rank2_chain3|a": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|rank2_chain3|bemp": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|rank2_chain3|bpop": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|rank2_two_fixed_tail|a": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|rank2_two_fixed_tail|bemp": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=2|rank2_two_fixed_tail|bpop": [
+        "0"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|constant|a": [
+        "+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|constant|bemp": [
+        "++",
+        "-+"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|constant|bpop": [
+        "+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|perm_3cycle|a": [
+        "+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|perm_3cycle|bemp": [
+        "-+"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|perm_3cycle|bpop": [
+        "+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|perm_transposition|a": [
+        "+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|perm_transposition|bemp": [
+        "-+"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|perm_transposition|bpop": [
+        "+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|rank2_2cycle_tail|a": [
+        "+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|rank2_2cycle_tail|bemp": [
+        "-+"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|rank2_2cycle_tail|bpop": [
+        "+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|rank2_chain3|a": [
+        "+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|rank2_chain3|bemp": [
+        "++",
+        "-+"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|rank2_chain3|bpop": [
+        "+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|rank2_two_fixed_tail|a": [
+        "+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|rank2_two_fixed_tail|bemp": [
+        "++",
+        "-+"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=3|rank2_two_fixed_tail|bpop": [
+        "+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|constant|a": [
+        "+--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|constant|bemp": [
+        "+++",
+        "+-+"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|constant|bpop": [
+        "++-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|perm_3cycle|a": [
+        "+--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|perm_3cycle|bemp": [
+        "++-",
+        "+--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|perm_3cycle|bpop": [
+        "++-",
+        "+--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|perm_transposition|a": [
+        "+--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|perm_transposition|bemp": [
+        "-0+"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|perm_transposition|bpop": [
+        "+0-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|rank2_2cycle_tail|a": [
+        "+--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|rank2_2cycle_tail|bemp": [
+        "+++",
+        "++-",
+        "+-+"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|rank2_2cycle_tail|bpop": [
+        "++-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|rank2_chain3|a": [
+        "+--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|rank2_chain3|bemp": [
+        "++-",
+        "+-+",
+        "+--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|rank2_chain3|bpop": [
+        "++-",
+        "+--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|rank2_two_fixed_tail|a": [
+        "+--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|rank2_two_fixed_tail|bemp": [
+        "+++",
+        "+-+"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=4|rank2_two_fixed_tail|bpop": [
+        "++-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|constant|a": [
+        "+---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|constant|bemp": [
+        "++++"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|constant|bpop": [
+        "+++-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|perm_3cycle|a": [
+        "++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|perm_3cycle|bemp": [
+        "++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|perm_3cycle|bpop": [
+        "++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|perm_transposition|a": [
+        "++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|perm_transposition|bemp": [
+        "+-+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|perm_transposition|bpop": [
+        "++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|rank2_2cycle_tail|a": [
+        "++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|rank2_2cycle_tail|bemp": [
+        "++++",
+        "+++-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|rank2_2cycle_tail|bpop": [
+        "+++-",
+        "++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|rank2_chain3|a": [
+        "++--",
+        "+---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|rank2_chain3|bemp": [
+        "++-+",
+        "++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|rank2_chain3|bpop": [
+        "++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|rank2_two_fixed_tail|a": [
+        "++--",
+        "+---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|rank2_two_fixed_tail|bemp": [
+        "++++",
+        "++-+"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=5|rank2_two_fixed_tail|bpop": [
+        "+++-",
+        "++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|constant|a": [
+        "++---",
+        "+----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|constant|bemp": [
+        "+++++"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|constant|bpop": [
+        "++++-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|perm_3cycle|a": [
+        "++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|perm_3cycle|bemp": [
+        "+++--",
+        "++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|perm_3cycle|bpop": [
+        "+++--",
+        "++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|perm_transposition|a": [
+        "++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|perm_transposition|bemp": [
+        "+-0+-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|perm_transposition|bpop": [
+        "++0--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|rank2_2cycle_tail|a": [
+        "++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|rank2_2cycle_tail|bemp": [
+        "++++-",
+        "+++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|rank2_2cycle_tail|bpop": [
+        "+++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|rank2_chain3|a": [
+        "++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|rank2_chain3|bemp": [
+        "+++--",
+        "++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|rank2_chain3|bpop": [
+        "+++--",
+        "++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|rank2_two_fixed_tail|a": [
+        "++---",
+        "+----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|rank2_two_fixed_tail|bemp": [
+        "+++++",
+        "+++-+",
+        "++-++"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=6|rank2_two_fixed_tail|bpop": [
+        "++++-",
+        "+++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|constant|a": [
+        "++----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|constant|bemp": [
+        "++++++"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|constant|bpop": [
+        "+++++-"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|perm_3cycle|a": [
+        "+++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|perm_3cycle|bemp": [
+        "+++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|perm_3cycle|bpop": [
+        "+++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|perm_transposition|a": [
+        "+++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|perm_transposition|bemp": [
+        "++-+--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|perm_transposition|bpop": [
+        "+++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|rank2_2cycle_tail|a": [
+        "+++---",
+        "++----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|rank2_2cycle_tail|bemp": [
+        "+++++-",
+        "++++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|rank2_2cycle_tail|bpop": [
+        "++++--",
+        "+++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|rank2_chain3|a": [
+        "+++---",
+        "++----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|rank2_chain3|bemp": [
+        "++++--",
+        "+++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|rank2_chain3|bpop": [
+        "++++--",
+        "+++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|rank2_two_fixed_tail|a": [
+        "++----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|rank2_two_fixed_tail|bemp": [
+        "++++++",
+        "++++-+",
+        "+++-++"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=7|rank2_two_fixed_tail|bpop": [
+        "+++++-",
+        "++++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|constant|a": [
+        "++-----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|constant|bemp": [
+        "+++++++"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|constant|bpop": [
+        "++++++-",
+        "+++++--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|perm_3cycle|a": [
+        "+++----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|perm_3cycle|bemp": [
+        "++++---",
+        "+++----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|perm_3cycle|bpop": [
+        "++++---",
+        "+++----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|perm_transposition|a": [
+        "+++----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|perm_transposition|bemp": [
+        "++-0+--"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|perm_transposition|bpop": [
+        "+++0---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|rank2_2cycle_tail|a": [
+        "+++----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|rank2_2cycle_tail|bemp": [
+        "+++++--",
+        "++++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|rank2_2cycle_tail|bpop": [
+        "+++++--",
+        "++++---"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|rank2_chain3|a": [
+        "+++----",
+        "++-----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|rank2_chain3|bemp": [
+        "++++---",
+        "+++----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|rank2_chain3|bpop": [
+        "++++---",
+        "+++----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|rank2_two_fixed_tail|a": [
+        "+++----",
+        "++-----"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|rank2_two_fixed_tail|bemp": [
+        "+++++++",
+        "+++++-+",
+        "++++-++"
+      ],
+      "t_asym_1/2_1/3_1/6_r3/4|n=8|rank2_two_fixed_tail|bpop": [
+        "+++++--"
+      ],
+      "t_sym_r2/3|n=2|constant|a": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|constant|bemp": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|constant|bpop": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|perm_3cycle|a": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|perm_3cycle|bemp": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|perm_3cycle|bpop": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|perm_transposition|a": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|perm_transposition|bemp": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|perm_transposition|bpop": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|rank2_2cycle_tail|a": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|rank2_2cycle_tail|bemp": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|rank2_2cycle_tail|bpop": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|rank2_chain3|a": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|rank2_chain3|bemp": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|rank2_chain3|bpop": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|rank2_two_fixed_tail|a": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|rank2_two_fixed_tail|bemp": [
+        "0"
+      ],
+      "t_sym_r2/3|n=2|rank2_two_fixed_tail|bpop": [
+        "0"
+      ],
+      "t_sym_r2/3|n=3|constant|a": [
+        "+-"
+      ],
+      "t_sym_r2/3|n=3|constant|bemp": [
+        "-+"
+      ],
+      "t_sym_r2/3|n=3|constant|bpop": [
+        "+-"
+      ],
+      "t_sym_r2/3|n=3|perm_3cycle|a": [
+        "+-"
+      ],
+      "t_sym_r2/3|n=3|perm_3cycle|bemp": [
+        "00"
+      ],
+      "t_sym_r2/3|n=3|perm_3cycle|bpop": [
+        "+-"
+      ],
+      "t_sym_r2/3|n=3|perm_transposition|a": [
+        "+-"
+      ],
+      "t_sym_r2/3|n=3|perm_transposition|bemp": [
+        "-+"
+      ],
+      "t_sym_r2/3|n=3|perm_transposition|bpop": [
+        "+-"
+      ],
+      "t_sym_r2/3|n=3|rank2_2cycle_tail|a": [
+        "+-"
+      ],
+      "t_sym_r2/3|n=3|rank2_2cycle_tail|bemp": [
+        "-+"
+      ],
+      "t_sym_r2/3|n=3|rank2_2cycle_tail|bpop": [
+        "+-"
+      ],
+      "t_sym_r2/3|n=3|rank2_chain3|a": [
+        "+-"
+      ],
+      "t_sym_r2/3|n=3|rank2_chain3|bemp": [
+        "++"
+      ],
+      "t_sym_r2/3|n=3|rank2_chain3|bpop": [
+        "+-"
+      ],
+      "t_sym_r2/3|n=3|rank2_two_fixed_tail|a": [
+        "+-"
+      ],
+      "t_sym_r2/3|n=3|rank2_two_fixed_tail|bemp": [
+        "0+"
+      ],
+      "t_sym_r2/3|n=3|rank2_two_fixed_tail|bpop": [
+        "+-"
+      ],
+      "t_sym_r2/3|n=4|constant|a": [
+        "+--"
+      ],
+      "t_sym_r2/3|n=4|constant|bemp": [
+        "+-+"
+      ],
+      "t_sym_r2/3|n=4|constant|bpop": [
+        "++-"
+      ],
+      "t_sym_r2/3|n=4|perm_3cycle|a": [
+        "+0-"
+      ],
+      "t_sym_r2/3|n=4|perm_3cycle|bemp": [
+        "+0-"
+      ],
+      "t_sym_r2/3|n=4|perm_3cycle|bpop": [
+        "+0-"
+      ],
+      "t_sym_r2/3|n=4|perm_transposition|a": [
+        "+0-"
+      ],
+      "t_sym_r2/3|n=4|perm_transposition|bemp": [
+        "000"
+      ],
+      "t_sym_r2/3|n=4|perm_transposition|bpop": [
+        "+0-"
+      ],
+      "t_sym_r2/3|n=4|rank2_2cycle_tail|a": [
+        "+--"
+      ],
+      "t_sym_r2/3|n=4|rank2_2cycle_tail|bemp": [
+        "+++"
+      ],
+      "t_sym_r2/3|n=4|rank2_2cycle_tail|bpop": [
+        "++-"
+      ],
+      "t_sym_r2/3|n=4|rank2_chain3|a": [
+        "+--"
+      ],
+      "t_sym_r2/3|n=4|rank2_chain3|bemp": [
+        "+-+"
+      ],
+      "t_sym_r2/3|n=4|rank2_chain3|bpop": [
+        "++-"
+      ],
+      "t_sym_r2/3|n=4|rank2_two_fixed_tail|a": [
+        "+--"
+      ],
+      "t_sym_r2/3|n=4|rank2_two_fixed_tail|bemp": [
+        "+-+"
+      ],
+      "t_sym_r2/3|n=4|rank2_two_fixed_tail|bpop": [
+        "++-"
+      ],
+      "t_sym_r2/3|n=5|constant|a": [
+        "+---"
+      ],
+      "t_sym_r2/3|n=5|constant|bemp": [
+        "++++"
+      ],
+      "t_sym_r2/3|n=5|constant|bpop": [
+        "+++-"
+      ],
+      "t_sym_r2/3|n=5|perm_3cycle|a": [
+        "++--"
+      ],
+      "t_sym_r2/3|n=5|perm_3cycle|bemp": [
+        "++--"
+      ],
+      "t_sym_r2/3|n=5|perm_3cycle|bpop": [
+        "++--"
+      ],
+      "t_sym_r2/3|n=5|perm_transposition|a": [
+        "++--"
+      ],
+      "t_sym_r2/3|n=5|perm_transposition|bemp": [
+        "+-+-"
+      ],
+      "t_sym_r2/3|n=5|perm_transposition|bpop": [
+        "++--"
+      ],
+      "t_sym_r2/3|n=5|rank2_2cycle_tail|a": [
+        "++--"
+      ],
+      "t_sym_r2/3|n=5|rank2_2cycle_tail|bemp": [
+        "++++"
+      ],
+      "t_sym_r2/3|n=5|rank2_2cycle_tail|bpop": [
+        "++--"
+      ],
+      "t_sym_r2/3|n=5|rank2_chain3|a": [
+        "+0--"
+      ],
+      "t_sym_r2/3|n=5|rank2_chain3|bemp": [
+        "++--"
+      ],
+      "t_sym_r2/3|n=5|rank2_chain3|bpop": [
+        "++--"
+      ],
+      "t_sym_r2/3|n=5|rank2_two_fixed_tail|a": [
+        "+---"
+      ],
+      "t_sym_r2/3|n=5|rank2_two_fixed_tail|bemp": [
+        "++-+"
+      ],
+      "t_sym_r2/3|n=5|rank2_two_fixed_tail|bpop": [
+        "++--"
+      ],
+      "t_sym_r2/3|n=6|constant|a": [
+        "+----"
+      ],
+      "t_sym_r2/3|n=6|constant|bemp": [
+        "+++++"
+      ],
+      "t_sym_r2/3|n=6|constant|bpop": [
+        "++++-"
+      ],
+      "t_sym_r2/3|n=6|perm_3cycle|a": [
+        "++0--"
+      ],
+      "t_sym_r2/3|n=6|perm_3cycle|bemp": [
+        "++0--"
+      ],
+      "t_sym_r2/3|n=6|perm_3cycle|bpop": [
+        "++0--"
+      ],
+      "t_sym_r2/3|n=6|perm_transposition|a": [
+        "++0--"
+      ],
+      "t_sym_r2/3|n=6|perm_transposition|bemp": [
+        "+-0+-"
+      ],
+      "t_sym_r2/3|n=6|perm_transposition|bpop": [
+        "++0--"
+      ],
+      "t_sym_r2/3|n=6|rank2_2cycle_tail|a": [
+        "++---"
+      ],
+      "t_sym_r2/3|n=6|rank2_2cycle_tail|bemp": [
+        "++++-"
+      ],
+      "t_sym_r2/3|n=6|rank2_2cycle_tail|bpop": [
+        "+++--"
+      ],
+      "t_sym_r2/3|n=6|rank2_chain3|a": [
+        "++---"
+      ],
+      "t_sym_r2/3|n=6|rank2_chain3|bemp": [
+        "++---"
+      ],
+      "t_sym_r2/3|n=6|rank2_chain3|bpop": [
+        "+++--"
+      ],
+      "t_sym_r2/3|n=6|rank2_two_fixed_tail|a": [
+        "+0---"
+      ],
+      "t_sym_r2/3|n=6|rank2_two_fixed_tail|bemp": [
+        "+++-+"
+      ],
+      "t_sym_r2/3|n=6|rank2_two_fixed_tail|bpop": [
+        "+++--"
+      ],
+      "t_sym_r2/3|n=7|constant|a": [
+        "+0----"
+      ],
+      "t_sym_r2/3|n=7|constant|bemp": [
+        "++++++"
+      ],
+      "t_sym_r2/3|n=7|constant|bpop": [
+        "++++--"
+      ],
+      "t_sym_r2/3|n=7|perm_3cycle|a": [
+        "+++---"
+      ],
+      "t_sym_r2/3|n=7|perm_3cycle|bemp": [
+        "+++---"
+      ],
+      "t_sym_r2/3|n=7|perm_3cycle|bpop": [
+        "+++---"
+      ],
+      "t_sym_r2/3|n=7|perm_transposition|a": [
+        "+++---"
+      ],
+      "t_sym_r2/3|n=7|perm_transposition|bemp": [
+        "++-+--"
+      ],
+      "t_sym_r2/3|n=7|perm_transposition|bpop": [
+        "+++---"
+      ],
+      "t_sym_r2/3|n=7|rank2_2cycle_tail|a": [
+        "++----"
+      ],
+      "t_sym_r2/3|n=7|rank2_2cycle_tail|bemp": [
+        "++++--"
+      ],
+      "t_sym_r2/3|n=7|rank2_2cycle_tail|bpop": [
+        "++++--"
+      ],
+      "t_sym_r2/3|n=7|rank2_chain3|a": [
+        "++----"
+      ],
+      "t_sym_r2/3|n=7|rank2_chain3|bemp": [
+        "+++---"
+      ],
+      "t_sym_r2/3|n=7|rank2_chain3|bpop": [
+        "+++---"
+      ],
+      "t_sym_r2/3|n=7|rank2_two_fixed_tail|a": [
+        "++----"
+      ],
+      "t_sym_r2/3|n=7|rank2_two_fixed_tail|bemp": [
+        "++++-+"
+      ],
+      "t_sym_r2/3|n=7|rank2_two_fixed_tail|bpop": [
+        "++++--"
+      ],
+      "t_sym_r2/3|n=8|constant|a": [
+        "++-----"
+      ],
+      "t_sym_r2/3|n=8|constant|bemp": [
+        "+++++++"
+      ],
+      "t_sym_r2/3|n=8|constant|bpop": [
+        "+++++--"
+      ],
+      "t_sym_r2/3|n=8|perm_3cycle|a": [
+        "+++0---"
+      ],
+      "t_sym_r2/3|n=8|perm_3cycle|bemp": [
+        "+++0---"
+      ],
+      "t_sym_r2/3|n=8|perm_3cycle|bpop": [
+        "+++0---"
+      ],
+      "t_sym_r2/3|n=8|perm_transposition|a": [
+        "+++0---"
+      ],
+      "t_sym_r2/3|n=8|perm_transposition|bemp": [
+        "++-0+--"
+      ],
+      "t_sym_r2/3|n=8|perm_transposition|bpop": [
+        "+++0---"
+      ],
+      "t_sym_r2/3|n=8|rank2_2cycle_tail|a": [
+        "+++----"
+      ],
+      "t_sym_r2/3|n=8|rank2_2cycle_tail|bemp": [
+        "+++++--"
+      ],
+      "t_sym_r2/3|n=8|rank2_2cycle_tail|bpop": [
+        "++++---"
+      ],
+      "t_sym_r2/3|n=8|rank2_chain3|a": [
+        "++0----"
+      ],
+      "t_sym_r2/3|n=8|rank2_chain3|bemp": [
+        "++++---"
+      ],
+      "t_sym_r2/3|n=8|rank2_chain3|bpop": [
+        "++++---"
+      ],
+      "t_sym_r2/3|n=8|rank2_two_fixed_tail|a": [
+        "++-----"
+      ],
+      "t_sym_r2/3|n=8|rank2_two_fixed_tail|bemp": [
+        "+++++++"
+      ],
+      "t_sym_r2/3|n=8|rank2_two_fixed_tail|bpop": [
+        "+++++--"
+      ],
+      "t_sym_r3/4|n=2|constant|a": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|constant|bemp": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|constant|bpop": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|perm_3cycle|a": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|perm_3cycle|bemp": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|perm_3cycle|bpop": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|perm_transposition|a": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|perm_transposition|bemp": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|perm_transposition|bpop": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|rank2_2cycle_tail|a": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|rank2_2cycle_tail|bemp": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|rank2_2cycle_tail|bpop": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|rank2_chain3|a": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|rank2_chain3|bemp": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|rank2_chain3|bpop": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|rank2_two_fixed_tail|a": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|rank2_two_fixed_tail|bemp": [
+        "0"
+      ],
+      "t_sym_r3/4|n=2|rank2_two_fixed_tail|bpop": [
+        "0"
+      ],
+      "t_sym_r3/4|n=3|constant|a": [
+        "+-"
+      ],
+      "t_sym_r3/4|n=3|constant|bemp": [
+        "-+"
+      ],
+      "t_sym_r3/4|n=3|constant|bpop": [
+        "+-"
+      ],
+      "t_sym_r3/4|n=3|perm_3cycle|a": [
+        "+-"
+      ],
+      "t_sym_r3/4|n=3|perm_3cycle|bemp": [
+        "00"
+      ],
+      "t_sym_r3/4|n=3|perm_3cycle|bpop": [
+        "+-"
+      ],
+      "t_sym_r3/4|n=3|perm_transposition|a": [
+        "+-"
+      ],
+      "t_sym_r3/4|n=3|perm_transposition|bemp": [
+        "-+"
+      ],
+      "t_sym_r3/4|n=3|perm_transposition|bpop": [
+        "+-"
+      ],
+      "t_sym_r3/4|n=3|rank2_2cycle_tail|a": [
+        "+-"
+      ],
+      "t_sym_r3/4|n=3|rank2_2cycle_tail|bemp": [
+        "-+"
+      ],
+      "t_sym_r3/4|n=3|rank2_2cycle_tail|bpop": [
+        "+-"
+      ],
+      "t_sym_r3/4|n=3|rank2_chain3|a": [
+        "+-"
+      ],
+      "t_sym_r3/4|n=3|rank2_chain3|bemp": [
+        "++"
+      ],
+      "t_sym_r3/4|n=3|rank2_chain3|bpop": [
+        "+-"
+      ],
+      "t_sym_r3/4|n=3|rank2_two_fixed_tail|a": [
+        "+-"
+      ],
+      "t_sym_r3/4|n=3|rank2_two_fixed_tail|bemp": [
+        "++"
+      ],
+      "t_sym_r3/4|n=3|rank2_two_fixed_tail|bpop": [
+        "+-"
+      ],
+      "t_sym_r3/4|n=4|constant|a": [
+        "+--"
+      ],
+      "t_sym_r3/4|n=4|constant|bemp": [
+        "+++"
+      ],
+      "t_sym_r3/4|n=4|constant|bpop": [
+        "++-"
+      ],
+      "t_sym_r3/4|n=4|perm_3cycle|a": [
+        "+0-"
+      ],
+      "t_sym_r3/4|n=4|perm_3cycle|bemp": [
+        "+0-"
+      ],
+      "t_sym_r3/4|n=4|perm_3cycle|bpop": [
+        "+0-"
+      ],
+      "t_sym_r3/4|n=4|perm_transposition|a": [
+        "+0-"
+      ],
+      "t_sym_r3/4|n=4|perm_transposition|bemp": [
+        "000"
+      ],
+      "t_sym_r3/4|n=4|perm_transposition|bpop": [
+        "+0-"
+      ],
+      "t_sym_r3/4|n=4|rank2_2cycle_tail|a": [
+        "+--"
+      ],
+      "t_sym_r3/4|n=4|rank2_2cycle_tail|bemp": [
+        "+++"
+      ],
+      "t_sym_r3/4|n=4|rank2_2cycle_tail|bpop": [
+        "++-"
+      ],
+      "t_sym_r3/4|n=4|rank2_chain3|a": [
+        "+--"
+      ],
+      "t_sym_r3/4|n=4|rank2_chain3|bemp": [
+        "+--"
+      ],
+      "t_sym_r3/4|n=4|rank2_chain3|bpop": [
+        "++-"
+      ],
+      "t_sym_r3/4|n=4|rank2_two_fixed_tail|a": [
+        "+--"
+      ],
+      "t_sym_r3/4|n=4|rank2_two_fixed_tail|bemp": [
+        "+-+"
+      ],
+      "t_sym_r3/4|n=4|rank2_two_fixed_tail|bpop": [
+        "++-"
+      ],
+      "t_sym_r3/4|n=5|constant|a": [
+        "+---"
+      ],
+      "t_sym_r3/4|n=5|constant|bemp": [
+        "++++"
+      ],
+      "t_sym_r3/4|n=5|constant|bpop": [
+        "+++-"
+      ],
+      "t_sym_r3/4|n=5|perm_3cycle|a": [
+        "++--"
+      ],
+      "t_sym_r3/4|n=5|perm_3cycle|bemp": [
+        "++--"
+      ],
+      "t_sym_r3/4|n=5|perm_3cycle|bpop": [
+        "++--"
+      ],
+      "t_sym_r3/4|n=5|perm_transposition|a": [
+        "++--"
+      ],
+      "t_sym_r3/4|n=5|perm_transposition|bemp": [
+        "+-+-"
+      ],
+      "t_sym_r3/4|n=5|perm_transposition|bpop": [
+        "++--"
+      ],
+      "t_sym_r3/4|n=5|rank2_2cycle_tail|a": [
+        "++--"
+      ],
+      "t_sym_r3/4|n=5|rank2_2cycle_tail|bemp": [
+        "+++-"
+      ],
+      "t_sym_r3/4|n=5|rank2_2cycle_tail|bpop": [
+        "++--"
+      ],
+      "t_sym_r3/4|n=5|rank2_chain3|a": [
+        "++--"
+      ],
+      "t_sym_r3/4|n=5|rank2_chain3|bemp": [
+        "++--"
+      ],
+      "t_sym_r3/4|n=5|rank2_chain3|bpop": [
+        "++--"
+      ],
+      "t_sym_r3/4|n=5|rank2_two_fixed_tail|a": [
+        "+---"
+      ],
+      "t_sym_r3/4|n=5|rank2_two_fixed_tail|bemp": [
+        "++-+"
+      ],
+      "t_sym_r3/4|n=5|rank2_two_fixed_tail|bpop": [
+        "+++-"
+      ],
+      "t_sym_r3/4|n=6|constant|a": [
+        "++---"
+      ],
+      "t_sym_r3/4|n=6|constant|bemp": [
+        "+++++"
+      ],
+      "t_sym_r3/4|n=6|constant|bpop": [
+        "++++-"
+      ],
+      "t_sym_r3/4|n=6|perm_3cycle|a": [
+        "++0--"
+      ],
+      "t_sym_r3/4|n=6|perm_3cycle|bemp": [
+        "++0--"
+      ],
+      "t_sym_r3/4|n=6|perm_3cycle|bpop": [
+        "++0--"
+      ],
+      "t_sym_r3/4|n=6|perm_transposition|a": [
+        "++0--"
+      ],
+      "t_sym_r3/4|n=6|perm_transposition|bemp": [
+        "+-0+-"
+      ],
+      "t_sym_r3/4|n=6|perm_transposition|bpop": [
+        "++0--"
+      ],
+      "t_sym_r3/4|n=6|rank2_2cycle_tail|a": [
+        "++---"
+      ],
+      "t_sym_r3/4|n=6|rank2_2cycle_tail|bemp": [
+        "++++-"
+      ],
+      "t_sym_r3/4|n=6|rank2_2cycle_tail|bpop": [
+        "+++--"
+      ],
+      "t_sym_r3/4|n=6|rank2_chain3|a": [
+        "++---"
+      ],
+      "t_sym_r3/4|n=6|rank2_chain3|bemp": [
+        "+++--"
+      ],
+      "t_sym_r3/4|n=6|rank2_chain3|bpop": [
+        "+++--"
+      ],
+      "t_sym_r3/4|n=6|rank2_two_fixed_tail|a": [
+        "++---"
+      ],
+      "t_sym_r3/4|n=6|rank2_two_fixed_tail|bemp": [
+        "+++-+"
+      ],
+      "t_sym_r3/4|n=6|rank2_two_fixed_tail|bpop": [
+        "+++--"
+      ],
+      "t_sym_r3/4|n=7|constant|a": [
+        "++----"
+      ],
+      "t_sym_r3/4|n=7|constant|bemp": [
+        "++++++"
+      ],
+      "t_sym_r3/4|n=7|constant|bpop": [
+        "+++++-"
+      ],
+      "t_sym_r3/4|n=7|perm_3cycle|a": [
+        "+++---"
+      ],
+      "t_sym_r3/4|n=7|perm_3cycle|bemp": [
+        "+++---"
+      ],
+      "t_sym_r3/4|n=7|perm_3cycle|bpop": [
+        "+++---"
+      ],
+      "t_sym_r3/4|n=7|perm_transposition|a": [
+        "+++---"
+      ],
+      "t_sym_r3/4|n=7|perm_transposition|bemp": [
+        "++-+--"
+      ],
+      "t_sym_r3/4|n=7|perm_transposition|bpop": [
+        "+++---"
+      ],
+      "t_sym_r3/4|n=7|rank2_2cycle_tail|a": [
+        "+++---"
+      ],
+      "t_sym_r3/4|n=7|rank2_2cycle_tail|bemp": [
+        "++++--"
+      ],
+      "t_sym_r3/4|n=7|rank2_2cycle_tail|bpop": [
+        "++++--"
+      ],
+      "t_sym_r3/4|n=7|rank2_chain3|a": [
+        "++----"
+      ],
+      "t_sym_r3/4|n=7|rank2_chain3|bemp": [
+        "+++---"
+      ],
+      "t_sym_r3/4|n=7|rank2_chain3|bpop": [
+        "+++---"
+      ],
+      "t_sym_r3/4|n=7|rank2_two_fixed_tail|a": [
+        "++----"
+      ],
+      "t_sym_r3/4|n=7|rank2_two_fixed_tail|bemp": [
+        "++++-+"
+      ],
+      "t_sym_r3/4|n=7|rank2_two_fixed_tail|bpop": [
+        "++++--"
+      ],
+      "t_sym_r3/4|n=8|constant|a": [
+        "++-----"
+      ],
+      "t_sym_r3/4|n=8|constant|bemp": [
+        "+++++++"
+      ],
+      "t_sym_r3/4|n=8|constant|bpop": [
+        "++++++-"
+      ],
+      "t_sym_r3/4|n=8|perm_3cycle|a": [
+        "+++0---"
+      ],
+      "t_sym_r3/4|n=8|perm_3cycle|bemp": [
+        "+++0---"
+      ],
+      "t_sym_r3/4|n=8|perm_3cycle|bpop": [
+        "+++0---"
+      ],
+      "t_sym_r3/4|n=8|perm_transposition|a": [
+        "+++0---"
+      ],
+      "t_sym_r3/4|n=8|perm_transposition|bemp": [
+        "++-0+--"
+      ],
+      "t_sym_r3/4|n=8|perm_transposition|bpop": [
+        "+++0---"
+      ],
+      "t_sym_r3/4|n=8|rank2_2cycle_tail|a": [
+        "+++----"
+      ],
+      "t_sym_r3/4|n=8|rank2_2cycle_tail|bemp": [
+        "+++++--"
+      ],
+      "t_sym_r3/4|n=8|rank2_2cycle_tail|bpop": [
+        "++++---"
+      ],
+      "t_sym_r3/4|n=8|rank2_chain3|a": [
+        "+++----"
+      ],
+      "t_sym_r3/4|n=8|rank2_chain3|bemp": [
+        "++++---"
+      ],
+      "t_sym_r3/4|n=8|rank2_chain3|bpop": [
+        "++++---"
+      ],
+      "t_sym_r3/4|n=8|rank2_two_fixed_tail|a": [
+        "++-----"
+      ],
+      "t_sym_r3/4|n=8|rank2_two_fixed_tail|bemp": [
+        "+++++-+"
+      ],
+      "t_sym_r3/4|n=8|rank2_two_fixed_tail|bpop": [
+        "+++++--"
+      ],
+      "t_sym_r4/5|n=2|constant|a": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|constant|bemp": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|constant|bpop": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|perm_3cycle|a": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|perm_3cycle|bemp": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|perm_3cycle|bpop": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|perm_transposition|a": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|perm_transposition|bemp": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|perm_transposition|bpop": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|rank2_2cycle_tail|a": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|rank2_2cycle_tail|bemp": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|rank2_2cycle_tail|bpop": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|rank2_chain3|a": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|rank2_chain3|bemp": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|rank2_chain3|bpop": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|rank2_two_fixed_tail|a": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|rank2_two_fixed_tail|bemp": [
+        "0"
+      ],
+      "t_sym_r4/5|n=2|rank2_two_fixed_tail|bpop": [
+        "0"
+      ],
+      "t_sym_r4/5|n=3|constant|a": [
+        "+-"
+      ],
+      "t_sym_r4/5|n=3|constant|bemp": [
+        "++"
+      ],
+      "t_sym_r4/5|n=3|constant|bpop": [
+        "+-"
+      ],
+      "t_sym_r4/5|n=3|perm_3cycle|a": [
+        "+-"
+      ],
+      "t_sym_r4/5|n=3|perm_3cycle|bemp": [
+        "00"
+      ],
+      "t_sym_r4/5|n=3|perm_3cycle|bpop": [
+        "+-"
+      ],
+      "t_sym_r4/5|n=3|perm_transposition|a": [
+        "+-"
+      ],
+      "t_sym_r4/5|n=3|perm_transposition|bemp": [
+        "-+"
+      ],
+      "t_sym_r4/5|n=3|perm_transposition|bpop": [
+        "+-"
+      ],
+      "t_sym_r4/5|n=3|rank2_2cycle_tail|a": [
+        "+-"
+      ],
+      "t_sym_r4/5|n=3|rank2_2cycle_tail|bemp": [
+        "-+"
+      ],
+      "t_sym_r4/5|n=3|rank2_2cycle_tail|bpop": [
+        "+-"
+      ],
+      "t_sym_r4/5|n=3|rank2_chain3|a": [
+        "+-"
+      ],
+      "t_sym_r4/5|n=3|rank2_chain3|bemp": [
+        "++"
+      ],
+      "t_sym_r4/5|n=3|rank2_chain3|bpop": [
+        "+-"
+      ],
+      "t_sym_r4/5|n=3|rank2_two_fixed_tail|a": [
+        "+-"
+      ],
+      "t_sym_r4/5|n=3|rank2_two_fixed_tail|bemp": [
+        "++"
+      ],
+      "t_sym_r4/5|n=3|rank2_two_fixed_tail|bpop": [
+        "+-"
+      ],
+      "t_sym_r4/5|n=4|constant|a": [
+        "+--"
+      ],
+      "t_sym_r4/5|n=4|constant|bemp": [
+        "+++"
+      ],
+      "t_sym_r4/5|n=4|constant|bpop": [
+        "++-"
+      ],
+      "t_sym_r4/5|n=4|perm_3cycle|a": [
+        "+0-"
+      ],
+      "t_sym_r4/5|n=4|perm_3cycle|bemp": [
+        "+0-"
+      ],
+      "t_sym_r4/5|n=4|perm_3cycle|bpop": [
+        "+0-"
+      ],
+      "t_sym_r4/5|n=4|perm_transposition|a": [
+        "+0-"
+      ],
+      "t_sym_r4/5|n=4|perm_transposition|bemp": [
+        "000"
+      ],
+      "t_sym_r4/5|n=4|perm_transposition|bpop": [
+        "+0-"
+      ],
+      "t_sym_r4/5|n=4|rank2_2cycle_tail|a": [
+        "+--"
+      ],
+      "t_sym_r4/5|n=4|rank2_2cycle_tail|bemp": [
+        "+++"
+      ],
+      "t_sym_r4/5|n=4|rank2_2cycle_tail|bpop": [
+        "++-"
+      ],
+      "t_sym_r4/5|n=4|rank2_chain3|a": [
+        "+--"
+      ],
+      "t_sym_r4/5|n=4|rank2_chain3|bemp": [
+        "+--"
+      ],
+      "t_sym_r4/5|n=4|rank2_chain3|bpop": [
+        "++-"
+      ],
+      "t_sym_r4/5|n=4|rank2_two_fixed_tail|a": [
+        "+--"
+      ],
+      "t_sym_r4/5|n=4|rank2_two_fixed_tail|bemp": [
+        "+++"
+      ],
+      "t_sym_r4/5|n=4|rank2_two_fixed_tail|bpop": [
+        "++-"
+      ],
+      "t_sym_r4/5|n=5|constant|a": [
+        "+---"
+      ],
+      "t_sym_r4/5|n=5|constant|bemp": [
+        "++++"
+      ],
+      "t_sym_r4/5|n=5|constant|bpop": [
+        "+++-"
+      ],
+      "t_sym_r4/5|n=5|perm_3cycle|a": [
+        "++--"
+      ],
+      "t_sym_r4/5|n=5|perm_3cycle|bemp": [
+        "++--"
+      ],
+      "t_sym_r4/5|n=5|perm_3cycle|bpop": [
+        "++--"
+      ],
+      "t_sym_r4/5|n=5|perm_transposition|a": [
+        "++--"
+      ],
+      "t_sym_r4/5|n=5|perm_transposition|bemp": [
+        "+-+-"
+      ],
+      "t_sym_r4/5|n=5|perm_transposition|bpop": [
+        "++--"
+      ],
+      "t_sym_r4/5|n=5|rank2_2cycle_tail|a": [
+        "++--"
+      ],
+      "t_sym_r4/5|n=5|rank2_2cycle_tail|bemp": [
+        "+++-"
+      ],
+      "t_sym_r4/5|n=5|rank2_2cycle_tail|bpop": [
+        "++--"
+      ],
+      "t_sym_r4/5|n=5|rank2_chain3|a": [
+        "++--"
+      ],
+      "t_sym_r4/5|n=5|rank2_chain3|bemp": [
+        "++--"
+      ],
+      "t_sym_r4/5|n=5|rank2_chain3|bpop": [
+        "++--"
+      ],
+      "t_sym_r4/5|n=5|rank2_two_fixed_tail|a": [
+        "++--"
+      ],
+      "t_sym_r4/5|n=5|rank2_two_fixed_tail|bemp": [
+        "++-+"
+      ],
+      "t_sym_r4/5|n=5|rank2_two_fixed_tail|bpop": [
+        "+++-"
+      ],
+      "t_sym_r4/5|n=6|constant|a": [
+        "++---"
+      ],
+      "t_sym_r4/5|n=6|constant|bemp": [
+        "+++++"
+      ],
+      "t_sym_r4/5|n=6|constant|bpop": [
+        "++++-"
+      ],
+      "t_sym_r4/5|n=6|perm_3cycle|a": [
+        "++0--"
+      ],
+      "t_sym_r4/5|n=6|perm_3cycle|bemp": [
+        "++0--"
+      ],
+      "t_sym_r4/5|n=6|perm_3cycle|bpop": [
+        "++0--"
+      ],
+      "t_sym_r4/5|n=6|perm_transposition|a": [
+        "++0--"
+      ],
+      "t_sym_r4/5|n=6|perm_transposition|bemp": [
+        "+-0+-"
+      ],
+      "t_sym_r4/5|n=6|perm_transposition|bpop": [
+        "++0--"
+      ],
+      "t_sym_r4/5|n=6|rank2_2cycle_tail|a": [
+        "++---"
+      ],
+      "t_sym_r4/5|n=6|rank2_2cycle_tail|bemp": [
+        "++++-"
+      ],
+      "t_sym_r4/5|n=6|rank2_2cycle_tail|bpop": [
+        "+++--"
+      ],
+      "t_sym_r4/5|n=6|rank2_chain3|a": [
+        "++---"
+      ],
+      "t_sym_r4/5|n=6|rank2_chain3|bemp": [
+        "+++--"
+      ],
+      "t_sym_r4/5|n=6|rank2_chain3|bpop": [
+        "+++--"
+      ],
+      "t_sym_r4/5|n=6|rank2_two_fixed_tail|a": [
+        "++---"
+      ],
+      "t_sym_r4/5|n=6|rank2_two_fixed_tail|bemp": [
+        "+++-+"
+      ],
+      "t_sym_r4/5|n=6|rank2_two_fixed_tail|bpop": [
+        "+++--"
+      ],
+      "t_sym_r4/5|n=7|constant|a": [
+        "++----"
+      ],
+      "t_sym_r4/5|n=7|constant|bemp": [
+        "++++++"
+      ],
+      "t_sym_r4/5|n=7|constant|bpop": [
+        "+++++-"
+      ],
+      "t_sym_r4/5|n=7|perm_3cycle|a": [
+        "+++---"
+      ],
+      "t_sym_r4/5|n=7|perm_3cycle|bemp": [
+        "+++---"
+      ],
+      "t_sym_r4/5|n=7|perm_3cycle|bpop": [
+        "+++---"
+      ],
+      "t_sym_r4/5|n=7|perm_transposition|a": [
+        "+++---"
+      ],
+      "t_sym_r4/5|n=7|perm_transposition|bemp": [
+        "++-+--"
+      ],
+      "t_sym_r4/5|n=7|perm_transposition|bpop": [
+        "+++---"
+      ],
+      "t_sym_r4/5|n=7|rank2_2cycle_tail|a": [
+        "+++---"
+      ],
+      "t_sym_r4/5|n=7|rank2_2cycle_tail|bemp": [
+        "++++--"
+      ],
+      "t_sym_r4/5|n=7|rank2_2cycle_tail|bpop": [
+        "++++--"
+      ],
+      "t_sym_r4/5|n=7|rank2_chain3|a": [
+        "+++---"
+      ],
+      "t_sym_r4/5|n=7|rank2_chain3|bemp": [
+        "+++---"
+      ],
+      "t_sym_r4/5|n=7|rank2_chain3|bpop": [
+        "+++---"
+      ],
+      "t_sym_r4/5|n=7|rank2_two_fixed_tail|a": [
+        "++----"
+      ],
+      "t_sym_r4/5|n=7|rank2_two_fixed_tail|bemp": [
+        "++++-+"
+      ],
+      "t_sym_r4/5|n=7|rank2_two_fixed_tail|bpop": [
+        "++++--"
+      ],
+      "t_sym_r4/5|n=8|constant|a": [
+        "++-----"
+      ],
+      "t_sym_r4/5|n=8|constant|bemp": [
+        "+++++++"
+      ],
+      "t_sym_r4/5|n=8|constant|bpop": [
+        "++++++-"
+      ],
+      "t_sym_r4/5|n=8|perm_3cycle|a": [
+        "+++0---"
+      ],
+      "t_sym_r4/5|n=8|perm_3cycle|bemp": [
+        "+++0---"
+      ],
+      "t_sym_r4/5|n=8|perm_3cycle|bpop": [
+        "+++0---"
+      ],
+      "t_sym_r4/5|n=8|perm_transposition|a": [
+        "+++0---"
+      ],
+      "t_sym_r4/5|n=8|perm_transposition|bemp": [
+        "++-0+--"
+      ],
+      "t_sym_r4/5|n=8|perm_transposition|bpop": [
+        "+++0---"
+      ],
+      "t_sym_r4/5|n=8|rank2_2cycle_tail|a": [
+        "+++----"
+      ],
+      "t_sym_r4/5|n=8|rank2_2cycle_tail|bemp": [
+        "+++++--"
+      ],
+      "t_sym_r4/5|n=8|rank2_2cycle_tail|bpop": [
+        "++++---"
+      ],
+      "t_sym_r4/5|n=8|rank2_chain3|a": [
+        "+++----"
+      ],
+      "t_sym_r4/5|n=8|rank2_chain3|bemp": [
+        "++++---"
+      ],
+      "t_sym_r4/5|n=8|rank2_chain3|bpop": [
+        "++++---"
+      ],
+      "t_sym_r4/5|n=8|rank2_two_fixed_tail|a": [
+        "+++----"
+      ],
+      "t_sym_r4/5|n=8|rank2_two_fixed_tail|bemp": [
+        "+++++-+"
+      ],
+      "t_sym_r4/5|n=8|rank2_two_fixed_tail|bpop": [
+        "+++++--"
+      ]
+    },
+    "prior_marginals": {
+      "t_asym_1/2_1/3_1/6_r3/4": [
+        [
+          "37/128",
+          "31/384",
+          "13/192"
+        ],
+        [
+          "31/384",
+          "19/96",
+          "7/128"
+        ],
+        [
+          "13/192",
+          "7/128",
+          "41/384"
+        ]
+      ],
+      "t_sym_r2/3": [
+        [
+          "1/6",
+          "1/12",
+          "1/12"
+        ],
+        [
+          "1/12",
+          "1/6",
+          "1/12"
+        ],
+        [
+          "1/12",
+          "1/12",
+          "1/6"
+        ]
+      ],
+      "t_sym_r3/4": [
+        [
+          "19/96",
+          "13/192",
+          "13/192"
+        ],
+        [
+          "13/192",
+          "19/96",
+          "13/192"
+        ],
+        [
+          "13/192",
+          "13/192",
+          "19/96"
+        ]
+      ],
+      "t_sym_r4/5": [
+        [
+          "11/50",
+          "17/300",
+          "17/300"
+        ],
+        [
+          "17/300",
+          "11/50",
+          "17/300"
+        ],
+        [
+          "17/300",
+          "17/300",
+          "11/50"
+        ]
+      ]
+    },
+    "rows": 2184,
+    "stats": {
+      "a": {
+        "monotone_rows": 728,
+        "nonmonotone_rows": 0,
+        "rows": 728,
+        "with_neg": 624,
+        "with_pos_after_neg": 0
+      },
+      "bemp": {
+        "monotone_rows": 518,
+        "nonmonotone_rows": 210,
+        "rows": 728,
+        "with_neg": 450,
+        "with_pos_after_neg": 210
+      },
+      "bpop": {
+        "monotone_rows": 728,
+        "nonmonotone_rows": 0,
+        "rows": 728,
+        "with_neg": 624,
+        "with_pos_after_neg": 0
+      }
+    }
+  }
+}
